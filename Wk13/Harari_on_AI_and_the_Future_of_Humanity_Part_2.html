@@ -1,0 +1,887 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="briefing">
+  <title>Week 13 Supplementary Reading: Harari on AI — Part 2</title>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --font-headline: 'Source Serif 4', Georgia, serif;
+      --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-label: 'Geist Mono', monospace;
+      --page-width: 1080px;
+      --rule: 1px solid var(--border);
+      --strong-rule: 2px solid var(--primary);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-body);
+      font-size: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--accent); text-underline-offset: 0.18em; }
+    a:hover { color: var(--primary); }
+    button, input, textarea { font: inherit; }
+    button { cursor: pointer; }
+    :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+    .page-grid {
+      width: min(var(--page-width), 100%);
+      margin: 0 auto;
+      padding: 2.5rem 1.5rem 5rem;
+      display: grid;
+      gap: 2.5rem;
+    }
+    .course-strip, .course-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem 0.9rem;
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .course-strip { padding-bottom: 1rem; border-bottom: var(--rule); }
+    .course-strip a, .course-nav a { font-weight: 600; }
+    .course-sep { color: var(--text-light); }
+    .course-nav { padding-top: 1.2rem; border-top: var(--strong-rule); }
+
+    .masthead {
+      display: grid;
+      gap: 1rem;
+      padding: 1.6rem 0 1.8rem;
+      border-top: 4px solid var(--primary);
+      border-bottom: var(--strong-rule);
+    }
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.6rem 1rem;
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    .dossier-pill, .inline-tag {
+      display: inline-flex;
+      align-items: center;
+      width: fit-content;
+      padding: 0.28rem 0.55rem;
+      border: 1px solid var(--accent);
+      border-radius: 3px;
+      background: var(--accent-light);
+      color: var(--primary);
+      font-family: var(--font-label);
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      line-height: 1.2;
+      text-transform: uppercase;
+    }
+    .inline-tag { background: var(--card-bg); border-color: var(--border); }
+    h1 {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: clamp(2.3rem, 1.5rem + 3vw, 3.8rem);
+      font-weight: 600;
+      line-height: 1.04;
+      letter-spacing: -0.025em;
+    }
+    .standfirst {
+      max-width: 75ch;
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: clamp(1.15rem, 1rem + 0.6vw, 1.4rem);
+      line-height: 1.5;
+      color: var(--text-light);
+    }
+    .byline-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem 1.1rem;
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      color: var(--text-light);
+      text-transform: uppercase;
+    }
+
+    .continuation-note {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: 0.9rem;
+      align-items: start;
+      padding: 1rem 1.1rem;
+      border: 1px solid var(--accent);
+      border-left: 5px solid var(--accent);
+      border-radius: 6px;
+      background: var(--info-bg);
+    }
+    .continuation-note p { margin: 0; }
+    .continuation-note strong { color: var(--primary); }
+
+    .section-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+    }
+    .section-nav a {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      padding: 0.55rem 0.75rem;
+      border: var(--rule);
+      border-radius: 4px;
+      background: var(--card-bg);
+      color: var(--primary);
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .section-nav a:hover { border-color: var(--accent); background: var(--accent-light); }
+    .nav-num { color: var(--accent); }
+
+    .kpi-grid, .activity-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.9rem;
+    }
+    .figure-card, .activity-card {
+      padding: 1rem;
+      border: var(--rule);
+      border-radius: 6px;
+      background: var(--card-bg);
+    }
+    .kpi-label, .activity-time {
+      display: block;
+      margin-bottom: 0.45rem;
+      color: var(--text-light);
+      font-family: var(--font-label);
+      font-size: 0.68rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    .kpi-value {
+      margin-bottom: 0.35rem;
+      color: var(--primary);
+      font-family: var(--font-headline);
+      font-size: 1.8rem;
+      font-weight: 600;
+      line-height: 1.1;
+    }
+    .kpi-note, .activity-card p { margin: 0; font-size: 0.92rem; }
+
+    .story-section {
+      display: grid;
+      gap: 1.2rem;
+      padding-top: 1.5rem;
+      border-top: var(--strong-rule);
+      scroll-margin-top: 1rem;
+    }
+    .section-heading {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: 0.9rem;
+      align-items: start;
+    }
+    .index-num {
+      display: grid;
+      place-items: center;
+      width: 2.6rem;
+      height: 2.6rem;
+      border: 1px solid var(--accent);
+      border-radius: 50%;
+      color: var(--accent);
+      font-family: var(--font-label);
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+    h2 {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: clamp(1.65rem, 1.2rem + 1.6vw, 2.35rem);
+      font-weight: 600;
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+    }
+    h3 {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: 1.35rem;
+      line-height: 1.3;
+    }
+    h4 { margin: 0; font-size: 1rem; }
+    .prose { max-width: 78ch; }
+    .prose p { margin: 0 0 1rem; }
+    .prose-lead { font-size: 1.08rem; }
+    .prose strong { color: var(--primary); }
+    .pull-quote {
+      max-width: 75ch;
+      margin: 0;
+      padding: 1rem 1.2rem;
+      border-left: 5px solid var(--accent);
+      background: var(--info-bg);
+      font-family: var(--font-headline);
+      font-size: 1.2rem;
+      font-style: italic;
+      line-height: 1.5;
+    }
+    .pull-quote cite {
+      display: block;
+      margin-top: 0.55rem;
+      color: var(--text-light);
+      font-family: var(--font-label);
+      font-size: 0.68rem;
+      font-style: normal;
+      text-transform: uppercase;
+    }
+
+    .table-wrap { overflow-x: auto; border: var(--rule); border-radius: 6px; }
+    table { width: 100%; border-collapse: collapse; background: var(--card-bg); font-size: 0.9rem; }
+    th, td { padding: 0.7rem 0.8rem; border-bottom: var(--rule); text-align: left; vertical-align: top; }
+    th { background: var(--accent-light); color: var(--primary); font-family: var(--font-label); font-size: 0.68rem; text-transform: uppercase; }
+    tr:last-child td { border-bottom: 0; }
+    .zh { display: block; margin-top: 0.15rem; color: var(--text-light); font-size: 0.84rem; }
+
+    .interactive-module {
+      display: grid;
+      gap: 1rem;
+      padding: 1.2rem;
+      border: 1px solid var(--accent);
+      border-radius: 6px;
+      background: var(--card-bg);
+    }
+    .module-head { display: grid; gap: 0.35rem; }
+    .module-kicker, .control-label {
+      color: var(--text-light);
+      font-family: var(--font-label);
+      font-size: 0.68rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    .module-sub { margin: 0; color: var(--text-light); font-size: 0.92rem; }
+    .controls-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.9rem; }
+    .control-group { display: grid; gap: 0.45rem; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+    .btn-choice {
+      padding: 0.55rem 0.75rem;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      background: var(--card-bg);
+      color: var(--primary);
+      font-size: 0.86rem;
+      font-weight: 600;
+    }
+    .btn-choice:hover { border-color: var(--accent); }
+    .btn-choice[aria-pressed="true"] { border-color: var(--accent); background: var(--accent); color: var(--primary); }
+    .readout {
+      display: grid;
+      gap: 0.55rem;
+      min-height: 7rem;
+      padding: 0.95rem;
+      border-left: 4px solid var(--accent);
+      background: var(--info-bg);
+    }
+    .readout p { margin: 0; }
+
+    .activities-section { display: grid; gap: 1rem; padding-top: 1.5rem; border-top: var(--strong-rule); }
+    .activity-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .activity-card { display: grid; gap: 0.65rem; align-content: start; }
+    .activity-card ol, .activity-card ul { margin: 0; padding-left: 1.25rem; }
+    .activity-card li + li { margin-top: 0.35rem; }
+    .score-line { padding-top: 0.55rem; border-top: var(--rule); color: var(--text-light); font-size: 0.84rem; }
+    details.answer {
+      margin-top: 0.7rem;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      background: var(--info-bg);
+    }
+    summary {
+      cursor: pointer;
+      padding: 0.65rem 0.8rem;
+      color: var(--primary);
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+    details.answer > div, details.answer > ol, details.answer > p { padding: 0 0.8rem 0.8rem; }
+    details.answer ol { margin: 0; }
+
+    .quiz-block { display: grid; gap: 1rem; padding: 1.3rem; border: var(--strong-rule); border-radius: 6px; background: var(--card-bg); }
+    .quiz-list { display: grid; gap: 1rem; margin: 0; padding-left: 1.4rem; }
+    .quiz-item { padding-left: 0.35rem; }
+    .quiz-q { margin: 0 0 0.55rem; }
+    .quiz-options { display: grid; gap: 0.4rem; }
+    .quiz-options label { display: flex; gap: 0.55rem; align-items: flex-start; }
+    .quiz-blank, .quiz-short {
+      width: 100%;
+      padding: 0.55rem 0.65rem;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      background: var(--bg);
+      color: var(--text);
+    }
+    .quiz-short { min-height: 5.5rem; resize: vertical; }
+    .inline-blank { width: min(12rem, 100%); padding: 0.25rem 0.4rem; border: 0; border-bottom: 1px solid var(--text-light); background: transparent; color: var(--text); }
+
+    .sources-footer {
+      display: grid;
+      gap: 0.5rem;
+      padding-top: 1.2rem;
+      border-top: var(--rule);
+      color: var(--text-light);
+      font-size: 0.82rem;
+    }
+    .sources-footer p { margin: 0; }
+
+    @media (max-width: 760px) {
+      .page-grid { padding: 1.4rem 0.9rem 3rem; gap: 1.8rem; }
+      .kpi-grid { grid-template-columns: 1fr; }
+      .activity-grid, .controls-grid { grid-template-columns: 1fr; }
+      .section-heading { grid-template-columns: 1fr; }
+      .index-num { width: 2.2rem; height: 2.2rem; }
+      .quiz-block { padding: 1rem; }
+    }
+    @media print {
+      .section-nav, .btn-row, .course-nav { display: none; }
+      body { background: var(--card-bg); }
+      .page-grid { width: 100%; padding: 0; }
+      .story-section, .activity-card, .figure-card { break-inside: avoid; }
+    }
+  </style>
+  <script src="../theme.js"></script>
+</head>
+<body>
+<main class="page-grid">
+
+  <nav class="course-strip" aria-label="Course">
+    <a href="../index.html">English for Information Technology</a>
+    <span class="course-sep" aria-hidden="true">·</span>
+    <a href="Week13_Projects_and_Releases.html">Week 13: Projects &amp; Releases</a>
+    <span class="course-sep" aria-hidden="true">·</span>
+    <span>Supplementary reading · Part 2</span>
+  </nav>
+
+  <header class="masthead">
+    <div class="dossier-bar">
+      <div>
+        <span class="dossier-pill">Briefing · Part 2</span>
+        <span class="course-sep" aria-hidden="true">·</span>
+        <span>Sections 02–05</span>
+      </div>
+      <span>Control, Trust &amp; Democratic Agency</span>
+    </div>
+    <h1>When Humanity Loses the Steering Wheel</h1>
+    <p class="standfirst">
+      Yuval Noah Harari argues that the greatest AI danger is not only losing jobs, but losing the ability to understand and control the systems that shape society. In this continuation, the focus shifts from the risk itself to the choices governments, companies and citizens still have.
+    </p>
+    <div class="byline-row">
+      <span>Speaker: Yuval Noah Harari</span>
+      <span>Address: “AI and the Future of Humanity”</span>
+      <span>Adapted for Week 13</span>
+    </div>
+  </header>
+
+  <aside class="continuation-note" aria-label="Continuation note">
+    <span class="dossier-pill">Recap</span>
+    <p>
+      In <a href="../Wk12/Harari_on_AI_and_the_Future_of_Humanity.html#sec-control">Week 12, Section 1</a>, Harari warned that AI could make finance, media and politics too complex for human leaders to comprehend. Continue here with <strong>Section 2: the industry contradiction</strong>, then read through the trust dilemma, resilience and democratic choice.
+    </p>
+  </aside>
+
+  <nav class="section-nav" aria-label="Briefing sections">
+    <a href="#sec-paradox"><span class="nav-num">02</span> The CEO Paradox</a>
+    <a href="#sec-dilemma"><span class="nav-num">03</span> The Trust Dilemma</a>
+    <a href="#sec-resilience"><span class="nav-num">04</span> Resilience</a>
+    <a href="#sec-choice"><span class="nav-num">05</span> Reclaiming the Choice</a>
+    <a href="#activities"><span class="nav-num">A</span> Classroom Activities</a>
+    <a href="#quiz"><span class="nav-num">Q</span> Comprehension Check</a>
+  </nav>
+
+  <section aria-label="Key figures from Part 2">
+    <div class="kpi-grid">
+      <article class="figure-card">
+        <span class="kpi-label">Industry contradiction</span>
+        <div class="kpi-value">100 : 1</div>
+        <p class="kpi-note">The adapted briefing reports roughly $100 invested in capability for every $1 invested in safety.</p>
+      </article>
+      <article class="figure-card">
+        <span class="kpi-label">Risk estimate cited</span>
+        <div class="kpi-value">10%–20%</div>
+        <p class="kpi-note">A probability of AI destroying humanity that Harari attributes to Elon Musk and says other industry leaders have echoed.</p>
+      </article>
+      <article class="figure-card">
+        <span class="kpi-label">Bounded failure</span>
+        <div class="kpi-value">3rd Launch</div>
+        <p class="kpi-note">SpaceX reached orbit after two earlier rocket failures. Harari uses this to contrast recoverable experiments with civilizational risk.</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="sec-paradox" class="story-section" aria-labelledby="paradox-title">
+    <div class="section-heading">
+      <span class="index-num">02</span>
+      <div>
+        <span class="inline-tag">The industry contradiction</span>
+        <h2 id="paradox-title">AI leaders distrust rival humans, yet assume they can trust the “gods” they are creating</h2>
+      </div>
+    </div>
+
+    <div class="prose">
+      <p class="prose-lead">
+        Harari does not present AI leaders as evil or foolish. His point is more uncomfortable: many of them understand the danger well and still accelerate. The adapted briefing cites Elon Musk’s estimate that AI has a 10% to 20% chance of destroying humanity, and says similar warnings have been made publicly by other industry pioneers.
+      </p>
+      <p>
+        Harari then asks two questions. First, why do companies spend roughly <strong>100 times more on capability than on safety</strong>? Second, why should anyone assume that a superintelligent system will obey human beings indefinitely?
+      </p>
+      <p>
+        The answer to the first question is often competition: “We cannot trust our rivals. If we slow down, they will win.” The answer to the second is surprisingly confident: “We can trust the AI we are building.” Harari sees a contradiction. The same leaders who say human competitors cannot be trusted suddenly assume that a far more powerful non-human intelligence will remain a servant.
+      </p>
+    </div>
+
+    <blockquote class="pull-quote">
+      “They are essentially telling humanity: we will create gods, and those gods will be our slaves.”
+      <cite>Harari’s diagnosis, as adapted in the briefing</cite>
+    </blockquote>
+
+    <div class="figure-card">
+      <span class="kpi-label">Reading focus</span>
+      <h3>Claim → evidence → consequence</h3>
+      <p class="kpi-note">Find one claim Harari makes in this section, one piece of evidence he uses, and one consequence he predicts. Be ready to explain the connection in your own words.</p>
+    </div>
+  </section>
+
+  <section id="sec-dilemma" class="story-section" aria-labelledby="dilemma-title">
+    <div class="section-heading">
+      <span class="index-num">03</span>
+      <div>
+        <span class="inline-tag">US · China · Taiwan</span>
+        <h2 id="dilemma-title">Geopolitical rivalry traps competitors in an AI arms race</h2>
+      </div>
+    </div>
+
+    <div class="prose">
+      <p class="prose-lead">
+        The problem does not stop at individual companies. Even if every American AI company agreed to slow down, executives argue that China would take the lead. Harari reports the mirror image from Chinese counterparts: a willingness to regulate, combined with refusal to trust the United States.
+      </p>
+      <p>
+        This is the <strong>trust dilemma</strong>. Each side recognizes the risk, but neither believes the other will cooperate. Slowing down therefore feels like unilateral surrender. The result can be faster development, weaker safeguards and a shared loss of control.
+      </p>
+      <p>
+        The briefing connects this technological rivalry to wider geopolitical distrust. Trade, war and military spending already make international cooperation difficult. Taiwan sits at the intersection of advanced hardware, the digital economy and US–China strategic competition, so the pressure to accelerate is especially visible there.
+      </p>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Example cited in the briefing</th>
+            <th>Initial assumption</th>
+            <th>Harari’s lesson for AI</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Russia’s invasion of Ukraine</td>
+            <td>A quick, controllable victory.</td>
+            <td>Complex systems produce consequences that planners cannot easily predict or contain.</td>
+          </tr>
+          <tr>
+            <td>Israel and US strikes on Iran</td>
+            <td>A rapid political transformation.</td>
+            <td>Escalation can create prolonged instability instead of the planned result.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="interactive-module" aria-labelledby="simulation-title">
+      <div class="module-head">
+        <span class="module-kicker">Interactive activity · 10 minutes</span>
+        <h3 id="simulation-title">Try the trust dilemma</h3>
+        <p class="module-sub">Choose a strategy for each competitor. Then explain the outcome with one sentence using <em>because</em> and a gerund.</p>
+      </div>
+
+      <div class="controls-grid">
+        <div class="control-group">
+          <span class="control-label">Actor A · leading lab</span>
+          <div class="btn-row" role="group" aria-label="Actor A strategy">
+            <button type="button" class="btn-choice" data-actor="A" data-strategy="pace" aria-pressed="false">Slow &amp; secure</button>
+            <button type="button" class="btn-choice" data-actor="A" data-strategy="race" aria-pressed="true">Accelerate fast</button>
+          </div>
+        </div>
+        <div class="control-group">
+          <span class="control-label">Actor B · rival lab</span>
+          <div class="btn-row" role="group" aria-label="Actor B strategy">
+            <button type="button" class="btn-choice" data-actor="B" data-strategy="pace" aria-pressed="false">Slow &amp; secure</button>
+            <button type="button" class="btn-choice" data-actor="B" data-strategy="race" aria-pressed="true">Accelerate fast</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="readout" aria-live="polite">
+        <span class="module-kicker">Outcome</span>
+        <h4 id="dilemma-outcome-title">Runaway arms race</h4>
+        <p id="dilemma-outcome-text">Both competitors accelerate because neither trusts the other to slow down. Safety loses priority even though both sides know the risk.</p>
+      </div>
+
+      <p class="module-sub"><strong>Sentence frame:</strong> Both sides accelerated because neither side trusted the other ___ (slow) down.</p>
+      <details class="answer">
+        <summary>Check the pattern</summary>
+        <div><strong>to slow</strong> — after <em>trusted the other</em>, use <em>to + verb</em>.</div>
+      </details>
+    </div>
+  </section>
+
+  <section id="sec-resilience" class="story-section" aria-labelledby="resilience-title">
+    <div class="section-heading">
+      <span class="index-num">04</span>
+      <div>
+        <span class="inline-tag">Responsible development</span>
+        <h2 id="resilience-title">You cannot test superintelligence the way SpaceX tested early rockets</h2>
+      </div>
+    </div>
+
+    <div class="prose">
+      <p class="prose-lead">
+        Harari is explicit that he is <strong>not</strong> calling for a complete halt to AI development. AI may improve healthcare, transportation and the response to climate change. The question is how to develop it without betting the whole society on a single irreversible mistake.
+      </p>
+      <p>
+        Early SpaceX rockets offered a brutal but useful model. The first two launches failed; engineers studied the failures and tried again. The third reached orbit. The failures were serious, but they were bounded. Hardware could be rebuilt, and the wreckage could be examined.
+      </p>
+      <p>
+        Harari argues that superintelligent AI may be different. If a system becomes central to finance, government or information, a failed deployment could damage the institutions needed to diagnose and repair it. There may be no equivalent of a second or third attempt for human civilization.
+      </p>
+      <p>
+        His alternative is <strong>gradual development with structural resilience</strong>: pace deployment, build safeguards from the start, detect errors early, contain damage and correct course before a failure spreads.
+      </p>
+    </div>
+
+    <div class="kpi-grid">
+      <article class="figure-card">
+        <span class="kpi-label">Recoverable failure</span>
+        <div class="kpi-value">Test</div>
+        <p class="kpi-note">A rocket failure destroys hardware. Engineers can inspect it, learn and redesign.</p>
+      </article>
+      <article class="figure-card">
+        <span class="kpi-label">Resilient approach</span>
+        <div class="kpi-value">Pace</div>
+        <p class="kpi-note">Keep systems within human understanding while safeguards and monitoring improve.</p>
+      </article>
+      <article class="figure-card">
+        <span class="kpi-label">Core practice</span>
+        <div class="kpi-value">Correct</div>
+        <p class="kpi-note">Expect mistakes. Make them visible, containable and reversible where possible.</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="sec-choice" class="story-section" aria-labelledby="choice-title">
+    <div class="section-heading">
+      <span class="index-num">05</span>
+      <div>
+        <span class="inline-tag">Not inevitable</span>
+        <h2 id="choice-title">Citizens can still bring AI back under political choice</h2>
+      </div>
+    </div>
+
+    <div class="prose">
+      <p class="prose-lead">
+        The adapted briefing returns to the airplane analogy. If AI has a significant chance of causing catastrophe, would anyone board a plane with the same chance of crashing? The reply attributed to Musk is that AI is “inevitable”, so humanity has no choice about boarding.
+      </p>
+      <p>
+        Harari rejects that fatalism. A forecast is a possibility, not a destiny. Citizens, governments and institutions can still decide how technology is developed, what safeguards are required and who is accountable.
+      </p>
+      <p>
+        The briefing points to AI entering political debate as one encouraging sign. Harari’s aim is not to make decisions for technology executives. It is to give the public enough knowledge to participate in decisions that may shape the future of society.
+      </p>
+    </div>
+
+    <blockquote class="pull-quote">
+      “Can humanity continue developing increasingly powerful AI while still understanding and controlling the systems that shape human society?”
+      <cite>Core question from the briefing</cite>
+    </blockquote>
+  </section>
+
+  <section id="vocabulary" class="story-section" aria-labelledby="vocabulary-title">
+    <div class="section-heading">
+      <span class="index-num">V</span>
+      <div>
+        <span class="inline-tag">Vocabulary for discussion</span>
+        <h2 id="vocabulary-title">Words to use, not only recognise</h2>
+      </div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Word</th><th>Meaning in this reading</th><th>Useful sentence frame</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>capability</strong><span class="zh">能力</span></td>
+            <td>The power or performance of a system.</td>
+            <td>Companies invest heavily in ___ without matching investment in safety.</td>
+          </tr>
+          <tr>
+            <td><strong>safeguard</strong><span class="zh">安全防護</span></td>
+            <td>A measure that reduces risk or prevents harm.</td>
+            <td>A responsible release includes several ___.</td>
+          </tr>
+          <tr>
+            <td><strong>trust dilemma</strong><span class="zh">信任困境</span></td>
+            <td>A situation in which mutual suspicion prevents cooperation.</td>
+            <td>The ___ makes both sides accelerate instead of slowing down.</td>
+          </tr>
+          <tr>
+            <td><strong>resilience</strong><span class="zh">韌性</span></td>
+            <td>The ability to detect, absorb and recover from failure.</td>
+            <td>Good governance builds ___ into the system.</td>
+          </tr>
+          <tr>
+            <td><strong>gradualism</strong><span class="zh">漸進主義</span></td>
+            <td>Moving forward in careful stages rather than one risky leap.</td>
+            <td>Harari supports ___ rather than an unchecked race.</td>
+          </tr>
+          <tr>
+            <td><strong>fatalism</strong><span class="zh">宿命論</span></td>
+            <td>The belief that an outcome cannot be changed.</td>
+            <td>Harari rejects the ___ that AI’s future is already decided.</td>
+          </tr>
+          <tr>
+            <td><strong>agency</strong><span class="zh">能動性</span></td>
+            <td>The capacity to act and make choices.</td>
+            <td>Citizens retain ___ through public debate and political choice.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="activities" class="activities-section" aria-labelledby="activities-title">
+    <div class="section-heading">
+      <span class="index-num">A</span>
+      <div>
+        <span class="inline-tag">Week 13 classroom activities</span>
+        <h2 id="activities-title">From reading to decisions</h2>
+        <p class="standfirst">Work in teams of three or four. The activities connect Harari’s argument with this week’s project language: deciding, avoiding, suggesting and explaining.</p>
+      </div>
+    </div>
+
+    <div class="activity-grid">
+      <article class="activity-card">
+        <span class="activity-time">Activity 1 · 8 minutes</span>
+        <h3>Claim, evidence, consequence</h3>
+        <p>Choose one section. Complete the three boxes, then explain the chain aloud.</p>
+        <ol>
+          <li><strong>Claim:</strong> What does Harari argue?</li>
+          <li><strong>Evidence:</strong> What example, number or comparison supports it?</li>
+          <li><strong>Consequence:</strong> What happens if decision-makers ignore it?</li>
+        </ol>
+        <p class="score-line"><strong>Score:</strong> 1 point for each accurate box, plus 1 point for a clear connection.</p>
+        <details class="answer">
+          <summary>Example chain</summary>
+          <div>
+            <strong>Claim:</strong> Mutual distrust causes an unsafe AI race. <strong>Evidence:</strong> Neither side believes its rival will slow down. <strong>Consequence:</strong> Both accelerate, and safety receives less attention.
+          </div>
+        </details>
+      </article>
+
+      <article class="activity-card">
+        <span class="activity-time">Activity 2 · 10 minutes</span>
+        <h3>Trust-dilemma simulation</h3>
+        <p>Use the simulator in Section 3. Test all four combinations, then agree on the result that best matches Harari’s warning.</p>
+        <ul>
+          <li>Name the outcome.</li>
+          <li>Explain it with one <em>because</em> sentence.</li>
+          <li>Suggest one condition that could break the arms race.</li>
+        </ul>
+        <p class="score-line"><strong>Score:</strong> 2 points for the outcome, 2 for the explanation, 2 for a plausible condition.</p>
+      </article>
+
+      <article class="activity-card">
+        <span class="activity-time">Activity 3 · 12 minutes</span>
+        <h3>Policy sprint</h3>
+        <p>Your team advises a company releasing an AI assistant next month. Choose three actions, then write the required sentences.</p>
+        <ul>
+          <li>Test the system with real users before release.</li>
+          <li>Publish a clear explanation of its limits.</li>
+          <li>Add human review for high-impact decisions.</li>
+          <li>Delay release until independent safety checks are complete.</li>
+          <li>Collect more user data without limits.</li>
+        </ul>
+        <ol>
+          <li>Use <strong>agree / plan / decide + to + verb</strong>.</li>
+          <li>Use <strong>avoid + -ing</strong>.</li>
+          <li>Use a <strong>preposition + -ing</strong>.</li>
+          <li>Add one hedged recommendation with <em>may, might</em> or <em>could</em>.</li>
+        </ol>
+        <p class="score-line"><strong>Score:</strong> 2 points per accurate pattern, plus 1 point for evidence-based choices.</p>
+        <details class="answer">
+          <summary>Model language</summary>
+          <div>
+            We agreed <strong>to delay</strong> the release. The team avoided <strong>collecting</strong> unnecessary data. Before <strong>publishing</strong> the system, we will complete independent safety checks. The new safeguards <strong>may reduce</strong> the risk of harmful errors.
+          </div>
+        </details>
+      </article>
+
+      <article class="activity-card">
+        <span class="activity-time">Activity 4 · 6 minutes</span>
+        <h3>Three-line stakeholder update</h3>
+        <p>Write a short update for a manager who has not read the briefing. Include:</p>
+        <ul>
+          <li>one decision with <em>to + verb</em>;</li>
+          <li>one risk with <em>-ing</em>;</li>
+          <li>one next step after a preposition.</li>
+        </ul>
+        <p class="score-line"><strong>Score:</strong> 1 point for accuracy, 1 for each required pattern, 1 for a clear next step.</p>
+        <details class="answer">
+          <summary>Model update</summary>
+          <div>
+            We decided <strong>to recommend</strong> gradual deployment. The main risk is <strong>losing</strong> human oversight as systems become more complex. After <strong>reviewing</strong> the safety evidence, the company will set a release date.
+          </div>
+        </details>
+      </article>
+    </div>
+  </section>
+
+  <section id="quiz" class="quiz-block" aria-labelledby="quiz-title">
+    <div class="module-head">
+      <span class="dossier-pill">Comprehension check</span>
+      <h2 id="quiz-title">Six questions on Part 2</h2>
+      <p class="module-sub">Answer before opening the key. For short answers, one or two accurate sentences are enough.</p>
+    </div>
+
+    <ol class="quiz-list">
+      <li class="quiz-item">
+        <p class="quiz-q"><strong>1.</strong> What contradiction does Harari identify in AI leaders’ reasoning?</p>
+        <div class="quiz-options">
+          <label><input type="radio" name="part2q1" value="A"> <span>A. They praise human intelligence but refuse to fund computing.</span></label>
+          <label><input type="radio" name="part2q1" value="B"> <span>B. They distrust human competitors but assume superintelligent AI will obey them.</span></label>
+          <label><input type="radio" name="part2q1" value="C"> <span>C. They support safety research but reject all product testing.</span></label>
+        </div>
+      </li>
+      <li class="quiz-item">
+        <p class="quiz-q"><strong>2.</strong> Complete the term: the <input class="inline-blank" type="text" aria-label="Question 2 answer" autocomplete="off"> dilemma describes how mutual suspicion prevents cooperation.</p>
+      </li>
+      <li class="quiz-item">
+        <p class="quiz-q"><strong>3.</strong> Why does Harari compare AI development with early SpaceX rocket tests?</p>
+        <div class="quiz-options">
+          <label><input type="radio" name="part2q3" value="A"> <span>A. Rocket failures were recoverable, while a civilizational AI failure may not be.</span></label>
+          <label><input type="radio" name="part2q3" value="B"> <span>B. Rockets and AI systems have exactly the same risks.</span></label>
+          <label><input type="radio" name="part2q3" value="C"> <span>C. Software cannot be changed after deployment.</span></label>
+        </div>
+      </li>
+      <li class="quiz-item">
+        <p class="quiz-q"><strong>4.</strong> Which statement best represents Harari’s position?</p>
+        <div class="quiz-options">
+          <label><input type="radio" name="part2q4" value="A"> <span>A. All AI development must stop immediately.</span></label>
+          <label><input type="radio" name="part2q4" value="B"> <span>B. AI’s future is inevitable, so citizens have no role.</span></label>
+          <label><input type="radio" name="part2q4" value="C"> <span>C. AI can bring benefits, but development should be gradual and resilient.</span></label>
+        </div>
+      </li>
+      <li class="quiz-item">
+        <p class="quiz-q"><strong>5.</strong> Complete both sentences with the correct verb form.</p>
+        <p>A responsible team considers <input class="inline-blank" type="text" aria-label="Question 5 first answer" autocomplete="off"> (test) the system gradually.</p>
+        <p>The company agreed <input class="inline-blank" type="text" aria-label="Question 5 second answer" autocomplete="off"> (publish) a clear explanation of the system’s limits.</p>
+      </li>
+      <li class="quiz-item">
+        <label class="quiz-q" for="part2q6"><strong>6.</strong> Name one safeguard that could make AI development more resilient, and explain why.</label>
+        <textarea id="part2q6" class="quiz-short" rows="3"></textarea>
+      </li>
+    </ol>
+
+    <details class="answer">
+      <summary>Show answer key</summary>
+      <ol>
+        <li><strong>B.</strong> Harari highlights the contradiction between distrusting human rivals and trusting a more powerful non-human system.</li>
+        <li><strong>trust</strong></li>
+        <li><strong>A.</strong> Rocket failures caused bounded damage that engineers could study. A failure in society-wide AI infrastructure may be irreversible.</li>
+        <li><strong>C.</strong> Harari supports responsible, gradual development rather than either a total halt or an unchecked race.</li>
+        <li><strong>testing</strong>; <strong>to publish</strong></li>
+        <li><strong>Model answer:</strong> Independent testing before release could reveal serious errors while they are still easy to correct. Other acceptable answers include human review, monitoring, rollback procedures or limits on system access.</li>
+      </ol>
+    </details>
+  </section>
+
+  <footer class="sources-footer">
+    <span class="module-kicker">Sources &amp; attribution</span>
+    <p>
+      This is a classroom adaptation of Sections 2–5 of the Week 12 briefing on Yuval Noah Harari’s address, “AI and the Future of Humanity,” delivered at the 2026 Global Views Summit in Taiwan. The original page synthesizes the keynote, transcript excerpts from Global Views Magazine (遠見雜誌), and the accompanying briefing note “Harari on Loss of Control and the Trust Dilemma.” Claims about future risks, spending ratios and probability estimates are presented as Harari’s argument or as claims cited in the adapted briefing, not as independently verified forecasts.
+    </p>
+    <p><a href="../Wk12/Harari_on_AI_and_the_Future_of_Humanity.html">Read Part 1 and the original source note</a>.</p>
+  </footer>
+
+  <nav class="course-nav" aria-label="Course links">
+    <a href="../Wk12/Harari_on_AI_and_the_Future_of_Humanity.html">← Part 1: Loss of Comprehension</a>
+    <a href="Week13_Projects_and_Releases.html">Week 13 lesson</a>
+    <a href="#activities">Activities ↑</a>
+    <a href="../index.html">All weeks</a>
+  </nav>
+
+</main>
+
+<script>
+  (function () {
+    'use strict';
+
+    var state = { A: 'race', B: 'race' };
+    var outcomes = {
+      'pace-pace': {
+        title: 'Responsible transition',
+        text: 'Both competitors slow down and build safety together. The transition remains more understandable, but the pause is fragile unless both sides can verify each other’s actions.'
+      },
+      'pace-race': {
+        title: 'Unilateral vulnerability',
+        text: 'Actor A slows down while Actor B accelerates. Actor A fears falling behind, so political and commercial pressure may force it back into the race.'
+      },
+      'race-pace': {
+        title: 'Rival disadvantage',
+        text: 'Actor B slows down while Actor A accelerates. Actor B fears technological subordination, so mutual suspicion undermines restraint.'
+      },
+      'race-race': {
+        title: 'Runaway arms race',
+        text: 'Both competitors accelerate because neither trusts the other to slow down. Safety loses priority even though both sides know the risk.'
+      }
+    };
+
+    var buttons = document.querySelectorAll('[data-actor][data-strategy]');
+    var title = document.getElementById('dilemma-outcome-title');
+    var text = document.getElementById('dilemma-outcome-text');
+
+    function render() {
+      buttons.forEach(function (button) {
+        var selected = state[button.dataset.actor] === button.dataset.strategy;
+        button.setAttribute('aria-pressed', selected ? 'true' : 'false');
+      });
+
+      var outcome = outcomes[state.A + '-' + state.B];
+      if (title) title.textContent = outcome.title;
+      if (text) text.textContent = outcome.text;
+    }
+
+    buttons.forEach(function (button) {
+      button.addEventListener('click', function () {
+        state[button.dataset.actor] = button.dataset.strategy;
+        render();
+      });
+    });
+
+    render();
+  }());
+</script>
+</body>
+</html>
