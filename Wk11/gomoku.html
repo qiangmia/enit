@@ -947,7 +947,7 @@ var DEFAULT_WEEK = 3;
 // are generated from this file by sync-wk4-game.py, which rewrites this
 // constant and the two static Config hrefs. Nothing else may differ -- edit
 // this file and re-run the script rather than hand-editing a copy.
-var GAME_WEEK = 10;
+var GAME_WEEK = 11;
 // There is ONE Config page and it lives in Wk3; it assigns the groups that
 // every week shares. Wk4's copy of this game therefore points back at it.
 var CONFIG_HREF = GAME_WEEK === 3 ? 'config.html' : '../Wk3/config.html';
@@ -971,7 +971,7 @@ function loadQuestions() {
         if (raw) {
             var arr = JSON.parse(raw);
             if (Array.isArray(arr) && arr.length > 0 && arr.every(isValidQuestion)) {
-                return backfill(arr);
+                return backfill(typeof ENIT_mergeBank === 'function' ? ENIT_mergeBank(arr) : arr);
             }
         }
     } catch (e) {}
@@ -986,14 +986,27 @@ function cloneQuestionWithWeek(q, w) {
     return c;
 }
 
-function getActiveWeeks() {
+var GOMOKU_WEEK_KEY = 'enit_gomoku_weeks_v1';
+
+function readWeekPick() {
     try {
-        var gs = JSON.parse(localStorage.getItem('enit_game_settings') || '{}');
-        if (Array.isArray(gs.activeWeeks) && gs.activeWeeks.length > 0) {
-            return gs.activeWeeks.filter(function(w) { return parseInt(w, 10) >= 1 && parseInt(w, 10) <= 18; });
-        }
-    } catch (e) {}
-    return [];
+        return JSON.parse(localStorage.getItem(GOMOKU_WEEK_KEY) || '{}');
+    } catch (e) {
+        return {};
+    }
+}
+
+function hasWeekSelection() {
+    var p = readWeekPick();
+    return p.forWeek === GAME_WEEK && Array.isArray(p.weeks);
+}
+
+function getActiveWeeks() {
+    var p = readWeekPick();
+    if (p.forWeek !== GAME_WEEK || !Array.isArray(p.weeks)) return [];
+    return p.weeks.filter(function(w) {
+        return parseInt(w, 10) >= 1 && parseInt(w, 10) <= 18;
+    });
 }
 
 function weeksInBank(bank) {
@@ -1004,11 +1017,19 @@ function weeksInBank(bank) {
 
 function buildQuestionPool() {
     var active = getActiveWeeks();
-    var wanted = active.length > 0 ? active.slice() : [GAME_WEEK];
+    var wanted;
 
-    // Always include this week's own pool. A teacher who left the week strip on
-    // last week's selection would otherwise play the wrong game silently; the
-    // strip still lets them add other weeks on top.
+    if (!hasWeekSelection()) {
+        // No pick stored for this game week: start on this page's own week.
+        wanted = [GAME_WEEK];
+    } else if (active.length > 0) {
+        wanted = active.slice();
+    } else {
+        // An explicit empty pick means "All weeks".
+        wanted = weeksInBank(questionBank);
+    }
+
+    // This week's own pool is always included.
     if (wanted.indexOf(GAME_WEEK) === -1) wanted.unshift(GAME_WEEK);
 
     var pool = [];
@@ -1024,10 +1045,10 @@ function buildQuestionPool() {
 }
 
 function saveActiveWeeks(weeks) {
-    var gs = {};
-    try { gs = JSON.parse(localStorage.getItem('enit_game_settings') || '{}'); } catch (e) {}
-    gs.activeWeeks = weeks;
-    localStorage.setItem('enit_game_settings', JSON.stringify(gs));
+    localStorage.setItem(GOMOKU_WEEK_KEY, JSON.stringify({
+        forWeek: GAME_WEEK,
+        weeks: weeks
+    }));
 }
 
 function renderWeekStrip() {
@@ -1035,10 +1056,11 @@ function renderWeekStrip() {
     if (!strip) return;
     var weeks = weeksInBank(questionBank);
     if (weeks.length === 0) return;
+    var hasPick = hasWeekSelection();
     var active = getActiveWeeks();
     var activeSet = {};
     active.forEach(function(w) { activeSet[w] = true; });
-    var allActive = active.length === 0;
+    var allActive = hasPick && active.length === 0;
     var counts = {};
     questionBank.forEach(function(q) { counts[q.week] = (counts[q.week] || 0) + 1; });
     strip.innerHTML = '';
@@ -1053,6 +1075,7 @@ function renderWeekStrip() {
         chip.type = 'button';
         chip.className = 'week-chip' + (on ? ' on' : '');
         chip.textContent = 'W' + w + ' \u00b7 ' + counts[w];
+        chip.setAttribute('aria-pressed', on ? 'true' : 'false');
         if (locked) {
             chip.title = "This week's questions are always included";
             chip.classList.add('locked');
@@ -1060,9 +1083,14 @@ function renderWeekStrip() {
         (function(week) {
             chip.onclick = function() {
                 if (week === GAME_WEEK) return;
-                var cur = getActiveWeeks();
                 var set = {};
-                cur.forEach(function(x) { set[x] = true; });
+                if (hasPick && active.length === 0) {
+                    weeks.forEach(function(x) { set[x] = true; });
+                } else if (hasPick) {
+                    active.forEach(function(x) { set[x] = true; });
+                } else {
+                    set[GAME_WEEK] = true;
+                }
                 if (set[week]) delete set[week]; else set[week] = true;
                 var arr = Object.keys(set).map(Number).sort(function(a, b) { return a - b; });
                 if (arr.length === weeks.length) arr = [];
@@ -1072,6 +1100,20 @@ function renderWeekStrip() {
         })(w);
         strip.appendChild(chip);
     });
+
+    // One-click way to include every week or return to this week only.
+    var allChip = document.createElement('button');
+    allChip.type = 'button';
+    allChip.className = 'week-chip week-chip-all' + (allActive ? ' on' : '');
+    allChip.textContent = 'All weeks';
+    allChip.title = allActive ? 'Show only this week' : 'Include every week';
+    allChip.setAttribute('aria-pressed', allActive ? 'true' : 'false');
+    allChip.onclick = function() {
+        saveActiveWeeks(allActive ? [GAME_WEEK] : []);
+        renderWeekStrip();
+    };
+    strip.appendChild(allChip);
+
     var status = document.getElementById('setup-week-status');
     if (status) {
         // Report the pool actually used, not the raw selection: buildQuestionPool
@@ -2815,9 +2857,9 @@ loadConfig();
     if (m) {
         var w = parseInt(m[1], 10);
         if (w >= 1 && w <= 18) saveActiveWeeks([w]);
-        return;
     }
-    if (getActiveWeeks().length === 0) saveActiveWeeks([GAME_WEEK]);
+    // No deep link and no saved pick: leave it unset so this page starts on
+    // its own week only.
 })();
 renderWeekStrip();
 applyQuestionScale();

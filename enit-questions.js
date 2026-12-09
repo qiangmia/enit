@@ -890,3 +890,32 @@ var ENIT_DEFAULT_QUESTIONS = [
     { id:504, week:15, category:"Hinton video", type:"mc", mission:"consciousness", question:"Hinton uses the prism example to argue that a chatbot can use “experience”…", options:["Only if it has a human body.","Only if it feels special mental substances called qualia.","In the same functional way humans do, even when it knows the perception is wrong.","Only after a human rewards it."], answer:2, explain:"Hinton treats the chatbot’s report as a functional description of experience, not proof of a human-like inner theatre or settled consciousness.", points:1 },
     { id:505, week:15, category:"Hinton video", type:"mc", mission:"consciousness", question:"How does the adaptation present Hinton’s claims about AI consciousness?", options:["As settled scientific facts.","As provocative claims, not scientific consensus, and not necessary for his main warning about control.","As proof that every AI has emotions.","As claims supported by a controlled experiment in the video."], answer:1, explain:"The adaptation attributes the claims to Hinton and explicitly notes that they are controversial and separate from his central argument about control.", points:1 }
 ];
+
+/* Merge built-in questions for any whole week missing from a saved bank.
+   Games cache a snapshot of the bank in localStorage. A device that saved
+   the snapshot before a later week existed would otherwise never show that
+   week. This appends the built-in questions for wholly absent weeks and
+   leaves every saved question (and every partially edited week) untouched.
+   It returns a new array and does not write to storage. */
+function ENIT_mergeBank(bank) {
+    if (!Array.isArray(bank) || bank.length === 0) return bank;
+    if (typeof ENIT_DEFAULT_QUESTIONS === 'undefined' ||
+        !Array.isArray(ENIT_DEFAULT_QUESTIONS)) return bank;
+    var have = {};
+    for (var i = 0; i < bank.length; i++) {
+        var w = parseInt(bank[i].week, 10);
+        if (w >= 1) have[w] = true;
+    }
+    var extra = [];
+    for (var j = 0; j < ENIT_DEFAULT_QUESTIONS.length; j++) {
+        var q = ENIT_DEFAULT_QUESTIONS[j];
+        var qw = parseInt(q.week, 10);
+        if (!have[qw]) extra.push(q);
+    }
+    if (extra.length === 0) return bank;
+    if (typeof console !== 'undefined' && console.info) {
+        console.info('ENIT: adding ' + extra.length +
+            ' built-in questions for weeks missing from the saved bank.');
+    }
+    return bank.concat(JSON.parse(JSON.stringify(extra)));
+}

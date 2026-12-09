@@ -2144,8 +2144,11 @@ function loadQuestionsIntoEditor() {
         if (raw) {
             var arr = JSON.parse(raw);
             if (Array.isArray(arr) && arr.length > 0 && arr.every(isValidQuestion)) {
-                cfgQuestions = arr.map(withWeek);
-                updateQuestionsStatus('success', '&#10003; Loaded ' + arr.length + ' custom question(s) from device.');
+                var merged = typeof ENIT_mergeBank === 'function' ? ENIT_mergeBank(arr) : arr;
+                cfgQuestions = merged.map(withWeek);
+                var added = merged.length - arr.length;
+                updateQuestionsStatus('success', '&#10003; Loaded ' + arr.length + ' saved question(s) from device' +
+                    (added ? '; added ' + added + ' built-in question(s) for newer weeks' : '') + '.');
                 renderQuestionList();
                 renderSettingsWeekStrip();
                 return;
