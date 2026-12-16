@@ -1,0 +1,1123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Week 15: Word Recall &mdash; Vocabulary Review Game</title>
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+            --primary: #4a3122;
+            --primary-light: #7a5a42;
+            --primary-solid: #4a3122;
+            --accent: #a94e27;
+            --accent-light: #f4ddcb;
+            --warm: #8b5a1e;
+            --warm-light: #f7e3c0;
+            --bg: #f1eae0;
+            --card-bg: #fffdf9;
+            --text: #2a241e;
+            --text-light: #6a5f54;
+            --border: #ded2c2;
+            --success: #2f6b4a;
+            --success-bg: #e9f2ea;
+            --error: #a3352b;
+            --error-bg: #f8e4e1;
+            --info-bg: #f3eadf;
+            --vocab-bg: #fbf0de;
+            --task-bg: #edf3ea;
+            --overlay-a: rgba(45, 35, 27, 0.86);
+            --overlay-b: rgba(45, 35, 27, 0.93);
+            --team-a: #a94e27;
+            --team-a-bg: #f4ddcb;
+            --team-b: #2f6b4a;
+            --team-b-bg: #e9f2ea;
+        }
+
+        html { font-size: 16px; scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Georgia', 'Times New Roman', serif;
+            line-height: 1.75;
+            color: var(--text);
+            background: var(--bg);
+        }
+
+        [hidden] { display: none !important; }
+
+        .course-header {
+            background:
+                linear-gradient(var(--overlay-a), var(--overlay-b)),
+                url('https://images.unsplash.com/photo-1620712943543-bcc4688e7485?w=1200&h=400&fit=crop');
+            background-size: cover;
+            background-position: center;
+            color: #ffffff;
+            padding: 3rem 2rem 2.5rem;
+            text-align: center;
+        }
+        .course-header h1 {
+            font-size: clamp(2rem, 5vw, 2.8rem);
+            line-height: 1.15;
+            letter-spacing: -0.02em;
+            margin-bottom: 0.35rem;
+        }
+        .course-header .subtitle {
+            font-size: 1.15rem;
+            font-style: italic;
+            opacity: 0.93;
+        }
+        .course-header .meta {
+            margin-top: 1.1rem;
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            font-size: 0.82rem;
+            letter-spacing: 0.02em;
+            opacity: 0.85;
+        }
+        .course-header .meta span { margin: 0 0.55rem; }
+        .header-home-link {
+            color: inherit;
+            text-decoration: none;
+            border-bottom: 2px dashed rgba(255, 255, 255, 0.75);
+        }
+        .header-home-link:hover { border-bottom-style: solid; }
+
+        .container {
+            max-width: 980px;
+            margin: 0 auto;
+            padding: 1.8rem 1rem 3.5rem;
+        }
+
+        .lead {
+            background: var(--info-bg);
+            border-left: 4px solid var(--accent);
+            border-radius: 10px;
+            padding: 1rem 1.2rem;
+            margin: 0 0 1.4rem;
+            font-size: 1rem;
+        }
+        .lead p + p { margin-top: 0.6rem; }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 1.4rem 1.6rem;
+            margin: 1.4rem 0;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+        }
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            font-size: 0.86rem;
+            font-weight: 800;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: var(--primary);
+            padding-bottom: 0.55rem;
+            border-bottom: 2px solid var(--accent-light);
+            margin-bottom: 0.9rem;
+        }
+        .card-icon { font-size: 1.15rem; }
+
+        h2.section-title {
+            font-size: 1.65rem;
+            line-height: 1.25;
+            color: var(--primary);
+            margin: 2rem 0 0.7rem;
+            letter-spacing: -0.01em;
+        }
+        h3.subhead {
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            font-size: 1rem;
+            font-weight: 800;
+            color: var(--primary);
+            margin: 1.1rem 0 0.45rem;
+        }
+
+        .eyebrow {
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            font-size: 0.76rem;
+            font-weight: 800;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--accent);
+        }
+
+        .start-hero { text-align: center; padding: 0.4rem 0 0.2rem; }
+        .start-hero h2 {
+            font-size: clamp(1.6rem, 4vw, 2.2rem);
+            line-height: 1.2;
+            color: var(--primary);
+            margin: 0.25rem 0 0.55rem;
+        }
+        .start-hero p {
+            max-width: 40rem;
+            margin: 0 auto;
+            color: var(--text-light);
+        }
+
+        .setup {
+            display: grid;
+            gap: 0.4rem;
+            margin-top: 1.2rem;
+            border-top: 1px solid var(--border);
+            padding-top: 0.6rem;
+        }
+        .setup-block .subhead { margin-top: 0.8rem; }
+        .choice-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+        .choice-btn {
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            font-size: 0.86rem;
+            font-weight: 700;
+            color: var(--text);
+            background: var(--card-bg);
+            border: 2px solid var(--border);
+            border-radius: 8px;
+            padding: 0.5rem 0.8rem;
+            cursor: pointer;
+            transition: border-color 0.15s, background 0.15s, color 0.15s;
+        }
+        .choice-btn:hover { border-color: var(--accent); }
+        .choice-btn.active {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: #ffffff;
+        }
+        .choice-btn .count {
+            font-size: 0.74rem;
+            opacity: 0.8;
+            margin-left: 0.2rem;
+        }
+        .mode-note {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            margin-top: 0.35rem;
+        }
+        .start-actions { margin-top: 1.2rem; text-align: center; }
+
+        .btn {
+            display: inline-block;
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            font-size: 0.92rem;
+            font-weight: 700;
+            border-radius: 10px;
+            padding: 0.7rem 1.2rem;
+            cursor: pointer;
+            text-decoration: none;
+            border: 2px solid transparent;
+            transition: background 0.15s, border-color 0.15s, color 0.15s;
+        }
+        .btn-primary { background: var(--accent); color: #ffffff; }
+        .btn-primary:hover { background: var(--primary); }
+        .btn-soft {
+            background: var(--card-bg);
+            color: var(--text);
+            border-color: var(--border);
+        }
+        .btn-soft:hover { border-color: var(--accent); color: var(--accent); }
+        #start-btn { font-size: 1.05rem; padding: 0.8rem 1.8rem; }
+
+        .game-top {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.7rem 1rem;
+            margin-bottom: 0.8rem;
+        }
+        .progress-wrap { flex: 1 1 240px; min-width: 180px; }
+        .progress-text {
+            display: flex;
+            justify-content: space-between;
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: var(--text-light);
+            margin-bottom: 0.3rem;
+        }
+        .progress-track {
+            height: 10px;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 999px;
+            overflow: hidden;
+        }
+        .progress-bar {
+            height: 100%;
+            width: 0;
+            background: var(--accent);
+            border-radius: 999px;
+            transition: width 0.25s ease;
+        }
+        .hud { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+        .hud-item {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 0.4rem 0.75rem;
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            font-size: 0.78rem;
+            color: var(--text-light);
+            min-width: 96px;
+        }
+        .hud-value {
+            display: block;
+            font-size: 1.15rem;
+            font-weight: 800;
+            color: var(--primary);
+            line-height: 1.2;
+        }
+        .team-box { border-top: 4px solid var(--border); }
+        .team-box.team-a { border-top-color: var(--team-a); }
+        .team-box.team-b { border-top-color: var(--team-b); }
+        .team-box.active { box-shadow: 0 0 0 2px var(--accent); }
+
+        .round-row {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.4rem;
+            margin-bottom: 0.9rem;
+        }
+        .round-badge {
+            display: inline-block;
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            font-size: 0.72rem;
+            font-weight: 800;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: var(--primary);
+            background: var(--accent-light);
+            border-radius: 999px;
+            padding: 0.28rem 0.7rem;
+        }
+        .turn-note {
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: var(--accent);
+        }
+
+        .prompt {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1.4rem 1.2rem;
+            text-align: center;
+            min-height: 130px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 0.35rem;
+        }
+        .prompt-label {
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            color: var(--text-light);
+        }
+        .prompt-word {
+            font-size: clamp(2rem, 6vw, 3.1rem);
+            line-height: 1.15;
+            font-weight: 700;
+            color: var(--primary);
+            word-break: break-word;
+        }
+        .prompt-def {
+            font-size: clamp(1.1rem, 2.6vw, 1.35rem);
+            line-height: 1.55;
+            color: var(--text);
+            max-width: 42rem;
+            margin: 0 auto;
+        }
+        .prompt-gap .blank {
+            display: inline-block;
+            min-width: 4.5rem;
+            border-bottom: 3px solid var(--accent);
+            color: var(--accent);
+            font-weight: 700;
+            margin: 0 0.15rem;
+            line-height: 1.2;
+        }
+        .prompt-hint {
+            font-size: 0.86rem;
+            color: var(--text-light);
+            font-style: italic;
+        }
+
+        .answers {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 0.7rem;
+            margin-top: 0.9rem;
+        }
+        .answer-btn {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.6rem;
+            width: 100%;
+            text-align: left;
+            font-family: 'Georgia', 'Times New Roman', serif;
+            font-size: 1.02rem;
+            line-height: 1.45;
+            color: var(--text);
+            background: var(--card-bg);
+            border: 2px solid var(--border);
+            border-radius: 10px;
+            padding: 0.75rem 0.85rem;
+            cursor: pointer;
+            transition: border-color 0.15s, background 0.15s;
+        }
+        .answer-btn:hover:not(:disabled) {
+            border-color: var(--accent);
+            background: var(--accent-light);
+        }
+        .answer-btn:disabled { cursor: default; }
+        .answer-btn .key {
+            flex: none;
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            font-size: 0.72rem;
+            font-weight: 800;
+            color: var(--text-light);
+            border: 1px solid var(--border);
+            border-radius: 5px;
+            padding: 0.05rem 0.38rem;
+            margin-top: 0.15rem;
+            background: var(--card-bg);
+        }
+        .answer-btn.correct {
+            border-color: var(--success);
+            background: var(--success-bg);
+        }
+        .answer-btn.correct .key { border-color: var(--success); color: var(--success); }
+        .answer-btn.wrong {
+            border-color: var(--error);
+            background: var(--error-bg);
+        }
+        .answer-btn.wrong .key { border-color: var(--error); color: var(--error); }
+
+        .feedback {
+            margin-top: 1rem;
+            border-radius: 10px;
+            border-left: 4px solid var(--accent);
+            background: var(--info-bg);
+            padding: 0.85rem 1rem;
+        }
+        .feedback.good { border-left-color: var(--success); background: var(--success-bg); }
+        .feedback.bad { border-left-color: var(--error); background: var(--error-bg); }
+        .fb-title {
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            font-size: 0.86rem;
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 0.3rem;
+        }
+        .feedback.good .fb-title { color: var(--success); }
+        .feedback.bad .fb-title { color: var(--error); }
+        .fb-entry { font-size: 1.04rem; }
+        .fb-zh { color: var(--text-light); margin-left: 0.35rem; }
+        .fb-week {
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: var(--text-light);
+            margin-left: 0.45rem;
+        }
+        .fb-def { margin-top: 0.2rem; }
+        .fb-example {
+            margin-top: 0.25rem;
+            font-size: 0.92rem;
+            color: var(--text-light);
+        }
+        .feedback-actions { margin-top: 0.7rem; display: flex; justify-content: flex-end; }
+
+        .end-hero { text-align: center; padding: 0.3rem 0 0.8rem; }
+        .end-hero h2 {
+            font-size: clamp(1.6rem, 4vw, 2.2rem);
+            color: var(--primary);
+            line-height: 1.2;
+            margin: 0.3rem 0 0.4rem;
+        }
+        .end-hero p { color: var(--text-light); }
+        .team-results {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 0.7rem;
+            margin: 0.9rem 0;
+        }
+        .team-result {
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 0.8rem 1rem;
+            background: var(--bg);
+            text-align: center;
+        }
+        .team-result.team-a { border-top: 4px solid var(--team-a); background: var(--team-a-bg); }
+        .team-result.team-b { border-top: 4px solid var(--team-b); background: var(--team-b-bg); }
+        .team-result.winner { box-shadow: 0 0 0 2px var(--accent); }
+        .team-result .team-name {
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            font-size: 0.78rem;
+            font-weight: 800;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            color: var(--text-light);
+        }
+        .team-result .team-score {
+            display: block;
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--primary);
+            line-height: 1.2;
+        }
+        .missed-wrap {
+            border-top: 1px solid var(--border);
+            margin-top: 0.9rem;
+            padding-top: 0.4rem;
+        }
+        .missed-list { display: grid; gap: 0.55rem; margin-top: 0.6rem; }
+        .missed-item {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 9px;
+            padding: 0.6rem 0.8rem;
+            font-size: 0.96rem;
+        }
+        .missed-item .word { font-weight: 700; color: var(--primary); }
+        .missed-item .zh { color: var(--text-light); margin-left: 0.35rem; }
+        .missed-item .def { display: block; color: var(--text); margin-top: 0.15rem; }
+        .end-actions {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.6rem;
+            margin-top: 1.3rem;
+        }
+        .perfect {
+            background: var(--success-bg);
+            border: 1px solid var(--success);
+            border-radius: 10px;
+            padding: 0.75rem 0.95rem;
+            text-align: center;
+            color: var(--success);
+            font-weight: 700;
+        }
+
+        .table-wrap { overflow-x: auto; margin-top: 0.8rem; }
+        table.vocab {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.86rem;
+        }
+        table.vocab th, table.vocab td {
+            border: 1px solid var(--border);
+            padding: 0.5rem 0.6rem;
+            vertical-align: top;
+            text-align: left;
+        }
+        table.vocab thead th {
+            background: var(--accent-light);
+            color: var(--primary);
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            font-size: 0.74rem;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+        table.vocab .word { font-weight: 700; color: var(--primary); }
+        table.vocab .zh { color: var(--text-light); font-size: 0.86rem; }
+        details.word-bank summary {
+            cursor: pointer;
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            font-size: 0.86rem;
+            font-weight: 800;
+            color: var(--primary);
+        }
+        .bank-week h3 {
+            margin-top: 1rem;
+        }
+
+        .footer-nav {
+            margin-top: 2rem;
+            padding-top: 1.2rem;
+            border-top: 1px solid var(--border);
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem 1.2rem;
+            justify-content: space-between;
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            font-size: 0.88rem;
+        }
+        .footer-nav a { color: var(--accent); text-decoration: none; font-weight: 700; }
+        .footer-nav a:hover { text-decoration: underline; }
+
+        @media (max-width: 640px) {
+            .course-header { padding: 2.1rem 1rem 1.8rem; }
+            .course-header h1 { font-size: 1.8rem; }
+            .container { padding: 1.2rem 0.75rem 2.5rem; }
+            .card { padding: 1.05rem 1rem; }
+            .answers { grid-template-columns: 1fr; }
+            .prompt { padding: 1.1rem 0.8rem; }
+            .end-actions .btn { flex: 1 1 100%; text-align: center; }
+        }
+
+        @media print {
+            .footer-nav, .start-actions { display: none; }
+            .card { box-shadow: none; }
+        }
+</style>
+    <script src="../theme.js"></script>
+</head>
+<body>
+
+<header class="course-header">
+    <h1>Word Recall</h1>
+    <div class="subtitle">Week 15 vocabulary review game &middot; Weeks 11&ndash;15 &middot; 55 terms</div>
+    <div class="meta">
+        <span><a class="header-home-link" href="../index.html" title="Back to Home">English for Information Technology</a></span>
+        <span>&middot;</span>
+        <span>Dept. of Information Management</span>
+        <span>&middot;</span>
+        <span>Week 15</span>
+    </div>
+</header>
+
+<main class="container">
+    <section class="lead">
+        <p><strong>Three question types, one word pool.</strong> Match words to their Chinese meanings, choose the word that fits a definition, and complete an example sentence. Every term comes from Weeks 11&ndash;15: cloud and data centres, AI at work, projects and releases, platforms and age rules, and the Week 15 reading.</p>
+        <p><strong>Solo or two teams.</strong> Correct answers score <strong>+10</strong>. In team mode, the two teams take turns; in solo mode, build a streak. At the end, you get a list of the words to review.</p>
+    </section>
+
+    <section class="card" id="game" aria-label="Word Recall game">
+        <!-- Start screen -->
+        <div id="screen-start" class="screen">
+            <div class="start-hero">
+                <div class="eyebrow">Word Recall &middot; Vocabulary review</div>
+                <h2>How many words can you bring back?</h2>
+                <p>Pick your weeks, choose how many questions to play, and decide between solo play and a two-team showdown.</p>
+            </div>
+            <div class="setup">
+                <div class="setup-block">
+                    <h3 class="subhead">1. Choose the word pool</h3>
+                    <div class="choice-row" id="week-choices"></div>
+                </div>
+                <div class="setup-block">
+                    <h3 class="subhead">2. How many questions?</h3>
+                    <div class="choice-row" id="length-choices"></div>
+                </div>
+                <div class="setup-block">
+                    <h3 class="subhead">3. Who is playing?</h3>
+                    <div class="choice-row" id="mode-choices">
+                        <button type="button" class="choice-btn" data-mode="solo">Solo</button>
+                        <button type="button" class="choice-btn" data-mode="teams">Two teams</button>
+                    </div>
+                    <p class="mode-note" id="mode-note"></p>
+                </div>
+            </div>
+            <div class="start-actions">
+                <button type="button" class="btn btn-primary" id="start-btn">Start game &rarr;</button>
+            </div>
+        </div>
+
+        <!-- Play screen -->
+        <div id="screen-play" class="screen" hidden>
+            <div class="game-top">
+                <div class="progress-wrap">
+                    <div class="progress-text">
+                        <span id="progress-label">Question 1</span>
+                        <span id="progress-count">1 / 10</span>
+                    </div>
+                    <div class="progress-track" role="progressbar" aria-label="Game progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress-bar-wrap">
+                        <div class="progress-bar" id="progress-bar"></div>
+                    </div>
+                </div>
+                <div class="hud" id="hud"></div>
+            </div>
+            <div class="round-row">
+                <span class="round-badge" id="round-badge">Meaning match</span>
+                <span class="turn-note" id="turn-note"></span>
+            </div>
+            <div class="prompt" id="prompt"></div>
+            <div class="answers" id="answers" role="group" aria-label="Answer choices"></div>
+            <div class="feedback" id="feedback" role="status" aria-live="polite" hidden></div>
+            <div class="feedback-actions">
+                <button type="button" class="btn btn-primary" id="next-btn" hidden>Next question &rarr;</button>
+            </div>
+        </div>
+
+        <!-- End screen -->
+        <div id="screen-end" class="screen" hidden>
+            <div class="end-hero">
+                <div class="eyebrow">Game complete</div>
+                <h2 id="end-title"></h2>
+                <p id="end-summary"></p>
+            </div>
+            <div class="team-results" id="end-teams" hidden></div>
+            <div class="missed-wrap" id="missed-wrap">
+                <h3 class="subhead" style="margin-top:0.9rem;">Words to review</h3>
+                <div class="missed-list" id="missed-list"></div>
+            </div>
+            <div class="end-actions">
+                <button type="button" class="btn btn-primary" id="again-btn">Play again</button>
+                <button type="button" class="btn btn-soft" id="settings-btn">Change settings</button>
+                <a class="btn btn-soft" href="Week15_Rephrasing_Lab.html">Back to the Week 15 lesson</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="card" aria-label="Word bank">
+        <details class="word-bank">
+            <summary>Word bank: all 55 terms from Weeks 11&ndash;15</summary>
+            <p style="font-size:0.9rem;color:var(--text-light);margin-top:0.5rem;">Use this list to preview or review the vocabulary before you play.</p>
+            <div id="word-bank-list"></div>
+        </details>
+    </section>
+
+    <nav class="footer-nav">
+        <a href="Week15_Rephrasing_Lab.html">&larr; Week 15: Rephrasing Lab</a>
+        <a href="Supplementary_Holiday_Booking_Data.html">Supplementary reading</a>
+        <a href="gomoku.html">Week 15 Gomoku &rarr;</a>
+        <a href="../index.html">&larr; Back to home</a>
+    </nav>
+</main>
+
+<script>
+var WORD_RECALL_DATA = [{"week":11,"word":"region","zh":"區域","definition":"One large area of a cloud provider’s network, such as Singapore or Frankfurt.","example":"The rule was pushed to the Singapore region first.","gap":"The rule was pushed to the Singapore ___ first."},{"week":11,"word":"availability zone","zh":"可用區","definition":"A separate set of machines inside a region, so one failure cannot take everything down.","example":"Requests to one availability zone were timing out.","gap":"Requests to one ___ were timing out."},{"week":11,"word":"replica","zh":"副本","definition":"A copy of the data kept on another machine.","example":"The replica was already under heavy load.","gap":"The ___ was already under heavy load."},{"week":11,"word":"failover","zh":"容錯切換","definition":"Moving traffic to a working copy when one part fails.","example":"Failover to the second region took eight minutes.","gap":"___ to the second region took eight minutes."},{"week":11,"word":"saturated","zh":"滿載的","definition":"Still running, but unable to handle more work.","example":"The replica was saturated, not down.","gap":"The replica was ___, not down."},{"week":11,"word":"roll back","zh":"回滾","definition":"To return a system to the version before a change.","example":"At 03:11 she rolled the change back.","gap":"The team had to ___ the change after the error was found."},{"week":11,"word":"status page","zh":"狀態頁","definition":"A public page that says whether a service is working.","example":"The status page was updated once.","gap":"The ___ was updated once."},{"week":11,"word":"downtime","zh":"停機時間","definition":"Time when a service is not available.","example":"The downtime was fifteen minutes.","gap":"The ___ was fifteen minutes."},{"week":11,"word":"latency","zh":"延遲","definition":"The delay before a response arrives.","example":"Latency climbed for four minutes.","gap":"___ climbed for four minutes."},{"week":11,"word":"post-mortem","zh":"事後檢討","definition":"A meeting after an incident to find the cause without blaming people.","example":"The team held a post-mortem on Friday.","gap":"The team held a ___ on Friday."},{"week":11,"word":"staging environment","zh":"預備環境","definition":"A test copy of a system, used before a change goes live.","example":"The rule had been tested in staging.","gap":"The rule had been tested in a ___ before it went live."},{"week":11,"word":"traffic","zh":"流量","definition":"The requests arriving at a service.","example":"That region carries the least traffic at night.","gap":"That region carries the least ___ at night."},{"week":12,"word":"automate","zh":"自動化","definition":"To make a process run without a person doing it.","example":"Some jobs will be automated completely.","gap":"New tools can ___ routine tasks so people do not repeat them."},{"week":12,"word":"augment","zh":"增強","definition":"To add to something rather than replace it.","example":"Other jobs will be augmented: the work changes.","gap":"AI tools can ___ a worker's skills rather than replace the worker."},{"week":12,"word":"displace","zh":"取代（人力）","definition":"To remove a worker from a job.","example":"The report asks whether AI will displace younger workers.","gap":"The report asks whether AI will ___ younger workers."},{"week":12,"word":"headcount","zh":"員工人數","definition":"The number of people employed by a company.","example":"They expect to save money on headcount.","gap":"They expect to save money on ___."},{"week":12,"word":"exposed","zh":"受影響的","definition":"Likely to be affected by a risk.","example":"The most exposed sectors are finance and software.","gap":"The most ___ sectors are finance and software."},{"week":12,"word":"benchmark","zh":"基準","definition":"A standard test used to compare systems.","example":"The benchmark measures how much of a task a model can finish.","gap":"The ___ measures how much of a task a model can finish."},{"week":12,"word":"productivity","zh":"生產力","definition":"The amount produced for a given amount of work.","example":"The tools are sold as a way to raise productivity.","gap":"The tools are sold as a way to raise ___."},{"week":12,"word":"forecast","zh":"預測","definition":"A statement about what is likely to happen.","example":"The forecast depends on the price of the tools.","gap":"The ___ depends on the price of the tools."},{"week":12,"word":"adoption","zh":"採用","definition":"The act of starting to use something.","example":"Adoption may slow down if costs stay high.","gap":"___ may slow down if costs stay high."},{"week":12,"word":"reskill","zh":"重新培訓技能","definition":"To learn new skills for a new kind of work.","example":"Some workers will need to reskill.","gap":"Some workers will need to ___."},{"week":12,"word":"caveat","zh":"但書；注意事項","definition":"A warning that limits how a claim should be read.","example":"There is one important caveat: the data is only four years long.","gap":"There is one important ___: the data is only four years long."},{"week":12,"word":"routine","zh":"例行的","definition":"Ordinary and repeated, not special.","example":"If routine tasks are automated, junior roles will change.","gap":"If ___ tasks are automated, junior roles will change."},{"week":12,"word":"token","zh":"詞元","definition":"A small piece of text that a model reads or produces.","example":"AI use is measured in tokens.","gap":"Each ___ is a small piece of text that a model reads or produces."},{"week":13,"word":"sprint","zh":"衝刺（開發週期）","definition":"A short, fixed period of work, usually one to four weeks.","example":"His team has one sprint of two weeks.","gap":"His team has one ___ of two weeks."},{"week":13,"word":"backlog","zh":"待辦清單","definition":"The list of work waiting to be done.","example":"The backlog was empty enough to feel calm.","gap":"The ___ was empty enough to feel calm."},{"week":13,"word":"scope creep","zh":"範圍蔓延","definition":"A project growing slowly through small additions.","example":"Adding a filter, then a logo, is scope creep.","gap":"Adding a filter, then a logo, is ___."},{"week":13,"word":"stakeholder","zh":"利害關係人","definition":"Anyone affected by a project or able to ask for changes.","example":"The stakeholder said it would take one day.","gap":"The ___ said it would take one day."},{"week":13,"word":"milestone","zh":"里程碑","definition":"An important point in a plan, such as a demo.","example":"The demo was the milestone, and it could not move.","gap":"The demo was the ___, and it could not move."},{"week":13,"word":"blocker","zh":"阻礙","definition":"Something that stops other work from finishing.","example":"The new feature blocked two other deliverables.","gap":"The missing API key was a ___ that stopped two other tasks."},{"week":13,"word":"estimate","zh":"估時","definition":"A judgement of how long work will take.","example":"Po-Han estimated the feature at two days.","gap":"It is hard to ___ how long a new feature will take."},{"week":13,"word":"prioritise","zh":"排優先順序","definition":"To decide what matters most and do it first.","example":"The team prioritised the demo.","gap":"When time is short, teams must ___ the demo and postpone the rest."},{"week":13,"word":"deliverable","zh":"交付項目","definition":"Something the team must produce for the client.","example":"The export was one of three deliverables.","gap":"The export was the main ___ the team had to finish."},{"week":13,"word":"sign off","zh":"核准","definition":"To give official approval to a plan or a release.","example":"They signed off the shorter scope in writing.","gap":"The client must ___ the shorter scope in writing before work starts."},{"week":13,"word":"handover","zh":"交接","definition":"Passing work and information to the next person or sprint.","example":"The handover note listed the postponed work.","gap":"The ___ note listed the postponed work."},{"week":13,"word":"retrospective","zh":"回顧會議","definition":"A short meeting after a sprint to improve the next one.","example":"In the retrospective, the team wrote one sentence.","gap":"In the ___, the team wrote one sentence."},{"week":14,"word":"ban","zh":"禁令","definition":"An official rule that something is not allowed.","example":"The UK announced a ban on social media for under-16s.","gap":"The UK announced a ___ on social media for under-16s."},{"week":14,"word":"age assurance","zh":"年齡保證","definition":"A method for checking or estimating a user’s age.","example":"The government says it will use highly effective age assurance.","gap":"The government says it will use highly effective ___."},{"week":14,"word":"verification","zh":"驗證","definition":"The act of proving that something is true.","example":"Photo ID matching is a form of verification.","gap":"Photo ID matching is a form of ___."},{"week":14,"word":"exemption","zh":"豁免","definition":"Official permission not to follow a rule.","example":"A ban needs a narrow list of exemptions.","gap":"The ban may allow one narrow ___ for a specific service."},{"week":14,"word":"regulator","zh":"監管機關","definition":"An official body that supervises an industry.","example":"Ofcom is the regulator for online platforms.","gap":"Ofcom is the ___ for online platforms."},{"week":14,"word":"enforce","zh":"執行","definition":"To make people obey a rule.","example":"The regulator will enforce the age checks.","gap":"The regulator will ___ the age checks."},{"week":14,"word":"comply","zh":"遵守","definition":"To do what a rule requires.","example":"Companies must comply with the new law.","gap":"Companies must ___ with the new law."},{"week":14,"word":"supervise","zh":"監督","definition":"To watch an activity to make sure it is done correctly.","example":"Parents will lose the ability to supervise accounts.","gap":"Parents will lose the ability to ___ accounts."},{"week":14,"word":"oversight","zh":"監督","definition":"The general work of checking that a system is safe and fair.","example":"The bill calls for independent oversight.","gap":"The bill calls for independent ___."},{"week":14,"word":"bypass","zh":"繞過","definition":"To avoid a rule or a check.","example":"A VPN can bypass a location check.","gap":"A VPN can ___ a location check."},{"week":14,"word":"legislation","zh":"法規","definition":"A law or a set of laws.","example":"The legislation could be challenged in the courts.","gap":"The ___ could be challenged in the courts."},{"week":14,"word":"VPN","zh":"虛擬私人網路","definition":"A service that hides a user’s location.","example":"Some teenagers already use a VPN.","gap":"Some teenagers already use a ___."},{"week":15,"word":"inadvertently","zh":"無意間地","definition":"Without meaning to; by accident.","example":"The hotel websites inadvertently exposed booking details.","gap":"The hotel websites ___ exposed booking details."},{"week":15,"word":"expose","zh":"暴露","definition":"To make something visible or accessible when it should be protected.","example":"A configuration issue can expose reservation information to third parties.","gap":"A configuration issue can ___ reservation information to third parties."},{"week":15,"word":"leak","zh":"外洩","definition":"A situation where private data becomes known by accident.","example":"A leak in one place can affect people somewhere else.","gap":"A ___ in one place can affect people somewhere else."},{"week":15,"word":"reservation","zh":"訂位","definition":"An arrangement to keep a seat, room or trip for someone.","example":"The hotel received the reservation through its own booking software.","gap":"The hotel received the ___ through its own booking software."},{"week":15,"word":"retention","zh":"留存","definition":"The act of keeping something, such as data, for a period of time.","example":"Data retention rules are weak.","gap":"Data ___ rules are weak."},{"week":15,"word":"authentication","zh":"驗證","definition":"The process of checking who a user is.","example":"She turned on multi-factor authentication.","gap":"She turned on multi-factor ___."}];
+</script>
+<script>
+(function () {
+    'use strict';
+
+    var WORDS = WORD_RECALL_DATA;
+    var TYPE_LABELS = {
+        meaning: 'Meaning match',
+        definition: 'Definition check',
+        gap: 'Sentence gap'
+    };
+    var WEEKS = [11, 12, 13, 14, 15];
+
+    var state = {
+        filter: 'all',
+        length: 10,
+        mode: 'solo',
+        questions: [],
+        index: 0,
+        score: 0,
+        teamScores: [0, 0],
+        streak: 0,
+        bestStreak: 0,
+        correctCount: 0,
+        missed: [],
+        answered: false
+    };
+
+    function $(sel) { return document.querySelector(sel); }
+    function $$(sel) { return Array.prototype.slice.call(document.querySelectorAll(sel)); }
+
+    function esc(value) {
+        return String(value).replace(/[&<>"']/g, function (ch) {
+            return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch];
+        });
+    }
+
+    function shuffle(list) {
+        var arr = list.slice();
+        for (var i = arr.length - 1; i > 0; i--) {
+            var j = Math.floor(Math.random() * (i + 1));
+            var tmp = arr[i];
+            arr[i] = arr[j];
+            arr[j] = tmp;
+        }
+        return arr;
+    }
+
+    function poolFor(filter) {
+        if (filter === 'all') return WORDS.slice();
+        return WORDS.filter(function (w) { return String(w.week) === String(filter); });
+    }
+
+    function lengthOptionsFor(pool) {
+        var n = pool.length;
+        var opts = [10, 20, 30].filter(function (x) { return x < n; });
+        opts.push(n);
+        return opts.filter(function (x, i, arr) { return arr.indexOf(x) === i; })
+            .sort(function (a, b) { return a - b; });
+    }
+
+    function showScreen(name) {
+        ['start', 'play', 'end'].forEach(function (s) {
+            var el = $('#screen-' + s);
+            if (el) el.hidden = (s !== name);
+        });
+    }
+
+    function renderWeekChoices() {
+        var html = '<button type="button" class="choice-btn' + (state.filter === 'all' ? ' active' : '') +
+            '" data-filter="all" aria-pressed="' + (state.filter === 'all') + '">All weeks <span class="count">' + WORDS.length + '</span></button>';
+        WEEKS.forEach(function (week) {
+            var count = WORDS.filter(function (w) { return w.week === week; }).length;
+            var active = state.filter === String(week);
+            html += '<button type="button" class="choice-btn' + (active ? ' active' : '') +
+                '" data-filter="' + week + '" aria-pressed="' + active + '">Week ' + week +
+                ' <span class="count">' + count + '</span></button>';
+        });
+        var wrap = $('#week-choices');
+        wrap.innerHTML = html;
+        $$('#week-choices .choice-btn').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+                state.filter = btn.getAttribute('data-filter');
+                renderWeekChoices();
+                renderLengthChoices();
+            });
+        });
+    }
+
+    function renderLengthChoices() {
+        var pool = poolFor(state.filter);
+        var opts = lengthOptionsFor(pool);
+        if (opts.indexOf(state.length) === -1) {
+            state.length = opts[0];
+        }
+        var wrap = $('#length-choices');
+        wrap.innerHTML = opts.map(function (n) {
+            var label = (n === pool.length) ? ('All ' + n) : (n + ' questions');
+            var active = state.length === n;
+            return '<button type="button" class="choice-btn' + (active ? ' active' : '') +
+                '" data-length="' + n + '" aria-pressed="' + active + '">' + label + '</button>';
+        }).join('');
+        $$('#length-choices .choice-btn').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+                state.length = parseInt(btn.getAttribute('data-length'), 10);
+                renderLengthChoices();
+            });
+        });
+    }
+
+    function renderModeChoices() {
+        $$('#mode-choices .choice-btn').forEach(function (btn) {
+            var active = btn.getAttribute('data-mode') === state.mode;
+            btn.classList.toggle('active', active);
+            btn.setAttribute('aria-pressed', String(active));
+        });
+        $('#mode-note').textContent = state.mode === 'teams'
+            ? 'Two teams take turns. Each correct answer is worth +10 for the active team.'
+            : 'One player. Each correct answer is worth +10. Build a streak and see how many words you can recall.';
+    }
+
+    function pickDistractors(target, pool, labelOf) {
+        var chosen = [];
+        var seen = {};
+        seen[labelOf(target)] = true;
+        var candidates = shuffle(pool).concat(shuffle(WORDS));
+        for (var i = 0; i < candidates.length && chosen.length < 3; i++) {
+            var item = candidates[i];
+            if (item.word === target.word) continue;
+            var label = labelOf(item);
+            if (seen[label]) continue;
+            seen[label] = true;
+            chosen.push(item);
+        }
+        return chosen;
+    }
+
+    function buildOptions(word, type, pool) {
+        var labelOf = (type === 'meaning')
+            ? function (w) { return w.zh; }
+            : function (w) { return w.word; };
+        var distractors = pickDistractors(word, pool, labelOf);
+        var options = [{ label: labelOf(word), correct: true, entry: word }];
+        distractors.forEach(function (d) {
+            options.push({ label: labelOf(d), correct: false, entry: d });
+        });
+        return shuffle(options);
+    }
+
+    function startGame() {
+        var pool = poolFor(state.filter);
+        var count = Math.min(state.length, pool.length);
+        var picked = shuffle(pool).slice(0, count);
+        var types = ['meaning', 'definition', 'gap'];
+        var questions = picked.map(function (word, i) {
+            var type = types[i % types.length];
+            return { word: word, type: type, options: buildOptions(word, type, pool) };
+        });
+        questions = shuffle(questions);
+
+        state.questions = questions;
+        state.index = 0;
+        state.score = 0;
+        state.teamScores = [0, 0];
+        state.streak = 0;
+        state.bestStreak = 0;
+        state.correctCount = 0;
+        state.missed = [];
+        state.answered = false;
+        showScreen('play');
+        renderQuestion();
+    }
+
+    function updateHud() {
+        var html = '';
+        if (state.mode === 'teams') {
+            var active = state.index % 2;
+            html += '<div class="hud-item team-box team-a' + (active === 0 ? ' active' : '') + '"><span class="hud-label">Team A</span><span class="hud-value">' + state.teamScores[0] + '</span></div>';
+            html += '<div class="hud-item team-box team-b' + (active === 1 ? ' active' : '') + '"><span class="hud-label">Team B</span><span class="hud-value">' + state.teamScores[1] + '</span></div>';
+        } else {
+            html += '<div class="hud-item"><span class="hud-label">Score</span><span class="hud-value">' + state.score + '</span></div>';
+            html += '<div class="hud-item"><span class="hud-label">Streak</span><span class="hud-value">' + state.streak + '</span></div>';
+        }
+        $('#hud').innerHTML = html;
+    }
+
+    function renderQuestion() {
+        var q = state.questions[state.index];
+        var total = state.questions.length;
+        state.answered = false;
+
+        $('#progress-label').textContent = 'Question ' + (state.index + 1);
+        $('#progress-count').textContent = (state.index + 1) + ' / ' + total;
+        var pct = Math.round((state.index / total) * 100);
+        $('#progress-bar').style.width = pct + '%';
+        $('#progress-bar-wrap').setAttribute('aria-valuenow', String(pct));
+
+        updateHud();
+
+        $('#round-badge').textContent = TYPE_LABELS[q.type];
+        var turn = '';
+        if (state.mode === 'teams') {
+            turn = 'Team ' + (state.index % 2 === 0 ? 'A' : 'B') + "'s turn";
+        }
+        $('#turn-note').textContent = turn;
+
+        var prompt = $('#prompt');
+        if (q.type === 'meaning') {
+            prompt.innerHTML = '<div class="prompt-label">What does this word mean?</div>' +
+                '<div class="prompt-word">' + esc(q.word.word) + '</div>' +
+                '<div class="prompt-hint">Choose the correct Chinese meaning.</div>';
+        } else if (q.type === 'definition') {
+            prompt.innerHTML = '<div class="prompt-label">Which word matches this definition?</div>' +
+                '<div class="prompt-def">&ldquo;' + esc(q.word.definition) + '&rdquo;</div>';
+        } else {
+            var gap = esc(q.word.gap);
+            prompt.innerHTML = '<div class="prompt-label">Which word completes the sentence?</div>' +
+                '<div class="prompt-def prompt-gap">' + gap.replace('___', '<span class="blank">___</span>') + '</div>';
+        }
+
+        var answers = $('#answers');
+        answers.innerHTML = q.options.map(function (opt, i) {
+            return '<button type="button" class="answer-btn" data-index="' + i + '">' +
+                '<span class="key">' + (i + 1) + '</span><span>' + esc(opt.label) + '</span></button>';
+        }).join('');
+        $$('.answer-btn').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+                chooseAnswer(parseInt(btn.getAttribute('data-index'), 10));
+            });
+        });
+
+        var fb = $('#feedback');
+        fb.hidden = true;
+        fb.className = 'feedback';
+        fb.innerHTML = '';
+        var next = $('#next-btn');
+        next.hidden = true;
+        next.textContent = 'Next question \u2192';
+    }
+
+    function chooseAnswer(optionIndex) {
+        if (state.answered) return;
+        var q = state.questions[state.index];
+        var chosen = q.options[optionIndex];
+        if (!chosen) return;
+        state.answered = true;
+
+        var buttons = $$('.answer-btn');
+        buttons.forEach(function (btn, i) {
+            btn.disabled = true;
+            if (q.options[i].correct) btn.classList.add('correct');
+            if (i === optionIndex && !chosen.correct) btn.classList.add('wrong');
+        });
+
+        var team = state.mode === 'teams' ? (state.index % 2) : -1;
+        var isCorrect = chosen.correct;
+        var who = state.mode === 'teams' ? ('Team ' + (team === 0 ? 'A' : 'B')) : '';
+
+        if (isCorrect) {
+            state.correctCount++;
+            state.streak++;
+            if (state.streak > state.bestStreak) state.bestStreak = state.streak;
+            if (state.mode === 'teams') state.teamScores[team] += 10;
+            else state.score += 10;
+        } else {
+            state.streak = 0;
+            state.missed.push(q.word);
+        }
+
+        var fb = $('#feedback');
+        fb.hidden = false;
+        fb.className = 'feedback ' + (isCorrect ? 'good' : 'bad');
+        var title = isCorrect
+            ? ((state.mode === 'teams' ? who + ' ' : '') + 'correct! +10 points')
+            : 'Not quite. The correct answer is <strong>' + esc(q.word.word) + '</strong>.';
+        fb.innerHTML = '<div class="fb-title">' + title + '</div>' +
+            '<div class="fb-entry"><strong>' + esc(q.word.word) + '</strong>' +
+            '<span class="fb-zh">' + esc(q.word.zh) + '</span>' +
+            '<span class="fb-week">Week ' + q.word.week + '</span></div>' +
+            '<p class="fb-def">' + esc(q.word.definition) + '</p>' +
+            '<p class="fb-example"><em>' + esc(q.word.example) + '</em></p>';
+
+        updateHud();
+
+        var next = $('#next-btn');
+        next.hidden = false;
+        next.textContent = (state.index === state.questions.length - 1)
+            ? 'See results \u2192'
+            : 'Next question \u2192';
+        next.focus();
+    }
+
+    function nextQuestion() {
+        if (!state.answered) return;
+        state.index++;
+        if (state.index >= state.questions.length) {
+            endGame();
+        } else {
+            renderQuestion();
+        }
+    }
+
+    function endGame() {
+        showScreen('end');
+        var total = state.questions.length;
+        var pct = total ? Math.round((state.correctCount / total) * 100) : 0;
+
+        var endTeams = $('#end-teams');
+        endTeams.hidden = true;
+        endTeams.innerHTML = '';
+
+        if (state.mode === 'teams') {
+            var a = state.teamScores[0];
+            var b = state.teamScores[1];
+            var title = (a === b) ? 'It is a tie!' : ('Team ' + (a > b ? 'A' : 'B') + ' wins!');
+            $('#end-title').textContent = title;
+            $('#end-summary').textContent = state.correctCount + ' of ' + total + ' answers correct (' + pct + '%).';
+            endTeams.hidden = false;
+            endTeams.innerHTML =
+                '<div class="team-result team-a' + (a >= b ? ' winner' : '') + '"><span class="team-name">Team A</span><span class="team-score">' + a + '</span></div>' +
+                '<div class="team-result team-b' + (b >= a ? ' winner' : '') + '"><span class="team-name">Team B</span><span class="team-score">' + b + '</span></div>';
+        } else {
+            var max = total * 10;
+            var title = pct === 100 ? 'Perfect round!' : (pct >= 80 ? 'Strong recall!' : (pct >= 60 ? 'Good work!' : 'Keep practising!'));
+            $('#end-title').textContent = title;
+            $('#end-summary').textContent = 'You scored ' + state.score + ' / ' + max + ' (' + state.correctCount + ' of ' + total + ' correct). Best streak: ' + state.bestStreak + '.';
+        }
+
+        // Unique missed words, in the order they were missed.
+        var seen = {};
+        var missed = state.missed.filter(function (w) {
+            if (seen[w.word]) return false;
+            seen[w.word] = true;
+            return true;
+        });
+        var missedWrap = $('#missed-wrap');
+        if (!missed.length) {
+            missedWrap.innerHTML = '<div class="perfect">No missed words — you recalled every term in this round.</div>';
+        } else {
+            var missedHtml = missed.map(function (w) {
+                return '<div class="missed-item"><span class="word">' + esc(w.word) + '</span>' +
+                    '<span class="zh">' + esc(w.zh) + '</span>' +
+                    '<span class="fb-week">Week ' + w.week + '</span>' +
+                    '<span class="def">' + esc(w.definition) + '</span></div>';
+            }).join('');
+            missedWrap.innerHTML = '<h3 class="subhead" style="margin-top:0.9rem;">Words to review</h3>' +
+                '<div class="missed-list">' + missedHtml + '</div>';
+        }
+    }
+
+    function renderWordBank() {
+        var wrap = $('#word-bank-list');
+        if (!wrap) return;
+        var byWeek = {};
+        WORDS.forEach(function (w) {
+            if (!byWeek[w.week]) byWeek[w.week] = [];
+            byWeek[w.week].push(w);
+        });
+        wrap.innerHTML = WEEKS.filter(function (week) { return byWeek[week]; }).map(function (week) {
+            var rows = byWeek[week].map(function (w) {
+                return '<tr><td><span class="word">' + esc(w.word) + '</span><br><span class="zh">' + esc(w.zh) + '</span></td>' +
+                    '<td>' + esc(w.definition) + '</td>' +
+                    '<td>' + esc(w.example) + '</td></tr>';
+            }).join('');
+            return '<div class="bank-week"><h3>' + weekTitle(week) + '</h3>' +
+                '<div class="table-wrap"><table class="vocab"><thead><tr><th>Word</th><th>Meaning</th><th>Example</th></tr></thead>' +
+                '<tbody>' + rows + '</tbody></table></div></div>';
+        }).join('');
+    }
+
+    function weekTitle(week) {
+        var names = {
+            11: 'Week 11: Cloud &amp; Data Centres',
+            12: 'Week 12: AI at Work',
+            13: 'Week 13: Projects &amp; Releases',
+            14: 'Week 14: Platforms &amp; Age Rules',
+            15: 'Week 15: Rephrasing Lab &mdash; The Booking That Came Back'
+        };
+        return names[week] || ('Week ' + week);
+    }
+
+    function init() {
+        renderWeekChoices();
+        renderLengthChoices();
+        renderModeChoices();
+
+        $$('#mode-choices .choice-btn').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+                state.mode = btn.getAttribute('data-mode');
+                renderModeChoices();
+            });
+        });
+
+        $('#start-btn').addEventListener('click', startGame);
+        $('#next-btn').addEventListener('click', nextQuestion);
+
+        $('#again-btn').addEventListener('click', startGame);
+        $('#settings-btn').addEventListener('click', function () {
+            renderWeekChoices();
+            renderLengthChoices();
+            renderModeChoices();
+            showScreen('start');
+        });
+
+        document.addEventListener('keydown', function (e) {
+            if ($('#screen-play').hidden) return;
+            if (!state.answered) {
+                var n = parseInt(e.key, 10);
+                if (n >= 1 && n <= 4) {
+                    e.preventDefault();
+                    chooseAnswer(n - 1);
+                }
+            } else if (e.key === 'Enter' && document.activeElement !== $('#next-btn')) {
+                e.preventDefault();
+                nextQuestion();
+            }
+        });
+
+        renderWordBank();
+    }
+
+    init();
+})();
+</script>
+
+</body>
+</html>
