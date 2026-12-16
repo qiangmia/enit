@@ -1,0 +1,97 @@
+{
+  "version": 1,
+  "kind": "read-aloud chunks",
+  "generated_at": "2026-12-16T17:40:35Z",
+  "model": "heygen/heygen-voice-1-turbo:free",
+  "voice": "nadine",
+  "chunks": [
+    {
+      "file": "c01.mp3",
+      "text": "On a Sunday night in November, Chen Jia-Ru booked a winter holiday."
+    },
+    {
+      "file": "c02.mp3",
+      "text": "She used an online travel agency, typed in her passport number, date of birth, phone number and email address, and paid for the flight and the hotel. The confirmation arrived in seconds."
+    },
+    {
+      "file": "c03.mp3",
+      "text": "The trip itself was easy."
+    },
+    {
+      "file": "c04.mp3",
+      "text": "Jia-Ru thought she had dealt with two companies: an airline and a hotel. In fact her details moved through a longer chain."
+    },
+    {
+      "file": "c05.mp3",
+      "text": "The travel agency kept the record. A global distribution system passed the booking to the airline and to a partner airline on one leg of the trip."
+    },
+    {
+      "file": "c06.mp3",
+      "text": "The airport needed the passenger list. The hotel received the reservation through its own booking software."
+    },
+    {
+      "file": "c07.mp3",
+      "text": "The brand she recognised was only one part of the chain."
+    },
+    {
+      "file": "c08.mp3",
+      "text": "Two weeks after she came home, an email arrived. It quoted her real booking reference, her stay dates and her room rate, and asked her to confirm a payment."
+    },
+    {
+      "file": "c09.mp3",
+      "text": "It looked official. If she had not checked the sender address, she would have paid."
+    },
+    {
+      "file": "c10.mp3",
+      "text": "Jia-Ru phoned the hotel. The manager said a configuration issue in a third-party booking tool had exposed some reservation information."
+    },
+    {
+      "file": "c11.mp3",
+      "text": "No payment card details had been affected, she said, and the company was taking data protection seriously."
+    },
+    {
+      "file": "c12.mp3",
+      "text": "The message was calm, but it did not answer the question Jia-Ru cared about: who else had seen her details?"
+    },
+    {
+      "file": "c13.mp3",
+      "text": "A security researcher later explained why this kind of leak is common."
+    },
+    {
+      "file": "c14.mp3",
+      "text": "In 2019, a study of more than 1,500 hotel websites in 54 countries found that about two thirds inadvertently exposed reservation information to third parties such as advertising companies."
+    },
+    {
+      "file": "c15.mp3",
+      "text": "Sometimes an email address and a booking reference were enough to open a reservation and see the guest's name, dates and contact details."
+    },
+    {
+      "file": "c16.mp3",
+      "text": "Jia-Ru changed her password and turned on multi-factor authentication. She also created a separate email address for travel bookings."
+    },
+    {
+      "file": "c17.mp3",
+      "text": "But she could not change the most valuable detail in the file: her passport number. A new passport would still carry the same name and date of birth."
+    },
+    {
+      "file": "c18.mp3",
+      "text": "A friend told her to book direct next time. That can help, but it is not a guarantee."
+    },
+    {
+      "file": "c19.mp3",
+      "text": "A hotel website may use another company's reservation software, and an airline may still share a passenger name record with partners."
+    },
+    {
+      "file": "c20.mp3",
+      "text": "One privacy expert put it bluntly: data retention rules are weak, and travellers have little control once the booking is made."
+    },
+    {
+      "file": "c21.mp3",
+      "text": "\"This is not a problem that individual travellers can solve alone,\" the expert said. \"What is needed is a change in laws and business practices.\" A holiday lasts a week."
+    },
+    {
+      "file": "c22.mp3",
+      "text": "The booking data may last much longer."
+    }
+  ]
+}

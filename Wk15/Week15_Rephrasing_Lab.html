@@ -576,16 +576,24 @@
             <figcaption>A booking takes seconds. The data can travel much further. Photo: Unsplash.</figcaption>
         </figure>
 
-        <p class="audio-note">Tap a highlighted word for its definition.</p>
+        <p class="audio-note">Read along: tap &#9654; for narration. Tap a highlighted word for its definition.</p>
 
         <div class="article">
+                <button type="button" class="para-play" onclick="playThisPara(this)" aria-label="Play narration for this paragraph">&#9654;</button>
                 <p class="readalong-para dropcap" id="para-1">On a Sunday night in November, Chen Jia-Ru booked a winter holiday. She used an online travel agency, typed in her passport number, date of birth, phone number and email address, and paid for the flight and the hotel. The confirmation arrived in seconds. The trip itself was easy.</p>
+                <button type="button" class="para-play" onclick="playThisPara(this)" aria-label="Play narration for this paragraph">&#9654;</button>
                 <p class="readalong-para" id="para-2">Jia-Ru thought she had dealt with two companies: an airline and a hotel. In fact her details moved through a longer chain. The travel agency kept the record. A <span class="keyword" data-def="A large computer system that shares flight and hotel booking data between travel companies." data-zh="全球分銷系統">global distribution system</span> passed the booking to the airline and to a partner airline on one leg of the trip. The airport needed the passenger list. The hotel received the reservation through its own booking software. The brand she recognised was only one part of the chain.</p>
+                <button type="button" class="para-play" onclick="playThisPara(this)" aria-label="Play narration for this paragraph">&#9654;</button>
                 <p class="readalong-para" id="para-3">Two weeks after she came home, an email arrived. It quoted her real <span class="keyword" data-def="A short code that identifies a reservation." data-zh="訂位代號">booking reference</span>, her stay dates and her room rate, and asked her to confirm a payment. It looked official. If she had not checked the sender address, she would have paid.</p>
+                <button type="button" class="para-play" onclick="playThisPara(this)" aria-label="Play narration for this paragraph">&#9654;</button>
                 <p class="readalong-para" id="para-4">Jia-Ru phoned the hotel. The manager said a <span class="keyword" data-def="A wrong setting in a system, not a broken part." data-zh="設定問題">configuration issue</span> in a third-party booking tool had exposed some reservation information. No payment card details had been affected, she said, and the company was taking data protection seriously. The message was calm, but it did not answer the question Jia-Ru cared about: who else had seen her details?</p>
+                <button type="button" class="para-play" onclick="playThisPara(this)" aria-label="Play narration for this paragraph">&#9654;</button>
                 <p class="readalong-para" id="para-5">A security researcher later explained why this kind of leak is common. In 2019, a study of more than 1,500 hotel websites in 54 countries found that about two thirds <span class="keyword" data-def="Without meaning to; by accident." data-zh="無意間地">inadvertently</span> exposed reservation information to third parties such as advertising companies. Sometimes an email address and a booking reference were enough to open a reservation and see the guest's name, dates and contact details.</p>
+                <button type="button" class="para-play" onclick="playThisPara(this)" aria-label="Play narration for this paragraph">&#9654;</button>
                 <p class="readalong-para" id="para-6">Jia-Ru changed her password and turned on <span class="keyword" data-def="A login check that needs more than one proof, such as a password and a phone code." data-zh="多重驗證">multi-factor authentication</span>. She also created a separate email address for travel bookings. But she could not change the most valuable detail in the file: her passport number. A new passport would still carry the same name and date of birth.</p>
+                <button type="button" class="para-play" onclick="playThisPara(this)" aria-label="Play narration for this paragraph">&#9654;</button>
                 <p class="readalong-para" id="para-7">A friend told her to book direct next time. That can help, but it is not a guarantee. A hotel website may use another company's reservation software, and an airline may still share a <span class="keyword" data-def="The file a travel system keeps about a trip: names, route, contact details and notes." data-zh="旅客訂位紀錄">passenger name record</span> with partners. One privacy expert put it bluntly: <span class="keyword" data-def="How long an organisation keeps personal data." data-zh="資料留存">data retention</span> rules are weak, and travellers have little control once the booking is made.</p>
+                <button type="button" class="para-play" onclick="playThisPara(this)" aria-label="Play narration for this paragraph">&#9654;</button>
                 <p class="readalong-para" id="para-8">"This is not a problem that individual travellers can solve alone," the expert said. "What is needed is a change in laws and business practices." A holiday lasts a week. The booking data may last much longer.</p>
         </div>
 
@@ -785,6 +793,49 @@
 <script src="../seating.js"></script>
 
 <script>
+/* Read-along narration: one button per paragraph, one audio element. */
+(function () {
+    var paras = Array.prototype.slice.call(document.querySelectorAll('.readalong-para'));
+    if (!paras.length) return;
+    var audio = new Audio();
+    audio.preload = 'metadata';
+    var playing = -1;
+
+    function reset(btn) {
+        if (!btn) return;
+        btn.innerHTML = '\u25b6';
+        btn.classList.remove('is-playing');
+        btn.setAttribute('aria-label', 'Play narration for this paragraph');
+    }
+
+    window.playThisPara = function (btn) {
+        var para = btn.nextElementSibling;
+        if (!para || !para.classList.contains('readalong-para')) return;
+        var i = paras.indexOf(para);
+        if (i < 0) return;
+        if (playing === i && !audio.paused) {
+            audio.pause();
+            reset(btn);
+            para.classList.remove('active');
+            playing = -1;
+            return;
+        }
+        paras.forEach(function (p) { p.classList.remove('active'); });
+        Array.prototype.forEach.call(document.querySelectorAll('.para-play'), reset);
+        para.classList.add('active');
+        btn.classList.add('is-playing');
+        btn.innerHTML = '\u23f8';
+        btn.setAttribute('aria-label', 'Pause narration');
+        playing = i;
+        audio.src = 'audio/para-' + ('0' + (i + 1)).slice(-2) + '.mp3';
+        audio.onended = function () { reset(btn); para.classList.remove('active'); playing = -1; };
+        audio.onerror = function () { reset(btn); para.classList.remove('active'); playing = -1; };
+        audio.play().catch(function () {});
+    };
+})();
+</script>
+
+<script>
 /* Balloon glossary: the definition travels with the term. */
 (function () {
     var keywords = Array.prototype.slice.call(document.querySelectorAll('.keyword[data-def]'));
@@ -905,5 +956,8 @@
 })();
 </script>
 
+
+<script type="application/json" id="read-aloud-data">{"week": 15, "chunks": [{"i": 1, "para": 1, "text": "On a Sunday night in November, Chen Jia-Ru booked a winter holiday.", "audio": "audio/chunks/c01.mp3"}, {"i": 2, "para": 1, "text": "She used an online travel agency, typed in her passport number, date of birth, phone number and email address, and paid for the flight and the hotel. The confirmation arrived in seconds.", "audio": "audio/chunks/c02.mp3"}, {"i": 3, "para": 1, "text": "The trip itself was easy.", "audio": "audio/chunks/c03.mp3"}, {"i": 4, "para": 2, "text": "Jia-Ru thought she had dealt with two companies: an airline and a hotel. In fact her details moved through a longer chain.", "audio": "audio/chunks/c04.mp3"}, {"i": 5, "para": 2, "text": "The travel agency kept the record. A global distribution system passed the booking to the airline and to a partner airline on one leg of the trip.", "audio": "audio/chunks/c05.mp3"}, {"i": 6, "para": 2, "text": "The airport needed the passenger list. The hotel received the reservation through its own booking software.", "audio": "audio/chunks/c06.mp3"}, {"i": 7, "para": 2, "text": "The brand she recognised was only one part of the chain.", "audio": "audio/chunks/c07.mp3"}, {"i": 8, "para": 3, "text": "Two weeks after she came home, an email arrived. It quoted her real booking reference, her stay dates and her room rate, and asked her to confirm a payment.", "audio": "audio/chunks/c08.mp3"}, {"i": 9, "para": 3, "text": "It looked official. If she had not checked the sender address, she would have paid.", "audio": "audio/chunks/c09.mp3"}, {"i": 10, "para": 4, "text": "Jia-Ru phoned the hotel. The manager said a configuration issue in a third-party booking tool had exposed some reservation information.", "audio": "audio/chunks/c10.mp3"}, {"i": 11, "para": 4, "text": "No payment card details had been affected, she said, and the company was taking data protection seriously.", "audio": "audio/chunks/c11.mp3"}, {"i": 12, "para": 4, "text": "The message was calm, but it did not answer the question Jia-Ru cared about: who else had seen her details?", "audio": "audio/chunks/c12.mp3"}, {"i": 13, "para": 5, "text": "A security researcher later explained why this kind of leak is common.", "audio": "audio/chunks/c13.mp3"}, {"i": 14, "para": 5, "text": "In 2019, a study of more than 1,500 hotel websites in 54 countries found that about two thirds inadvertently exposed reservation information to third parties such as advertising companies.", "audio": "audio/chunks/c14.mp3"}, {"i": 15, "para": 5, "text": "Sometimes an email address and a booking reference were enough to open a reservation and see the guest's name, dates and contact details.", "audio": "audio/chunks/c15.mp3"}, {"i": 16, "para": 6, "text": "Jia-Ru changed her password and turned on multi-factor authentication. She also created a separate email address for travel bookings.", "audio": "audio/chunks/c16.mp3"}, {"i": 17, "para": 6, "text": "But she could not change the most valuable detail in the file: her passport number. A new passport would still carry the same name and date of birth.", "audio": "audio/chunks/c17.mp3"}, {"i": 18, "para": 7, "text": "A friend told her to book direct next time. That can help, but it is not a guarantee.", "audio": "audio/chunks/c18.mp3"}, {"i": 19, "para": 7, "text": "A hotel website may use another company's reservation software, and an airline may still share a passenger name record with partners.", "audio": "audio/chunks/c19.mp3"}, {"i": 20, "para": 7, "text": "One privacy expert put it bluntly: data retention rules are weak, and travellers have little control once the booking is made.", "audio": "audio/chunks/c20.mp3"}, {"i": 21, "para": 8, "text": "\"This is not a problem that individual travellers can solve alone,\" the expert said. \"What is needed is a change in laws and business practices.\" A holiday lasts a week.", "audio": "audio/chunks/c21.mp3"}, {"i": 22, "para": 8, "text": "The booking data may last much longer.", "audio": "audio/chunks/c22.mp3"}]}</script>
+<script src="../read-aloud.js?v=263cf5cc" defer></script>
 </body>
 </html>
