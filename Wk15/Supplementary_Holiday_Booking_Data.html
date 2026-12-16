@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Supplementary: Holiday Booking Data</title>
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+                :root {
+            --primary: #4a3122;
+            --primary-light: #7a5a42;
+            --accent: #a94e27;
+            --accent-light: #f4ddcb;
+            --warm: #8b5a1e;
+            --warm-light: #f7e3c0;
+            --bg: #f1eae0;
+            --card-bg: #fffdf9;
+            --text: #2a241e;
+            --text-light: #6a5f54;
+            --border: #ded2c2;
+            --success: #2f6b4a;
+            --success-bg: #e9f2ea;
+            --info-bg: #f3eadf;
+            --vocab-bg: #fbf0de;
+            --task-bg: #edf3ea;
+            --homework-bg: #fbede9;
+            --error: #a3352b;
+            --overlay-a: rgba(45, 35, 27, 0.86);
+            --overlay-b: rgba(45, 35, 27, 0.93);
+        }
+
+        html { font-size: 16px; scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Georgia', 'Times New Roman', serif;
+            line-height: 1.75;
+            color: var(--text);
+            background: var(--bg);
+        }
+
+        .course-header {
+            background:
+                linear-gradient(var(--overlay-a), var(--overlay-b)),
+                url('https://images.unsplash.com/photo-1620712943543-bcc4688e7485?w=1200&h=400&fit=crop');
+            background-size: cover;
+            background-position: center;
+            color: #ffffff;
+            padding: 3rem 2rem 2.5rem;
+            text-align: center;
+        }
+        .course-header h1 {
+            font-size: clamp(2rem, 5vw, 2.8rem);
+            line-height: 1.15;
+            letter-spacing: -0.02em;
+            margin-bottom: 0.35rem;
+        }
+        .course-header .subtitle {
+            font-size: 1.15rem;
+            font-style: italic;
+            opacity: 0.93;
+        }
+        .course-header .meta {
+            margin-top: 1.1rem;
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            font-size: 0.82rem;
+            letter-spacing: 0.02em;
+            opacity: 0.85;
+        }
+        .course-header .meta span { margin: 0 0.55rem; }
+        .header-home-link {
+            color: inherit;
+            text-decoration: none;
+            border-bottom: 2px dashed rgba(255, 255, 255, 0.75);
+        }
+        .header-home-link:hover { border-bottom-style: solid; }
+
+        .toc {
+            background: var(--card-bg);
+            border-bottom: 1px solid var(--border);
+            padding: 0.85rem 1.5rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+        }
+        .toc ul {
+            list-style: none;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.3rem 1rem;
+            justify-content: center;
+            max-width: 980px;
+            margin: 0 auto;
+        }
+        .toc a {
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            font-size: 0.76rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: var(--primary);
+            text-decoration: none;
+            padding: 0.3rem 0.55rem;
+            border-radius: 4px;
+        }
+        .toc a:hover { background: var(--accent-light); color: var(--primary); }
+
+        .container {
+            max-width: 980px;
+            margin: 0 auto;
+            padding: 1.8rem 1rem 3.5rem;
+        }
+
+        .lead {
+            background: var(--info-bg);
+            border-left: 4px solid var(--accent);
+            border-radius: 10px;
+            padding: 1rem 1.2rem;
+            margin: 0 0 1.4rem;
+            font-size: 1rem;
+        }
+        .lead p + p { margin-top: 0.6rem; }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 1.4rem 1.6rem;
+            margin: 1.4rem 0;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+        }
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            font-size: 0.86rem;
+            font-weight: 800;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: var(--primary);
+            padding-bottom: 0.55rem;
+            border-bottom: 2px solid var(--accent-light);
+            margin-bottom: 0.9rem;
+        }
+        .card-icon { font-size: 1.15rem; }
+        .card-info { border-left: 4px solid var(--accent); }
+        .card-vocab { border-left: 4px solid var(--warm); }
+        .card-task { border-left: 4px solid var(--success); }
+        .card-homework { border-left: 4px solid var(--error); }
+
+        h2.section-title {
+            font-size: 1.65rem;
+            line-height: 1.25;
+            color: var(--primary);
+            margin: 2rem 0 0.7rem;
+            letter-spacing: -0.01em;
+        }
+        h3.subhead {
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            font-size: 1rem;
+            font-weight: 800;
+            color: var(--primary);
+            margin: 1.3rem 0 0.45rem;
+        }
+
+        .article {
+            font-size: 1.03rem;
+            line-height: 1.85;
+        }
+        .article p { margin: 0 0 1rem; }
+        .article strong { color: var(--primary); }
+        .article .dropcap::first-letter {
+            float: left;
+            font-size: 3.4rem;
+            line-height: 0.8;
+            padding: 0.15rem 0.55rem 0 0;
+            color: var(--accent);
+            font-weight: 700;
+        }
+
+        .video-wrap {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            background: var(--primary);
+            border-radius: 10px;
+            overflow: hidden;
+            margin: 1rem 0 0.8rem;
+        }
+        .video-wrap iframe {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+        .video-caption {
+            font-size: 0.82rem;
+            color: var(--text-light);
+            font-style: italic;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 0.9rem;
+            margin-top: 0.9rem;
+        }
+        .example-box {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 0.9rem 1rem;
+            font-size: 0.96rem;
+        }
+        .example-box strong { color: var(--success); }
+
+        .task-list {
+            list-style: none;
+            display: grid;
+            gap: 0.7rem;
+            margin-top: 0.6rem;
+        }
+        .task-list li {
+            position: relative;
+            padding-left: 1.45rem;
+            line-height: 1.6;
+        }
+        .task-list li::before {
+            content: '▸';
+            position: absolute;
+            left: 0;
+            color: var(--accent);
+            font-weight: 700;
+        }
+
+        .quiz {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 0.9rem 1rem;
+            margin: 0.8rem 0;
+        }
+        .quiz p { margin-bottom: 0.5rem; }
+        .quiz ol, .quiz ul { margin: 0.35rem 0 0 1.3rem; }
+        .quiz li { margin: 0.2rem 0; }
+
+        details.answer {
+            background: var(--info-bg);
+            border-left: 4px solid var(--accent);
+            border-radius: 8px;
+            padding: 0.6rem 0.9rem;
+            margin: 0.7rem 0;
+            font-size: 0.95rem;
+        }
+        details.answer summary {
+            cursor: pointer;
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            font-size: 0.78rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: var(--primary);
+        }
+        details.answer[open] summary { margin-bottom: 0.45rem; }
+
+        .table-wrap { overflow-x: auto; margin-top: 0.8rem; }
+        table.vocab {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9rem;
+        }
+        table.vocab th, table.vocab td {
+            border: 1px solid var(--border);
+            padding: 0.55rem 0.65rem;
+            vertical-align: top;
+            text-align: left;
+        }
+        table.vocab thead th {
+            background: var(--accent-light);
+            color: var(--primary);
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            font-size: 0.78rem;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+        table.vocab tbody tr:nth-child(even) { background: var(--bg); }
+        table.vocab .word { font-weight: 700; color: var(--primary); }
+        table.vocab .zh { color: var(--text-light); font-size: 0.88rem; }
+
+        .pill {
+            display: inline-block;
+            padding: 0.5rem 0.9rem;
+            border-radius: 8px;
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            font-size: 0.86rem;
+            font-weight: 700;
+            text-decoration: none;
+            margin: 0.25rem 0.35rem 0.25rem 0;
+        }
+        .pill-primary { background: var(--accent); color: #ffffff; }
+        .pill-primary:hover { background: var(--primary); }
+        .pill-soft { background: var(--accent-light); color: var(--primary); border: 1px solid var(--accent); }
+        .pill-soft:hover { background: var(--accent); color: #ffffff; }
+        .pill-game { background: var(--warm); color: #ffffff; }
+        .pill-game:hover { background: var(--primary); }
+
+        .footer-nav {
+            margin-top: 2rem;
+            padding-top: 1.2rem;
+            border-top: 1px solid var(--border);
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem 1.2rem;
+            justify-content: space-between;
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            font-size: 0.88rem;
+        }
+        .footer-nav a { color: var(--accent); text-decoration: none; font-weight: 700; }
+        .footer-nav a:hover { text-decoration: underline; }
+
+        @media (max-width: 640px) {
+            .course-header { padding: 2.1rem 1rem 1.8rem; }
+            .course-header h1 { font-size: 1.8rem; }
+            .container { padding: 1.2rem 0.75rem 2.5rem; }
+            .card { padding: 1.05rem 1rem; }
+            .toc { padding: 0.65rem 0.5rem; }
+            .toc a { font-size: 0.68rem; }
+            table.vocab { font-size: 0.82rem; }
+        }
+
+        @media print {
+            .toc, .video-wrap { display: none; }
+            .card { break-inside: avoid; box-shadow: none; }
+        }
+    
+        /* -- Read-along narration --------------------------- */
+        .audio-note {
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            font-size: 0.8rem;
+            color: var(--text);
+            margin: 0 0 0.9rem;
+        }
+        .para-play {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 30px;
+            height: 30px;
+            margin: 0 0 0.15rem;
+            padding: 0;
+            border: 1px solid var(--border);
+            border-radius: 50%;
+            background: var(--card-bg);
+            color: var(--accent);
+            font-size: 0.72rem;
+            line-height: 1;
+            cursor: pointer;
+            transition: background-color .15s ease, border-color .15s ease;
+        }
+        .para-play:hover { background: var(--accent-light); border-color: var(--accent); }
+        .para-play:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+        .para-play.is-playing { background: var(--accent); border-color: var(--accent); color: var(--card-bg); }
+        .readalong-para.active {
+            background: var(--warm-light);
+            border-radius: 6px;
+            box-shadow: 0 0 0 6px var(--warm-light);
+        }
+
+        /* -- Balloon glossary for highlighted terms ---------- */
+        .keyword {
+            cursor: pointer;
+            border-bottom: 1px dotted var(--accent);
+        }
+        .keyword:hover { background: var(--accent-light); }
+        .keyword:focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: 2px;
+            border-radius: 2px;
+        }
+        .keyword[aria-expanded="true"] { background: var(--warm-light); }
+
+        .gloss-balloon {
+            position: fixed;
+            z-index: 10050;
+            width: min(320px, calc(100vw - 24px));
+            background: var(--card-bg);
+            color: var(--text);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            box-shadow: 0 14px 34px rgba(0, 0, 0, 0.2);
+            padding: 0.75rem 0.85rem;
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            font-size: 0.84rem;
+            line-height: 1.5;
+        }
+        .gloss-balloon::after {
+            content: '';
+            position: absolute;
+            left: var(--arrow-left, 50%);
+            bottom: -7px;
+            width: 12px;
+            height: 12px;
+            background: var(--card-bg);
+            border-right: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+            transform: translateX(-50%) rotate(45deg);
+        }
+        .gloss-balloon.below::after {
+            bottom: auto;
+            top: -7px;
+            border-right: 0;
+            border-bottom: 0;
+            border-left: 1px solid var(--border);
+            border-top: 1px solid var(--border);
+        }
+        .gloss-balloon-head {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 0.6rem;
+            margin-bottom: 0.3rem;
+        }
+        .gloss-balloon-term {
+            font-weight: 800;
+            color: var(--primary);
+            text-transform: capitalize;
+        }
+        .gloss-zh {
+            display: block;
+            margin-top: 0.25rem;
+            color: var(--text);
+            font-size: 0.9em;
+        }
+        .gloss-close {
+            appearance: none;
+            border: 0;
+            background: transparent;
+            color: var(--text);
+            font-size: 1.1rem;
+            line-height: 1;
+            cursor: pointer;
+            padding: 0 0.1rem;
+        }
+        .gloss-close:hover { color: var(--primary); }
+        .gloss-balloon-def { color: var(--text); }
+
+        /* -- Banner ------------------------------------------- */
+        .banner { margin: 0 0 1.4rem; }
+        .banner img {
+            display: block;
+            width: 100%;
+            height: auto;
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            background: var(--card-bg);
+        }
+        .banner figcaption {
+            margin-top: 0.45rem;
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            font-size: 0.78rem;
+            line-height: 1.5;
+            color: var(--text);
+        }
+        .banner a { color: var(--accent); }
+
+        /* -- Figures and pull quotes ------------------------- */
+        .fig { margin: 0 0 1.2rem; }
+        .fig-svg {
+            display: block;
+            width: 100%;
+            height: auto;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+        }
+        .fig-cap {
+            margin-top: 0.45rem;
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            font-size: 0.78rem;
+            color: var(--text);
+        }
+        .pull {
+            margin: 1.2rem 0;
+            padding: 0.95rem 1.1rem;
+            border-left: 4px solid var(--accent);
+            background: var(--bg);
+            border-radius: 0 8px 8px 0;
+        }
+        .article .pull p {
+            margin: 0;
+            font-size: 1.12rem;
+            font-style: italic;
+            line-height: 1.55;
+            color: var(--primary);
+        }
+        .pull cite {
+            display: block;
+            margin-top: 0.5rem;
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            font-size: 0.78rem;
+            font-style: normal;
+            color: var(--text);
+        }
+
+        @media print {
+            .para-play, .audio-note { display: none; }
+        }
+</style>
+    <script src="../theme.js"></script>
+</head>
+<body>
+
+<header class="course-header">
+    <h1>Supplementary Unit: Holiday Booking Data</h1>
+    <div class="subtitle">Reading a BBC Travel report &middot; privacy &middot; the passive voice</div>
+    <div class="meta">
+        <span><a class="header-home-link" href="../index.html" title="Back to Home">English for Information Technology</a></span>
+        <span>&middot;</span>
+        <span>Dept. of Information Management</span>
+        <span>&middot;</span>
+        <span>Week 15</span>
+    </div>
+</header>
+
+<nav class="toc" aria-label="Lesson sections">
+    <ul>
+        <li><a href="#before">Before you read</a></li>
+        <li><a href="#objectives">Objectives</a></li>
+        <li><a href="#reading">Read</a></li>
+        <li><a href="#skills">Skim</a></li>
+        <li><a href="#scan">Scan</a></li>
+        <li><a href="#vocabulary">Vocabulary</a></li>
+        <li><a href="#grammar">Grammar</a></li>
+        <li><a href="#rephrase">Rephrasing</a></li>
+        <li><a href="#homework">Homework</a></li>
+    </ul>
+</nav>
+
+<main class="container">
+
+    <section class="card card-task" id="before">
+        <div class="card-header"><span class="card-icon">&#129300;</span>Before you read</div>
+        <ul class="task-list">
+            <li>When you book a trip, what is the most sensitive detail you give away: passport number, phone number, or home address?</li>
+            <li>If a hotel website leaks your booking reference, what could another person do with it?</li>
+        </ul>
+        <p style="margin-top:0.9rem;">The Week 15 lesson told one traveller's story. This supplementary reading looks at the real-world pattern behind it: how holiday booking data moves, where it leaks, and what experts say travellers can do.</p>
+        <p style="margin-top:0.6rem;"><a href="Week15_Rephrasing_Lab.html">&larr; Back to the Week 15 lesson</a></p>
+    </section>
+
+    <section class="card card-info" id="objectives">
+        <div class="card-header"><span class="card-icon">&#127919;</span>By the end of this reading, you will be able to</div>
+        <ul class="task-list">
+            <li>name the kinds of personal data collected during travel booking;</li>
+            <li>explain why travel data passes through many companies, not just one;</li>
+            <li>use passive forms to describe a data breach clearly and calmly;</li>
+            <li>rephrase advice sentences without changing the meaning.</li>
+        </ul>
+    </section>
+
+    <h2 class="section-title" id="reading">Read: How safe is your personal data when you book a holiday?</h2>
+
+    <section class="card">
+        <figure class="banner">
+            <img src="https://images.unsplash.com/photo-1488085061387-422e29b40080?w=1200&h=400&fit=crop" alt="A traveller looking at a map and travel documents" loading="lazy">
+            <figcaption>Booking a trip is easy. Protecting the data behind it is harder. Photo: Unsplash.</figcaption>
+        </figure>
+
+        <p class="audio-note">Tap a highlighted word for its definition.</p>
+
+        <div class="article">
+                <p class="dropcap">Booking a holiday now happens mostly online. It is fast and convenient, but it can also expose personal details. To reserve a flight or a hotel, travellers may hand over passport numbers, dates of birth, phone numbers, email addresses and home addresses. If the booking is for work, a company may also share staff ID numbers and payment details.</p>
+                <p>The risk became real again in December 2026. Singapore's Changi Airport Group said hackers had broken into a system used for services such as Wi-Fi and flight information screens, stealing the personal data of about <span class="keyword" data-def="The number of passengers whose data was taken in the Changi Airport breach." data-zh="170萬名旅客">1.7 million passengers</span>. The stolen data included names, dates of birth and passport information. Changi Airport said no passwords or payment information were taken.</p>
+                <p>Travel data is valuable because a booking touches many systems. When you book a flight, your details may go to the airline, the travel agency, partner airlines, airport operators, ground-handling companies and <span class="keyword" data-def="Large computer systems that share booking data between travel companies." data-zh="全球分銷系統">global distribution systems</span>. Your reservation also lives in a <span class="keyword" data-def="The file a travel system keeps about a trip: names, route, contact details and notes." data-zh="旅客訂位紀錄">passenger name record</span>, or PNR. A PNR can include details a traveller never meant to share widely, such as a meal request or a note about a medical need.</p>
+                <p>Hotels create similar records. A study published in 2019 looked at more than 1,500 hotel websites in 54 countries and found that about two thirds accidentally <span class="keyword" data-def="Made something visible or accessible when it should have been protected." data-zh="??">exposed</span> booking information to third parties such as advertising and social-media companies. In some cases, the website address itself contained a booking reference and an email address. That was enough to open the reservation and see personal details, or even cancel the booking.</p>
+                <p>Data can also stay around for a long time. Privacy expert Edward Hasbrouck said companies often keep PNR data and share it with business partners. In a system with many connected companies, a leak in one place can affect people somewhere else. That is why booking direct with a hotel is not always safer: the hotel's website may still use another company's booking software.</p>
+                <p>Experts say travellers can take small steps. Use a separate email address for travel. Do not fill in optional fields. Turn on <span class="keyword" data-def="A login check that needs more than one proof, such as a password and a phone code." data-zh="多重驗證">multi-factor authentication</span>. Be careful with messages that ask you to pay again, even if they quote real booking details. But the experts also warn that small steps are not enough. Candid W?est of xorlab said, "I would keep my data to a minimum, but I'm not afraid of using it to travel." The bigger fix, Hasbrouck argued, needs stronger laws and better business practices.</p>
+        </div>
+
+        <p style="font-size:0.85rem;color:var(--text-light);margin-top:1rem;">Adapted from "How safe is your personal data when you book a holiday? We asked the experts", BBC Travel, 14 December 2026 (<a href="https://www.bbc.com/travel/article/20261214-how-to-limit-data-hacks-when-booking-a-holiday" target="_blank" rel="noopener">bbc.com</a>). Real-world incident: "Data of 1.7 million passengers stolen in Singapore Changi airport hack", BBC News, 10 December 2026 (<a href="https://www.bbc.com/news/articles/cmde1j27l2r8o" target="_blank" rel="noopener">bbc.com</a>). Simplified for classroom use.</p>
+    </section>
+
+    <section class="card card-task" id="skills">
+        <div class="card-header"><span class="card-icon">&#128301;</span>Skim: the big picture</div>
+        <p>Skim the report in 60?90 seconds. Read the first sentence of each paragraph and the numbers.</p>
+
+        <div class="quiz">
+            <p><strong>1. What is the report mainly about?</strong></p>
+            <ol type="a">
+                <li>The best places to travel in winter.</li>
+                <li>How travel booking exposes personal data and what can reduce the risk.</li>
+                <li>How airports design Wi-Fi systems.</li>
+                <li>Why passports are expensive.</li>
+            </ol>
+        </div>
+        <details class="answer"><summary>Show answer</summary><p><strong>b.</strong> The report explains what data is collected, how it can leak, and what experts advise.</p></details>
+
+        <div class="quiz">
+            <p><strong>2. Which detail shows the scale of the Changi incident?</strong></p>
+            <ol type="a">
+                <li>54 countries.</li>
+                <li>1,500 hotel websites.</li>
+                <li>About 1.7 million passengers.</li>
+                <li>Two thirds of travellers.</li>
+            </ol>
+        </div>
+        <details class="answer"><summary>Show answer</summary><p><strong>c.</strong> The Changi Airport breach affected about 1.7 million passengers.</p></details>
+
+        <div class="quiz">
+            <p><strong>3. What do the experts agree on?</strong></p>
+            <ol type="a">
+                <li>Travellers should never book online.</li>
+                <li>Small personal steps help, but bigger policy and business changes are needed.</li>
+                <li>Only passports are sensitive.</li>
+                <li>Booking direct solves the problem completely.</li>
+            </ol>
+        </div>
+        <details class="answer"><summary>Show answer</summary><p><strong>b.</strong> The report gives practical tips but ends with the argument that laws and business practices must also change.</p></details>
+    </section>
+
+    <section class="card card-task" id="scan">
+        <div class="card-header"><span class="card-icon">&#128269;</span>Scan: find the detail</div>
+        <p>Scan for the exact information. Look for names, numbers, dates and lists.</p>
+        <ul class="task-list">
+            <li>When was the Changi Airport breach reported?</li>
+            <li>What kinds of passenger data were stolen at Changi Airport?</li>
+            <li>What two things did Changi Airport say were <em>not</em> taken?</li>
+            <li>Name three kinds of organisation that may receive flight-booking data.</li>
+            <li>What did the 2019 hotel study find?</li>
+            <li>Give two pieces of advice from the experts.</li>
+        </ul>
+        <details class="answer">
+            <summary>Show answers</summary>
+            <ol>
+                <li>In December 2026 (the BBC News report was published on 10 December 2026).</li>
+                <li>Names, dates of birth and passport information.</li>
+                <li>Passwords and payment information.</li>
+                <li>Any three of: airline, travel agency, partner airlines, airport operators, ground-handling companies, global distribution systems.</li>
+                <li>It looked at more than 1,500 hotel websites in 54 countries and found that about two thirds accidentally exposed booking information to third parties.</li>
+                <li>Any two of: use a separate email address for travel; do not fill in optional fields; turn on multi-factor authentication; be careful with messages asking you to pay again.</li>
+            </ol>
+        </details>
+    </section>
+
+    <section class="card card-vocab" id="vocabulary">
+        <div class="card-header"><span class="card-icon">&#128218;</span>Vocabulary: travel data and security</div>
+        <p>These words appear in the report. Read the definition and the example, then find the word in the text.</p>
+        <div class="table-wrap">
+            <table class="vocab">
+                <thead><tr><th>Word</th><th>Meaning</th><th>Example</th></tr></thead>
+                <tbody>
+                    <tr><td><span class="word">data breach</span><br><span class="zh">資料外洩</span></td><td>An incident where private data is accessed or taken without permission.</td><td>The airport reported a data breach affecting passengers.</td></tr>
+                    <tr><td><span class="word">passenger name record (PNR)</span><br><span class="zh">旅客訂位紀錄</span></td><td>The file a travel system keeps about a trip.</td><td>A PNR can include contact details and notes.</td></tr>
+                    <tr><td><span class="word">global distribution system</span><br><span class="zh">全球分銷系統</span></td><td>A large system that shares booking data between travel companies.</td><td>Booking data may pass through global distribution systems.</td></tr>
+                    <tr><td><span class="word">third party</span><br><span class="zh">???</span></td><td>A company or person outside the main two sides.</td><td>The site exposed data to third parties.</td></tr>
+                    <tr><td><span class="word">expose</span><br><span class="zh">??</span></td><td>To make something visible or accessible when it should be protected.</td><td>The websites exposed booking information.</td></tr>
+                    <tr><td><span class="word">multi-factor authentication</span><br><span class="zh">多重驗證</span></td><td>A login check that needs more than one proof.</td><td>Turn on multi-factor authentication.</td></tr>
+                    <tr><td><span class="word">optional field</span><br><span class="zh">選填欄位</span></td><td>A form box you do not have to complete.</td><td>Do not fill in optional fields.</td></tr>
+                    <tr><td><span class="word">data retention</span><br><span class="zh">資料留存</span></td><td>How long an organisation keeps personal data.</td><td>Weak data retention rules leave travellers exposed.</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <details class="answer">
+            <summary>Quick check: choose three words and explain them without looking at the table</summary>
+            <p>Useful pattern: "<em>A data breach</em> is when private data is taken or accessed without permission. For example, hackers stole passenger data from an airport system."</p>
+        </details>
+    </section>
+
+    <section class="card" id="grammar">
+        <div class="card-header"><span class="card-icon">&#128208;</span>Grammar: passive for incidents, active for advice</div>
+        <p>Data-breach writing often uses the passive to report what happened. Advice often uses the active to tell people what to do.</p>
+        <div class="table-wrap">
+            <table class="vocab">
+                <thead><tr><th>Use</th><th>Example</th></tr></thead>
+                <tbody>
+                    <tr><td><strong>Passive: report the event</strong></td><td>The personal data of 1.7 million passengers <strong>was stolen</strong>.</td></tr>
+                    <tr><td><strong>Passive: unknown actor</strong></td><td>Booking information <strong>was exposed</strong> to third parties.</td></tr>
+                    <tr><td><strong>Active: give advice</strong></td><td><strong>Use</strong> a separate email address for travel.</td></tr>
+                    <tr><td><strong>Active: name responsibility</strong></td><td>Companies <strong>keep</strong> PNR data for too long.</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <h3 class="subhead">Activity A: make it passive</h3>
+        <p>Keep the tense. Keep the number and the negative.</p>
+        <div class="quiz"><ol>
+            <li>Hackers stole the personal data of about 1.7 million passengers.</li>
+            <li>The websites exposed booking information to third parties.</li>
+            <li>The company did not take passwords or payment information.</li>
+        </ol></div>
+        <details class="answer"><summary>Show answers</summary><ol>
+            <li>The personal data of about 1.7 million passengers <strong>was stolen</strong>.</li>
+            <li>Booking information <strong>was exposed</strong> to third parties.</li>
+            <li>Passwords and payment information <strong>were not taken</strong>.</li>
+        </ol></details>
+
+        <h3 class="subhead">Activity B: passive or active?</h3>
+        <p>Choose the better form for the situation.</p>
+        <div class="quiz"><ol>
+            <li><strong>News alert:</strong> "Someone hacked the airport system." / "Passenger data was stolen from an airport system."</li>
+            <li><strong>Security tip:</strong> "A separate email address should be used." / "Use a separate email address for travel."</li>
+            <li><strong>Policy argument:</strong> "Mistakes were made." / "Companies keep booking data for too long."</li>
+        </ol></div>
+        <details class="answer"><summary>Show suggested answers</summary><ol>
+            <li>The passive. The alert reports what happened; the actor may be unknown.</li>
+            <li>The active. Advice is clearer when it tells the reader what to do.</li>
+            <li>The active. A policy argument should name who is responsible.</li>
+        </ol></details>
+    </section>
+
+    <section class="card" id="rephrase">
+        <div class="card-header"><span class="card-icon">&#128257;</span>Rephrasing</div>
+        <p>Rewrite the sentence so it keeps the same meaning. Say which move you used.</p>
+        <div class="quiz"><ol>
+            <li>The stolen data included names, dates of birth and passport information.</li>
+            <li>Booking direct with a hotel is not always safer, because the hotel's website may use another company's booking software.</li>
+            <li>"I would keep my data to a minimum, but I'm not afraid of using it to travel," said Candid W?est.</li>
+        </ol></div>
+        <details class="answer"><summary>Show model answers</summary><ol>
+            <li>Names, dates of birth and passport information were included in the stolen data. (change the subject / voice)</li>
+            <li>Even if you book direct with a hotel, it may not be safer. The hotel's website may still use another company's booking software. (split + conditional)</li>
+            <li>Candid W?est said he would keep his data to a minimum, but he was not afraid of using it to travel. (reported speech; keep the negative)</li>
+        </ol></details>
+    </section>
+
+    <section class="card card-homework" id="homework">
+        <div class="card-header"><span class="card-icon">&#128221;</span>Homework</div>
+        <ul class="task-list">
+            <li>Write a <strong>five-line travel-data checklist</strong> for a friend who is about to book a holiday. Use at least two active advice sentences.</li>
+            <li>Find <strong>three passive sentences</strong> in this reading and rewrite one of them in the active voice.</li>
+            <li>In 80?100 words, answer: <strong>Who should protect travellers' booking data most: travellers, companies, or the law?</strong> Use one reported statement.</li>
+        </ul>
+    </section>
+
+    <nav class="footer-nav">
+        <a href="Week15_Rephrasing_Lab.html">&larr; Week 15: Rephrasing Lab</a>
+        <a href="gomoku.html">Week 15 Gomoku &rarr;</a>
+        <a href="../index.html">&larr; Back to home</a>
+    </nav>
+
+</main>
+
+
+<script>
+/* Balloon glossary: the definition travels with the term. */
+(function () {
+    var keywords = Array.prototype.slice.call(document.querySelectorAll('.keyword[data-def]'));
+    if (!keywords.length) return;
+    var balloon = null;
+    var active = null;
+    var openedAt = 0;
+
+    function closeBalloon(returnFocus) {
+        if (!balloon) return;
+        if (active) {
+            active.setAttribute('aria-expanded', 'false');
+            if (returnFocus) active.focus();
+        }
+        balloon.remove();
+        balloon = null;
+        active = null;
+    }
+
+    function openBalloon(el) {
+        var term = el.textContent.trim();
+        var definition = el.getAttribute('data-def');
+        if (!definition) return;
+        if (balloon) closeBalloon(false);
+
+        active = el;
+        el.setAttribute('aria-expanded', 'true');
+        openedAt = Date.now();
+
+        balloon = document.createElement('div');
+        balloon.className = 'gloss-balloon';
+        balloon.setAttribute('role', 'tooltip');
+
+        var head = document.createElement('div');
+        head.className = 'gloss-balloon-head';
+        var title = document.createElement('span');
+        title.className = 'gloss-balloon-term';
+        title.textContent = term;
+        var close = document.createElement('button');
+        close.type = 'button';
+        close.className = 'gloss-close';
+        close.setAttribute('aria-label', 'Close definition');
+        close.innerHTML = '&times;';
+        close.addEventListener('click', function (e) {
+            e.stopPropagation();
+            closeBalloon(true);
+        });
+        head.appendChild(title);
+        head.appendChild(close);
+
+        var body = document.createElement('div');
+        body.className = 'gloss-balloon-def';
+        body.textContent = definition;
+        var zh = el.getAttribute('data-zh');
+        if (zh) {
+            var zhEl = document.createElement('span');
+            zhEl.className = 'gloss-zh';
+            zhEl.textContent = zh;
+            body.appendChild(zhEl);
+        }
+
+        balloon.appendChild(head);
+        balloon.appendChild(body);
+        balloon.addEventListener('click', function (e) { e.stopPropagation(); });
+        document.body.appendChild(balloon);
+
+        var rect = el.getBoundingClientRect();
+        var width = balloon.offsetWidth;
+        var height = balloon.offsetHeight;
+        var left = rect.left + rect.width / 2 - width / 2;
+        left = Math.max(12, Math.min(left, window.innerWidth - width - 12));
+        var top = rect.top - height - 10;
+        var below = false;
+        if (top < 10) {
+            top = rect.bottom + 10;
+            below = true;
+        }
+        balloon.style.left = left + 'px';
+        balloon.style.top = top + 'px';
+        balloon.classList.toggle('below', below);
+        var arrow = rect.left + rect.width / 2 - left;
+        balloon.style.setProperty('--arrow-left', Math.max(14, Math.min(width - 14, arrow)) + 'px');
+    }
+
+    keywords.forEach(function (el) {
+        el.setAttribute('tabindex', '0');
+        el.setAttribute('role', 'button');
+        el.setAttribute('aria-expanded', 'false');
+        el.addEventListener('click', function (e) {
+            e.preventDefault();
+            e.stopPropagation();
+            if (active === el) closeBalloon(true);
+            else openBalloon(el);
+        });
+        el.addEventListener('keydown', function (e) {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                e.stopPropagation();
+                if (active === el) closeBalloon(true);
+                else openBalloon(el);
+            }
+        });
+    });
+
+    document.addEventListener('click', function () { closeBalloon(false); });
+    document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && balloon) {
+            e.preventDefault();
+            closeBalloon(true);
+        }
+    });
+    window.addEventListener('scroll', function () {
+        if (balloon && Date.now() - openedAt > 400) closeBalloon(false);
+    }, true);
+    window.addEventListener('resize', function () {
+        if (balloon) closeBalloon(false);
+    });
+})();
+</script>
+
+</body>
+</html>
