@@ -1,0 +1,2215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Who Domesticated Whom? &middot; Week 17 &middot; English for Information Technology</title>
+    <meta name="description" content="Week 17 reading: wheat, the luxury trap, email and AI. A narrated, illustrated long read for IM229 English for Information Technology.">
+    <meta name="theme-color" content="#ffffff">
+    <link rel="preload" href="fonts/mona-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <script>
+        (function () {
+            var m = null;
+            try { m = localStorage.getItem('enit_reading_mode'); } catch (e) {}
+            if (m !== 'light' && m !== 'dark') {
+                m = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+            }
+            var r = document.documentElement;
+            r.setAttribute('data-mode', m);
+            r.setAttribute('data-field', 'wheat');
+            r.classList.add('js');
+        })();
+    </script>
+    <style>
+        @font-face {
+            font-family: 'Mona Sans';
+            src: url('fonts/mona-sans-latin.woff2') format('woff2');
+            font-weight: 200 900;
+            font-stretch: 75% 125%;
+            font-display: swap;
+            unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+        }
+
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        /* Fixed palette for the Week 17-18 readings (teacher-approved exception to the theme switch).
+           The raw values live here once; everything else reads the semantic tokens below. */
+        :root {
+            --k-paper: #ffffff;
+            --k-paper-2: #f3f4f6;
+            --k-paper-3: #e7e9ed;
+            --k-ink: #15171a;
+            --k-ink-2: #4a5058;
+            --k-rule: #e1e4e8;
+            --k-cream: #f4f0e6;
+            --k-cream-2: #d2cbba;
+            --k-hl: #ffeb85;
+            --k-hl-2: #ffd84a;
+            --k-wash: #fff7d1;
+            --k-wheat: #e0a100;
+            --k-wheat-ink: #7a5300;
+            --k-wheat-lt: #f2c14e;
+            --k-email: #2f5bea;
+            --k-email-ink: #2448c9;
+            --k-email-lt: #93b2ff;
+            --k-ai: #d63c41;
+            --k-ai-ink: #bf2f2e;
+            --k-ai-lt: #ff8f92;
+            --k-violet-lt: #c9bcff;
+            --k-f-wheat: #2b2911;
+            --k-f-orbit: #16131f;
+            --k-f-vermeer: #12272a;
+            --k-f-graphite: #1b1d20;
+            --k-f-night: #0f1b37;
+            --k-f-end: #151619;
+            --k-glass-1: rgba(255, 255, 255, 0.075);
+            --k-glass-2: rgba(255, 255, 255, 0.13);
+            --k-glass-3: rgba(255, 255, 255, 0.2);
+            --k-amber-a: rgba(242, 193, 78, 0.32);
+            --k-amber-b: rgba(242, 193, 78, 0.55);
+            --k-shadow: rgba(21, 23, 26, 0.16);
+            --k-shadow-dark: rgba(0, 0, 0, 0.45);
+            --k-scrim: rgba(14, 12, 8, 0.64);
+            --k-player-dark: rgba(10, 10, 9, 0.9);
+
+            --display: 'Mona Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+            --sans: 'Mona Sans', system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif;
+            --col: 38rem;
+            --wide: 54rem;
+            --gutter: 1.125rem;
+            --bar-h: 3.5rem;
+            --ease: cubic-bezier(0.16, 1, 0.3, 1);
+
+            /* Light mode: The Learner Magazine */
+            --r-field: var(--k-paper);
+            --r-bar: var(--k-paper);
+            --r-ink: var(--k-ink);
+            --r-ink-2: var(--k-ink-2);
+            --r-line: var(--k-rule);
+            --r-surface: var(--k-paper-2);
+            --r-surface-2: var(--k-paper-3);
+            --r-card: var(--k-paper);
+            --r-solid: var(--k-ink);
+            --r-on-solid: var(--k-paper);
+            --r-hl: var(--k-hl);
+            --r-hl-2: var(--k-hl-2);
+            --r-wash: var(--k-wash);
+            --r-focus: var(--k-email);
+            --r-wheat: var(--k-wheat);
+            --r-wheat-ink: var(--k-wheat-ink);
+            --r-email: var(--k-email);
+            --r-email-ink: var(--k-email-ink);
+            --r-ai: var(--k-ai);
+            --r-ai-ink: var(--k-ai-ink);
+            --r-orbit: var(--k-ink);
+            --r-orbit-ink: var(--k-ink);
+            --r-on-wheat: var(--k-ink);
+            --r-on-email: var(--k-paper);
+            --r-on-ai: var(--k-paper);
+            --r-on-orbit: var(--k-paper);
+            --r-player: var(--k-ink);
+            --r-player-ink: var(--k-paper);
+            --r-player-2: var(--k-cream-2);
+            --r-shadow: var(--k-shadow);
+            --r-on-photo: var(--k-paper);
+            --r-scrim: var(--k-scrim);
+        }
+
+        /* Dark mode: Now Playing. The ground is a deep field taken from each part's painting. */
+        :root[data-mode="dark"] {
+            --r-field: var(--k-f-wheat);
+            --r-bar: var(--r-field);
+            --r-ink: var(--k-cream);
+            --r-ink-2: var(--k-cream-2);
+            --r-line: var(--k-glass-2);
+            --r-surface: var(--k-glass-1);
+            --r-surface-2: var(--k-glass-2);
+            --r-card: var(--k-glass-1);
+            --r-solid: var(--k-cream);
+            --r-on-solid: var(--k-ink);
+            --r-hl: var(--k-amber-a);
+            --r-hl-2: var(--k-amber-b);
+            --r-wash: transparent;
+            --r-focus: var(--k-wheat-lt);
+            --r-wheat: var(--k-wheat-lt);
+            --r-wheat-ink: var(--k-wheat-lt);
+            --r-email: var(--k-email-lt);
+            --r-email-ink: var(--k-email-lt);
+            --r-ai: var(--k-ai-lt);
+            --r-ai-ink: var(--k-ai-lt);
+            --r-orbit: var(--k-violet-lt);
+            --r-orbit-ink: var(--k-violet-lt);
+            --r-on-wheat: var(--k-ink);
+            --r-on-email: var(--k-ink);
+            --r-on-ai: var(--k-ink);
+            --r-on-orbit: var(--k-ink);
+            --r-player: var(--k-player-dark);
+            --r-player-ink: var(--k-cream);
+            --r-shadow: var(--k-shadow-dark);
+            color-scheme: dark;
+        }
+        :root[data-mode="dark"][data-field="orbit"] { --r-field: var(--k-f-orbit); }
+        :root[data-mode="dark"][data-field="vermeer"] { --r-field: var(--k-f-vermeer); }
+        :root[data-mode="dark"][data-field="graphite"] { --r-field: var(--k-f-graphite); }
+        :root[data-mode="dark"][data-field="night"] { --r-field: var(--k-f-night); }
+        :root[data-mode="dark"][data-field="end"] { --r-field: var(--k-f-end); }
+
+        /* One colour per deal, carried through openers, figures and word cards. */
+        [data-part="1"], [data-part="2"] { --pc: var(--r-wheat); --pc-ink: var(--r-wheat-ink); --pc-on: var(--r-on-wheat); }
+        [data-part="3"] { --pc: var(--r-email); --pc-ink: var(--r-email-ink); --pc-on: var(--r-on-email); }
+        [data-part="4"] { --pc: var(--r-ai); --pc-ink: var(--r-ai-ink); --pc-on: var(--r-on-ai); }
+        [data-part="orbit"] { --pc: var(--r-orbit); --pc-ink: var(--r-orbit-ink); --pc-on: var(--r-on-orbit); }
+        [data-part="end"] { --pc: var(--r-solid); --pc-ink: var(--r-ink); --pc-on: var(--r-on-solid); }
+
+        html { font-size: 100%; scroll-behavior: smooth; scroll-padding-top: calc(var(--bar-h) + 1rem); -webkit-text-size-adjust: 100%; scrollbar-color: var(--r-ink-2) transparent; }
+        body {
+            font-family: var(--sans);
+            font-size: 1.0625rem;
+            line-height: 1.62;
+            color: var(--r-ink);
+            background-color: var(--r-field);
+            -webkit-font-smoothing: antialiased;
+            text-rendering: optimizeLegibility;
+            padding-bottom: calc(6.5rem + env(safe-area-inset-bottom));
+            transition: background-color 1.1s var(--ease), color 0.4s ease;
+        }
+        img { display: block; max-width: 100%; height: auto; }
+        a { color: var(--pc-ink, var(--r-ink)); text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
+        button { font: inherit; color: inherit; }
+        i, em, cite { font-synthesis: style; }
+        [hidden] { display: none !important; }
+        ::selection { background: var(--r-hl-2); color: var(--r-ink); }
+        :focus-visible { outline: 2.5px solid var(--r-focus); outline-offset: 2px; border-radius: 6px; }
+        .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+        .col { max-width: calc(var(--col) + 2 * var(--gutter)); margin-inline: auto; padding-inline: var(--gutter); }
+        .wide { max-width: calc(var(--wide) + 2 * var(--gutter)); margin: 2rem auto; padding-inline: var(--gutter); }
+        .ico { width: 1.25rem; height: 1.25rem; flex: none; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+        .ico.fill { fill: currentColor; stroke: none; }
+
+        /* -- App bar and progress strip --------------------------------------- */
+        .appbar {
+            position: sticky;
+            top: 0;
+            z-index: 60;
+            background: var(--r-bar);
+            transition: background-color 1.1s var(--ease);
+            padding-top: env(safe-area-inset-top);
+        }
+        .appbar-in { display: flex; align-items: center; gap: 0.75rem; height: var(--bar-h); max-width: calc(var(--wide) + 2 * var(--gutter)); margin: 0 auto; padding: 0 0.5rem 0 var(--gutter); }
+        .brand { font-family: var(--display); font-weight: 900; font-stretch: 90%; font-size: 1.2rem; letter-spacing: -0.04em; color: var(--r-ink); text-decoration: none; white-space: nowrap; }
+        .brand span { color: var(--r-wheat); }
+        .issue { font-size: 0.8rem; font-weight: 650; color: var(--r-ink-2); white-space: nowrap; }
+        .bar-actions { margin-left: auto; display: flex; gap: 0.15rem; }
+        .icon-btn {
+            appearance: none;
+            display: inline-grid;
+            place-items: center;
+            width: 2.75rem;
+            height: 2.75rem;
+            border: 0;
+            border-radius: 50%;
+            background: transparent;
+            color: var(--r-ink);
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+        }
+        .icon-btn:hover { background: var(--r-surface); }
+        .icon-btn[aria-expanded="true"] { background: var(--r-surface-2); }
+        .mode-moon { display: none; }
+        :root[data-mode="dark"] .mode-moon { display: block; }
+        :root[data-mode="dark"] .mode-sun { display: none; }
+        .strip { position: relative; height: 4px; }
+        .strip-track { position: absolute; inset: 0; display: flex; gap: 2px; }
+        .strip-track span { flex: 1 1 0; background: var(--sc); opacity: 0.22; transition: flex-grow 0.3s ease; }
+        .strip-fill { clip-path: inset(0 calc((1 - var(--p, 0)) * 100%) 0 0); }
+        .strip-fill span { opacity: 1; }
+        .seg-wheat { --sc: var(--r-wheat); }
+        .seg-orbit { --sc: var(--r-orbit); }
+        .seg-email { --sc: var(--r-email); }
+        .seg-ai { --sc: var(--r-ai); }
+        .seg-end { --sc: var(--r-ink-2); }
+
+        .toc-sheet {
+            position: fixed;
+            z-index: 70;
+            top: calc(var(--bar-h) + env(safe-area-inset-top) + 0.5rem);
+            right: 0.6rem;
+            width: min(22rem, calc(100vw - 1.2rem));
+            background: var(--r-field);
+            color: var(--r-ink);
+            border-radius: 20px;
+            box-shadow: 0 18px 48px var(--r-shadow);
+            padding: 0.5rem;
+            transform-origin: top right;
+            animation: sheetIn 0.32s var(--ease) both;
+        }
+        :root[data-mode="dark"] .toc-sheet { border: 1px solid var(--r-line); }
+        @keyframes sheetIn { from { opacity: 0; transform: translateY(-6px) scale(0.98); } }
+        .toc-sheet ol { list-style: none; }
+        .toc-sheet a { display: flex; align-items: center; gap: 0.75rem; min-height: 3rem; padding: 0.4rem 0.6rem; border-radius: 14px; color: var(--r-ink); text-decoration: none; font-weight: 650; }
+        .toc-sheet a:hover { background: var(--r-surface); }
+        .toc-sheet a[aria-current="true"] { background: var(--r-surface-2); }
+        .toc-sheet small { margin-left: auto; font-weight: 500; font-size: 0.78rem; color: var(--r-ink-2); }
+
+        /* -- Masthead ---------------------------------------------------------- */
+        .mast { padding: 1.6rem 0 1.75rem; }
+        .mast h1 {
+            font-family: var(--display);
+            font-weight: 880;
+            font-stretch: 86%;
+            font-size: clamp(2.75rem, 12.5vw, 5rem);
+            line-height: 0.93;
+            letter-spacing: -0.035em;
+            text-wrap: balance;
+        }
+        .dek { margin-top: 0.9rem; font-size: clamp(1.15rem, 4.6vw, 1.4rem); line-height: 1.4; font-weight: 450; color: var(--r-ink-2); text-wrap: pretty; max-width: 30ch; }
+        .meta { margin-top: 1rem; font-size: 0.86rem; font-weight: 550; color: var(--r-ink-2); }
+        .meta span { white-space: nowrap; }
+        .mast-actions { margin-top: 1.25rem; display: flex; flex-wrap: wrap; gap: 0.6rem; }
+        .toc { list-style: none; margin-top: 1.6rem; border-top: 2px solid var(--r-ink); }
+        .toc li { border-bottom: 1px solid var(--r-line); }
+        .toc a { display: flex; align-items: center; gap: 0.85rem; min-height: 3.4rem; padding: 0.45rem 0; color: var(--r-ink); text-decoration: none; }
+        .toc a:hover .toc-t b { text-decoration: underline; text-underline-offset: 0.18em; }
+        .toc-t { display: flex; flex: 1; align-items: baseline; justify-content: space-between; gap: 0.75rem; min-width: 0; }
+        .toc-t b { font-size: 1.02rem; font-weight: 700; line-height: 1.25; }
+        .toc-t small { flex: none; font-size: 0.78rem; font-weight: 600; color: var(--r-ink-2); font-variant-numeric: tabular-nums; }
+        .chip {
+            display: inline-grid;
+            place-items: center;
+            flex: none;
+            width: 1.9rem;
+            height: 1.9rem;
+            border-radius: 8px;
+            background: var(--pc);
+            color: var(--pc-on);
+            font-weight: 800;
+            font-size: 0.92rem;
+            font-variant-numeric: tabular-nums;
+        }
+        .chip .ico { width: 1rem; height: 1rem; }
+
+        .hero-fig { max-width: calc(var(--wide) + 2 * var(--gutter)); margin: 0 auto; }
+        .hero-fig img { width: 100%; }
+        .hero-fig figcaption, figcaption, .cap { font-size: 0.8rem; line-height: 1.5; color: var(--r-ink-2); margin-top: 0.6rem; }
+        .hero-fig figcaption { padding-inline: var(--gutter); }
+        .intro { margin-top: 2rem; }
+        .standfirst { font-size: 1.28rem; line-height: 1.5; font-weight: 520; letter-spacing: -0.005em; text-wrap: pretty; }
+        .aids { list-style: none; margin-top: 1.4rem; display: grid; gap: 0.15rem; }
+        .aids li, .aids a { display: flex; align-items: center; gap: 0.7rem; min-height: 2.75rem; font-size: 0.95rem; color: var(--r-ink); }
+        .aids .ico { color: var(--r-ink-2); }
+        .hl-demo { background: linear-gradient(transparent 56%, var(--r-hl) 56% 94%, transparent 94%); font-weight: 600; }
+
+        /* -- Buttons and segmented controls ----------------------------------- */
+        .btn {
+            appearance: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.55rem;
+            min-height: 2.9rem;
+            padding: 0.55rem 1.2rem;
+            border: 1.5px solid var(--r-solid);
+            border-radius: 999px;
+            background: var(--r-solid);
+            color: var(--r-on-solid);
+            font-size: 0.95rem;
+            font-weight: 700;
+            line-height: 1.2;
+            text-decoration: none;
+            cursor: pointer;
+            transition: transform 0.2s var(--ease), background-color 0.2s ease, color 0.2s ease;
+        }
+        .btn:active { transform: scale(0.97); }
+        .btn[disabled] { opacity: 0.4; cursor: default; transform: none; }
+        .btn .ico { width: 1.05rem; height: 1.05rem; }
+        .btn-ghost { background: transparent; color: var(--r-ink); border-color: var(--r-line); }
+        .btn-ghost:hover { background: var(--r-surface); }
+        .btn.is-playing { background: var(--r-wheat); border-color: var(--r-wheat); color: var(--r-on-wheat); }
+        .row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; }
+
+        .seg { display: flex; gap: 0.25rem; padding: 0.25rem; border-radius: 999px; background: var(--r-surface-2); margin-bottom: 1.1rem; max-width: 100%; }
+        .seg button { flex: 1 1 auto; white-space: nowrap; }
+        .seg-4 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-radius: 24px; }
+        .seg button {
+            appearance: none;
+            border: 0;
+            background: transparent;
+            min-height: 2.5rem;
+            padding: 0.4rem 0.75rem;
+            border-radius: 999px;
+            font-size: 0.88rem;
+            font-weight: 700;
+            color: var(--r-ink-2);
+            cursor: pointer;
+            transition: background-color 0.25s var(--ease), color 0.25s ease;
+        }
+        .seg button[aria-pressed="true"] { background: var(--r-solid); color: var(--r-on-solid); }
+
+        /* -- Part openers ------------------------------------------------------ */
+        .part { margin-top: 3.5rem; }
+        .opener { background: var(--pc); color: var(--pc-on); margin-bottom: 2.25rem; transition: background-color 0.4s ease; }
+        .opener-in { display: grid; grid-template-columns: auto 1fr; align-items: end; gap: 0 1rem; max-width: calc(var(--wide) + 2 * var(--gutter)); margin: 0 auto; padding: 2rem var(--gutter) 1.6rem; }
+        .opener-num { font-family: var(--display); font-weight: 900; font-stretch: 80%; font-size: 6rem; line-height: 0.74; letter-spacing: -0.05em; font-variant-numeric: tabular-nums; }
+        .opener h2 { font-family: var(--display); font-weight: 860; font-stretch: 88%; font-size: clamp(1.9rem, 8vw, 3rem); line-height: 1; letter-spacing: -0.03em; text-wrap: balance; }
+        .opener-dek { margin-top: 0.45rem; font-size: 1rem; font-weight: 550; line-height: 1.35; }
+        .opener-tracks { grid-column: 1 / -1; margin-top: 1.1rem; padding-top: 0.75rem; border-top: 1px solid currentColor; font-size: 0.8rem; font-weight: 700; display: flex; justify-content: space-between; gap: 1rem; }
+        :root[data-mode="dark"] .opener { background: transparent; color: var(--r-ink); }
+        :root[data-mode="dark"] .opener-num { color: var(--pc); }
+        :root[data-mode="dark"] .opener-tracks { border-color: var(--pc); color: var(--r-ink-2); }
+
+        /* -- Paragraphs and track chips --------------------------------------- */
+        .para { max-width: calc(var(--col) + 2 * var(--gutter)); margin: 0 auto 1.25rem; padding-inline: var(--gutter); }
+        .para p { text-wrap: pretty; }
+        .trk {
+            display: none;
+            float: left;
+            place-items: center;
+            width: 2.15rem;
+            height: 2.15rem;
+            margin: 0.1rem 0.65rem 0.15rem 0;
+            border: 1.5px solid var(--pc);
+            border-radius: 50%;
+            background: transparent;
+            color: var(--pc-ink);
+            font-size: 0.82rem;
+            font-weight: 800;
+            font-variant-numeric: tabular-nums;
+            cursor: pointer;
+            transition: background-color 0.2s ease, color 0.2s ease;
+        }
+        .js .trk { display: grid; }
+        .trk:hover { background: var(--r-surface); }
+        .trk .eq { display: none; align-items: flex-end; gap: 2px; height: 0.85rem; }
+        .trk .eq i { display: block; width: 3px; height: 100%; border-radius: 2px; background: currentColor; transform-origin: bottom; animation: eq 0.9s ease-in-out infinite; }
+        .trk .eq i:nth-child(2) { animation-delay: -0.3s; }
+        .trk .eq i:nth-child(3) { animation-delay: -0.6s; }
+        @keyframes eq { 0%, 100% { transform: scaleY(0.3); } 50% { transform: scaleY(1); } }
+        .trk.is-playing { background: var(--pc); color: var(--pc-on); }
+        .trk.is-playing .trk-n { display: none; }
+        .trk.is-playing .eq { display: flex; }
+        .trk.is-paused .eq i { animation-play-state: paused; }
+        .readalong-para { transition: background-color 0.4s ease, box-shadow 0.4s ease, opacity 0.5s ease; border-radius: 4px; }
+        .readalong-para.active { background: var(--r-wash); box-shadow: 0 0 0 0.45rem var(--r-wash); }
+        :root[data-mode="dark"].is-narrating .readalong-para { opacity: 0.56; }
+        :root[data-mode="dark"].is-narrating .readalong-para.active { opacity: 1; }
+
+        .keyword {
+            cursor: pointer;
+            background: linear-gradient(transparent 56%, var(--r-hl) 56% 94%, transparent 94%);
+            -webkit-box-decoration-break: clone;
+            box-decoration-break: clone;
+            border-radius: 2px;
+            transition: background-color 0.2s ease;
+        }
+        .keyword:hover, .keyword[aria-expanded="true"], .keyword.flash { background-color: var(--r-hl); }
+
+        /* -- Figures, photos, quotes ------------------------------------------ */
+        .photo img { width: 100%; border-radius: 14px; background: var(--r-surface); }
+        .photo.portrait img { width: auto; max-height: min(72vh, 640px); margin: 0 auto; }
+        .credit { color: var(--r-ink-2); }
+        .split { display: grid; gap: 1.6rem; align-items: center; }
+        .quote { max-width: calc(var(--col) + 2 * var(--gutter)); margin: 2.5rem auto; padding-inline: var(--gutter); }
+        .quote svg { display: block; width: 2.4rem; height: 1.8rem; fill: var(--pc); margin-bottom: 0.9rem; }
+        .quote blockquote p { font-family: var(--display); font-weight: 820; font-stretch: 90%; font-size: clamp(1.75rem, 7.4vw, 2.6rem); line-height: 1.08; letter-spacing: -0.025em; text-wrap: balance; }
+        .quote figcaption { margin-top: 0.9rem; font-size: 0.88rem; color: var(--r-ink-2); }
+        .quote.small { margin: 1.6rem 0 0; padding: 0; }
+        .quote.small blockquote p { font-size: 1.45rem; }
+
+        /* -- Interactive figures ---------------------------------------------- */
+        .widget { background: var(--r-surface); border-radius: 22px; padding: 1.2rem 1.1rem 1.05rem; }
+        .w-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 0.75rem; }
+        .widget h3 { font-family: var(--display); font-weight: 800; font-stretch: 92%; font-size: 1.25rem; line-height: 1.2; letter-spacing: -0.015em; text-wrap: balance; }
+        .w-tag { flex: none; margin-top: 0.1rem; padding: 0.32rem 0.6rem; border-radius: 999px; background: var(--pc); color: var(--pc-on); font-size: 0.72rem; font-weight: 750; line-height: 1; letter-spacing: 0.02em; white-space: nowrap; }
+        .how { font-size: 0.95rem; line-height: 1.5; color: var(--r-ink-2); margin: 0.4rem 0 1.1rem; }
+        .widget-cap { font-size: 0.8rem; line-height: 1.5; color: var(--r-ink-2); margin-top: 1.1rem; padding-top: 0.75rem; border-top: 1px solid var(--r-line); }
+        .big-num { display: block; font-family: var(--display); font-weight: 860; font-stretch: 88%; font-size: clamp(2.2rem, 9vw, 3rem); line-height: 1; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; color: var(--r-ink); }
+        .num-label { display: block; font-size: 0.84rem; line-height: 1.4; margin-top: 0.35rem; color: var(--r-ink-2); }
+
+        /* Scale: 62 Taiwans */
+        .scale-wrap { display: grid; gap: 1.1rem; }
+        .tw-grid { display: grid; grid-template-columns: repeat(13, minmax(0, 1fr)); gap: 6px 4px; max-width: 24rem; }
+        .tw-grid svg { width: 100%; height: auto; overflow: visible; }
+        .tw-grid path { fill: transparent; stroke: var(--r-line); stroke-width: 1.4; transition: fill 0.35s ease, stroke 0.35s ease; }
+        .tw-grid .on path { fill: var(--pc); stroke: var(--pc); }
+        .tw-grid .seed path { stroke: var(--r-ink); }
+        .tw-grid .dot { fill: var(--r-ai); opacity: 0; transition: opacity 0.3s ease; }
+        .tw-grid .seed .dot { opacity: 1; }
+
+        /* Flip cards: a swipeable row on phones */
+        .flips {
+            list-style: none;
+            display: flex;
+            gap: 0.75rem;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            scroll-padding-inline: 1.1rem;
+            margin: 0 -1.1rem;
+            padding: 0.15rem 1.1rem 0.6rem;
+            scrollbar-width: none;
+        }
+        .flips::-webkit-scrollbar { display: none; }
+        .flips li { flex: 0 0 min(15rem, 74%); scroll-snap-align: start; }
+        .flip { appearance: none; display: block; width: 100%; height: 11.5rem; border: 0; background: none; padding: 0; perspective: 900px; cursor: pointer; text-align: left; }
+        .flip-inner { position: relative; display: block; height: 100%; transition: transform 0.6s var(--ease); transform-style: preserve-3d; }
+        .flip[aria-pressed="true"] .flip-inner { transform: rotateY(180deg); }
+        .flip-front, .flip-back {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 0.35rem;
+            padding: 1rem 1.05rem;
+            border-radius: 18px;
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+            font-size: 0.95rem;
+            line-height: 1.4;
+        }
+        .flip-front { background: var(--r-card); color: var(--r-ink); }
+        :root[data-mode="light"] .flip-front { box-shadow: 0 1px 2px var(--r-shadow); }
+        .flip-front svg { width: 2.6rem; height: 2.4rem; fill: none; stroke: var(--pc-ink); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; margin-bottom: 0.35rem; }
+        .flip-front strong, .flip-back strong { display: block; font-size: 1.05rem; font-weight: 780; line-height: 1.25; }
+        .flip-back { background: var(--pc); color: var(--pc-on); transform: rotateY(180deg); justify-content: center; font-size: 1.02rem; }
+        .flip-hint { margin-top: auto; font-size: 0.78rem; font-weight: 650; color: var(--r-ink-2); }
+        .flip-count { font-size: 0.86rem; font-weight: 650; color: var(--r-ink-2); margin-top: 0.4rem; }
+
+        /* Word origin */
+        .origin { max-width: calc(var(--col) + 2 * var(--gutter)); margin: 2rem auto; padding-inline: var(--gutter); }
+        .origin svg { width: 100%; max-width: 30rem; height: auto; display: block; }
+        .origin .house { fill: none; stroke: var(--r-ink); stroke-width: 3.2; stroke-linejoin: round; stroke-linecap: round; stroke-dasharray: 420; stroke-dashoffset: 420; transition: stroke-dashoffset 1.8s var(--ease); }
+        .origin.in .house { stroke-dashoffset: 0; }
+        .origin .arrow { fill: none; stroke: var(--pc); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+        .origin text { font-family: var(--sans); fill: var(--r-ink); }
+        .origin .t-small { font-size: 13px; fill: var(--r-ink-2); }
+        .origin .t-word { font-family: var(--display); font-size: 30px; font-weight: 760; font-stretch: 86%; letter-spacing: -0.02em; }
+        .origin .hl { fill: var(--pc-ink); font-weight: 900; }
+
+        /* Report from orbit: a dark spread in light mode, the night field in dark mode */
+        .tx { margin-top: 3.5rem; padding: 3rem 0 2.5rem; background: var(--k-f-orbit); color: var(--k-cream);
+            --r-ink: var(--k-cream); --r-ink-2: var(--k-cream-2); --r-line: var(--k-glass-2); --r-surface: var(--k-glass-1); --r-surface-2: var(--k-glass-2);
+            --r-solid: var(--k-cream); --r-on-solid: var(--k-ink); --r-focus: var(--k-violet-lt); --pc: var(--k-violet-lt); --pc-ink: var(--k-violet-lt); --pc-on: var(--k-ink); }
+        :root[data-mode="dark"] .tx { background: transparent; }
+        .tx-head { display: grid; grid-template-columns: 4.5rem minmax(0, 1fr); gap: 1rem; align-items: center; margin-bottom: 1.5rem; }
+        .tx-head h2 { font-family: var(--display); font-weight: 860; font-stretch: 88%; font-size: clamp(1.9rem, 8vw, 2.8rem); line-height: 1; letter-spacing: -0.03em; }
+        .tx-lede { font-size: 1rem; line-height: 1.55; color: var(--r-ink-2); margin-bottom: 1.25rem; }
+        .planet { width: 4.5rem; height: 4.5rem; overflow: visible; }
+        .planet .globe { fill: var(--k-wheat-lt); }
+        .planet .band { fill: none; stroke: var(--k-f-orbit); stroke-width: 3; opacity: 0.45; }
+        .planet .orbit { fill: none; stroke: var(--k-cream); stroke-width: 1; stroke-dasharray: 3 5; opacity: 0.5; }
+        .planet .ship { fill: var(--k-violet-lt); }
+        .planet .ship-g { transform-box: view-box; transform-origin: 55px 55px; animation: orbit 9s linear infinite; }
+        @keyframes orbit { to { transform: rotate(360deg); } }
+        .tx-screen { min-height: 12rem; display: flex; flex-direction: column; gap: 0.8rem; padding: 1rem 0.85rem; border-radius: 22px; background: var(--k-glass-1); }
+        .tx-empty { font-size: 0.92rem; color: var(--r-ink-2); margin: auto; text-align: center; padding: 1rem; }
+        .msg { display: grid; grid-template-columns: 2.25rem minmax(0, 1fr); gap: 0.55rem; align-items: end; max-width: 92%; animation: msgIn 0.4s var(--ease) both; }
+        .msg.scout { grid-template-columns: minmax(0, 1fr) 2.25rem; margin-left: auto; }
+        .msg.scout .avatar { order: 2; }
+        @keyframes msgIn { from { opacity: 0; transform: translateY(10px); } }
+        .avatar { width: 2.25rem; height: 2.25rem; }
+        .avatar .head { fill: var(--k-glass-3); stroke: var(--k-cream); stroke-width: 1.5; }
+        .avatar .eye { fill: var(--k-violet-lt); }
+        .avatar .ant { fill: none; stroke: var(--k-cream); stroke-width: 1.5; stroke-linecap: round; }
+        .bubble { background: var(--k-glass-2); border-radius: 18px 18px 18px 6px; padding: 0.6rem 0.85rem 0.65rem; font-size: 1.02rem; line-height: 1.5; }
+        .msg.scout .bubble { background: var(--k-violet-lt); color: var(--k-ink); border-radius: 18px 18px 6px 18px; }
+        .who { display: block; font-size: 0.72rem; font-weight: 800; letter-spacing: 0.04em; opacity: 0.8; margin-bottom: 0.1rem; }
+        .tx-controls { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; margin-top: 1rem; font-size: 0.9rem; }
+        .switch { display: inline-flex; align-items: center; gap: 0.55rem; min-height: 2.75rem; cursor: pointer; font-weight: 600; }
+        .switch input { appearance: none; width: 2.6rem; height: 1.5rem; border-radius: 999px; background: var(--k-glass-3); position: relative; cursor: pointer; transition: background-color 0.2s ease; }
+        .switch input::after { content: ""; position: absolute; top: 0.18rem; left: 0.18rem; width: 1.14rem; height: 1.14rem; border-radius: 50%; background: var(--k-cream); transition: transform 0.25s var(--ease); }
+        .switch input:checked { background: var(--k-violet-lt); }
+        .switch input:checked::after { transform: translateX(1.1rem); background: var(--k-ink); }
+        .tx-count { margin-left: auto; font-variant-numeric: tabular-nums; color: var(--r-ink-2); font-weight: 650; }
+        .tx-note { font-size: 0.8rem; line-height: 1.5; margin-top: 1.1rem; color: var(--r-ink-2); }
+
+        /* Trap loop */
+        .loop-wrap { display: grid; gap: 1.1rem; align-items: center; }
+        .loop svg { width: 100%; max-width: 19rem; display: block; margin: 0 auto; overflow: visible; }
+        .loop .ring { fill: none; stroke: var(--r-surface-2); stroke-width: 10; }
+        .loop .node circle { fill: var(--r-field); stroke: var(--r-ink); stroke-width: 2; transition: fill 0.3s ease, stroke 0.3s ease; }
+        :root[data-mode="light"] .loop .node circle { fill: var(--k-paper); }
+        .loop .node text { font-family: var(--sans); font-size: 15px; font-weight: 750; fill: var(--r-ink); text-anchor: middle; }
+        .loop .node.lit circle { fill: var(--pc); stroke: var(--pc); }
+        .loop .node.lit text { fill: var(--pc-on); }
+        .loop .runner { transform-box: view-box; transform-origin: 200px 200px; transition: transform 2.6s cubic-bezier(0.45, 0.05, 0.35, 1); }
+        .loop .runner circle { fill: var(--r-ai); }
+        .loop .center-big { font-family: var(--display); font-size: 52px; font-weight: 880; font-stretch: 86%; fill: var(--r-ink); text-anchor: middle; }
+        .loop .center-small { font-family: var(--sans); font-size: 15px; font-weight: 600; fill: var(--r-ink-2); text-anchor: middle; }
+        .meter { margin-bottom: 1rem; font-size: 0.88rem; }
+        .meter-top { display: flex; justify-content: space-between; gap: 0.5rem; font-weight: 700; margin-bottom: 0.35rem; }
+        .meter-track { height: 10px; border-radius: 999px; background: var(--r-surface-2); overflow: hidden; }
+        .meter-fill { height: 100%; width: 100%; background: var(--pc); transform-origin: 0 50%; transition: transform 1.2s var(--ease); border-radius: 999px; }
+        .meter-fill.memory { background: var(--r-ink); }
+        .loop-msg { font-size: 0.98rem; font-weight: 700; line-height: 1.4; min-height: 2.8em; margin: 0.3rem 0 0.9rem; }
+
+        /* Luxury stepper */
+        .steps { list-style: none; display: grid; gap: 0; }
+        .steps li { position: relative; display: grid; grid-template-columns: 2.25rem minmax(0, 1fr); gap: 0.8rem; padding-bottom: 1.1rem; }
+        .steps li:last-child { padding-bottom: 0; }
+        .steps li::before { content: ""; position: absolute; left: calc(1.125rem - 1px); top: 2.25rem; bottom: 0; width: 2px; background: var(--r-surface-2); }
+        .steps li:last-child::before { display: none; }
+        .step-dot { display: grid; place-items: center; width: 2.25rem; height: 2.25rem; border-radius: 50%; background: var(--r-card); border: 2px solid var(--pc); color: var(--pc-ink); font-weight: 850; font-variant-numeric: tabular-nums; position: relative; z-index: 1; }
+        .steps li:last-child .step-dot { background: var(--pc); color: var(--pc-on); }
+        .step-name { display: block; font-family: var(--display); font-size: 1.12rem; font-weight: 820; font-stretch: 92%; letter-spacing: -0.01em; line-height: 1.2; color: var(--pc-ink); margin-top: 0.3rem; }
+        .step-text { display: block; margin-top: 0.15rem; font-size: 1rem; font-weight: 500; line-height: 1.45; }
+        .js .step-text { opacity: 0; transform: translateY(6px); transition: opacity 0.45s ease, transform 0.45s var(--ease); }
+        .js .step-text.show { opacity: 1; transform: none; }
+
+        /* Letter and email table */
+        .compare { width: 100%; border-collapse: collapse; font-size: 0.92rem; line-height: 1.4; }
+        .compare th, .compare td { text-align: left; padding: 0.7rem 0.5rem 0.7rem 0; border-bottom: 1px solid var(--r-line); vertical-align: top; }
+        .compare thead th { font-size: 0.8rem; font-weight: 800; letter-spacing: 0.02em; border-bottom: 2px solid var(--r-ink); }
+        .compare thead th:last-child { color: var(--pc-ink); }
+        .compare tbody th { font-weight: 700; width: 32%; color: var(--r-ink-2); }
+        .compare td.now { font-weight: 750; }
+
+        /* Pneumatic tubes */
+        .tube-svg { width: 100%; height: auto; display: block; margin-bottom: 1rem; }
+        .tube-svg .pipe { fill: none; stroke: var(--r-surface-2); stroke-width: 14; stroke-linecap: round; stroke-linejoin: round; }
+        .tube-svg .pipe-in { fill: none; stroke: var(--r-field); stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; }
+        :root[data-mode="light"] .tube-svg .pipe-in { stroke: var(--k-paper); }
+        .tube-svg .station { fill: var(--r-field); stroke: var(--r-ink); stroke-width: 2.2; }
+        :root[data-mode="light"] .tube-svg .station { fill: var(--k-paper); }
+        .tube-svg .capsule { fill: var(--pc); }
+        .tube-svg text { font-family: var(--sans); font-size: 14px; font-weight: 650; fill: var(--r-ink-2); }
+        .stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.1rem 1rem; }
+        .stat { border-top: 2px solid var(--pc); padding-top: 0.6rem; }
+        .stat .big-num { font-size: clamp(1.75rem, 7vw, 2.3rem); }
+
+        /* Same time, or later? */
+        .sa svg { width: 100%; height: auto; display: block; }
+        .sa .lane { stroke: var(--r-surface-2); stroke-width: 3; stroke-linecap: round; }
+        .sa .axis text { font-family: var(--sans); font-size: 12px; font-weight: 600; fill: var(--r-ink-2); }
+        .sa .lab { font-family: var(--sans); font-size: 13px; font-weight: 800; fill: var(--r-ink); }
+        .sa .block { fill: var(--pc); }
+        .sa .link { stroke: var(--r-ink); stroke-width: 2; fill: none; stroke-dasharray: 4 4; }
+        .sa .arrowline { stroke: var(--pc-ink); stroke-width: 2.4; fill: none; stroke-linecap: round; }
+        .sa .dot { fill: var(--pc); }
+        .sa .note { font-family: var(--sans); font-size: 12.5px; font-weight: 600; fill: var(--r-ink); }
+        .sa .state { opacity: 0; transition: opacity 0.5s ease; }
+        .sa .state.show { opacity: 1; }
+        .sa .draw { stroke-dasharray: 600; stroke-dashoffset: 600; }
+        .sa .state.show .draw { animation: drawIn 1.4s var(--ease) forwards; }
+        .sa .state.show .draw.d2 { animation-delay: 1.1s; }
+        @keyframes drawIn { to { stroke-dashoffset: 0; } }
+        .sa-text { font-size: 0.98rem; font-weight: 700; margin-top: 0.7rem; min-height: 1.5em; }
+
+        /* Inbox slider */
+        input[type="range"] { width: 100%; accent-color: var(--r-solid); height: 2rem; cursor: pointer; }
+        .range-ends { display: flex; justify-content: space-between; font-size: 0.78rem; font-weight: 600; color: var(--r-ink-2); }
+        .inbox-out { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.75rem; margin: 1.2rem 0 1rem; }
+        .inbox-out .big-num { font-size: clamp(1.6rem, 7vw, 2.4rem); }
+        .day { position: relative; height: 3.25rem; border-radius: 12px; background: var(--r-card); overflow: hidden; }
+        :root[data-mode="light"] .day { box-shadow: inset 0 0 0 1px var(--r-line); }
+        .day .tick { position: absolute; top: 0; bottom: 0; width: 2px; background: var(--pc); transform: scaleY(0); transform-origin: bottom; animation: tickUp 0.35s ease forwards; }
+        @keyframes tickUp { to { transform: scaleY(1); } }
+        .hours { display: flex; justify-content: space-between; font-size: 0.74rem; font-weight: 600; color: var(--r-ink-2); margin-top: 0.35rem; font-variant-numeric: tabular-nums; }
+
+        /* Scrum */
+        .scrum { list-style: none; display: grid; gap: 0.6rem; }
+        .scrum li { display: grid; grid-template-columns: 2.6rem minmax(0, 1fr); gap: 0.8rem; align-items: center; padding: 0.75rem 0.85rem; border-radius: 16px; background: var(--r-card); font-size: 0.95rem; line-height: 1.4; }
+        .scrum svg { width: 2.6rem; height: 2.6rem; padding: 0.5rem; border-radius: 50%; background: var(--pc); fill: none; stroke: var(--pc-on); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+        .scrum strong { display: block; font-size: 1.02rem; font-weight: 780; }
+        .focus-bar { margin-top: 0.8rem; padding: 0.85rem 1rem; border-radius: 16px; background: var(--r-solid); color: var(--r-on-solid); font-size: 0.95rem; font-weight: 700; text-align: center; }
+
+        /* METR guess */
+        .guess-row { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.6rem; }
+        .guess-out { font-family: var(--display); font-size: 1.6rem; font-weight: 850; font-stretch: 90%; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+        .chart { margin-top: 1.4rem; display: grid; gap: 0.85rem; }
+        .bar-row { display: grid; grid-template-columns: 1fr; gap: 0.3rem; font-size: 0.88rem; font-weight: 600; }
+        .bar-track { position: relative; height: 2rem; border-radius: 8px; background: var(--r-card); }
+        :root[data-mode="light"] .bar-track { box-shadow: inset 0 0 0 1px var(--r-line); }
+        .bar-track::before { content: ""; position: absolute; left: 50%; top: -4px; bottom: -4px; width: 2px; background: var(--r-ink-2); }
+        .bar { position: absolute; top: 5px; bottom: 5px; width: 0; border-radius: 5px; background: var(--r-ink-2); transition: width 1.1s var(--ease); }
+        .bar.pos { left: 50%; }
+        .bar.neg { right: 50%; background: var(--pc); }
+        .bar.you { background: var(--r-solid); }
+        .bar-val { position: absolute; top: 50%; transform: translateY(-50%); font-weight: 800; font-size: 0.8rem; color: var(--r-ink); white-space: nowrap; }
+        .chart-axis { display: flex; justify-content: space-between; font-size: 0.74rem; font-weight: 600; color: var(--r-ink-2); }
+        .chart-axis i { font-style: normal; }
+        .verdict { font-weight: 750; margin-top: 1rem; min-height: 1.4em; }
+
+        /* Workslop */
+        .slop-flow svg { width: 100%; height: auto; display: block; }
+        .slop-flow .person { fill: var(--r-surface-2); stroke: var(--r-ink); stroke-width: 2; }
+        .slop-flow .doc { fill: var(--r-field); stroke: var(--r-ink); stroke-width: 2; }
+        :root[data-mode="light"] .slop-flow .doc { fill: var(--k-paper); }
+        .slop-flow .doc-line { stroke: var(--r-ink-2); stroke-width: 3; stroke-linecap: round; opacity: 0.5; }
+        .slop-flow .shine { fill: var(--r-hl-2); }
+        .slop-flow text { font-family: var(--sans); font-size: 18px; font-weight: 600; fill: var(--r-ink-2); text-anchor: middle; }
+        .slop-flow .lbl { font-weight: 800; fill: var(--r-ink); }
+        .slop-flow .clock { font-family: var(--display); font-size: 26px; font-weight: 860; font-stretch: 88%; fill: var(--pc-ink); }
+        .slop-flow .path { fill: none; stroke: var(--r-ink-2); stroke-width: 2; stroke-dasharray: 4 6; opacity: 0.6; }
+        .slop-flow .mover { transform-box: view-box; transition: transform 2.2s cubic-bezier(0.45, 0.05, 0.35, 1); }
+        .slop-flow.go .mover { transform: translateX(268px); }
+
+        /* Closer */
+        .closer { position: relative; min-height: 82svh; display: flex; align-items: flex-end; overflow: hidden; margin-top: 4rem; background: var(--k-f-night); color: var(--r-on-photo); }
+        .closer img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scale(1.08); transition: transform 3s var(--ease); }
+        .closer.in img { transform: scale(1); }
+        .closer::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 0%, var(--r-scrim) 45%, var(--r-scrim) 100%); }
+        .closer-inner { position: relative; z-index: 1; width: 100%; padding-top: 6rem; padding-bottom: 2.5rem; }
+        .closer h2 { font-family: var(--display); font-weight: 880; font-stretch: 86%; font-size: clamp(2.3rem, 10vw, 4.2rem); line-height: 0.98; letter-spacing: -0.035em; text-wrap: balance; }
+        .closer-inner > p { font-size: 1.05rem; line-height: 1.55; margin-top: 0.9rem; }
+        .choices { display: grid; gap: 0.55rem; margin-top: 1.4rem; }
+        .choices .btn { justify-content: flex-start; background: var(--k-paper); color: var(--k-ink); border-color: var(--k-paper); min-height: 3.2rem; font-size: 1rem; }
+        .choices .btn[aria-pressed="true"] { background: var(--k-wheat-lt); border-color: var(--k-wheat-lt); }
+        .choice-out { min-height: 3.2em; margin-top: 1rem; font-size: 1.05rem; font-weight: 600; }
+        .closer-credit { position: relative; z-index: 1; font-size: 0.75rem; opacity: 0.85; margin-top: 1.2rem; }
+
+        /* Words, videos, sources */
+        .end-sec { margin-top: 3.5rem; }
+        .section-title { font-family: var(--display); font-weight: 860; font-stretch: 88%; font-size: clamp(1.8rem, 7vw, 2.4rem); line-height: 1.05; letter-spacing: -0.03em; }
+        .section-sub { font-size: 0.95rem; color: var(--r-ink-2); margin: 0.4rem 0 1.2rem; }
+        .words { display: grid; border-top: 2px solid var(--r-ink); }
+        .word {
+            appearance: none;
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) auto;
+            gap: 0.15rem 0.8rem;
+            text-align: left;
+            border: 0;
+            border-bottom: 1px solid var(--r-line);
+            background: transparent;
+            padding: 0.7rem 0.15rem 0.75rem;
+            cursor: pointer;
+            font-size: 0.9rem;
+            line-height: 1.45;
+            color: var(--r-ink);
+            transition: background-color 0.2s ease;
+        }
+        .word:hover { background: var(--r-surface); }
+        .word b { font-size: 1.08rem; font-weight: 780; }
+        .word b span { background: linear-gradient(transparent 56%, var(--r-hl) 56% 94%, transparent 94%); }
+        .word .zh { font-size: 0.98rem; font-weight: 600; text-align: right; }
+        .word .def { grid-column: 1 / -1; color: var(--r-ink-2); }
+        .videos { display: grid; gap: 1.4rem; }
+        .video { margin: 0; }
+        .video-frame { position: relative; aspect-ratio: 16 / 9; border-radius: 16px; overflow: hidden; background: var(--k-ink); }
+        .video-frame img, .video-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; object-fit: cover; }
+        .video-play { position: absolute; inset: 0; display: grid; place-items: center; border: 0; background: transparent; cursor: pointer; }
+        .video-play span { display: grid; place-items: center; width: 4rem; height: 4rem; border-radius: 50%; background: var(--k-paper); color: var(--k-ink); box-shadow: 0 8px 24px var(--k-shadow-dark); transition: transform 0.25s var(--ease); }
+        .video-play:hover span { transform: scale(1.06); }
+        .video-play svg { width: 1.6rem; height: 1.6rem; fill: currentColor; margin-left: 0.2rem; }
+        .video figcaption { font-size: 0.9rem; color: var(--r-ink); }
+        .video figcaption b { font-weight: 750; }
+        .sources { border-top: 2px solid var(--r-ink); border-bottom: 1px solid var(--r-line); font-size: 0.88rem; line-height: 1.6; }
+        .sources summary { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 3.5rem; cursor: pointer; list-style: none; font-family: var(--display); font-weight: 820; font-stretch: 90%; font-size: 1.25rem; letter-spacing: -0.015em; }
+        .sources summary::-webkit-details-marker { display: none; }
+        .sources summary .ico { transition: transform 0.3s var(--ease); }
+        .sources[open] summary .ico { transform: rotate(180deg); }
+        .sources-body { padding-bottom: 1.4rem; }
+        .sources h3 { font-size: 0.95rem; font-weight: 800; margin: 1.2rem 0 0.4rem; }
+        .sources ul { padding-left: 1.1rem; display: grid; gap: 0.4rem; }
+        .footer-nav { margin-top: 2.5rem; display: grid; gap: 0.25rem; }
+        .footer-nav a { display: flex; align-items: center; min-height: 3rem; font-weight: 700; color: var(--r-ink); text-decoration: none; border-bottom: 1px solid var(--r-line); }
+        .footer-nav a:hover { text-decoration: underline; }
+
+        /* -- Docked player, word card, resume note ---------------------------- */
+        .player {
+            position: fixed;
+            z-index: 55;
+            left: 0.6rem;
+            right: 0.6rem;
+            bottom: calc(0.6rem + env(safe-area-inset-bottom));
+            max-width: 34rem;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: auto minmax(0, 1fr) auto auto;
+            align-items: center;
+            gap: 0.35rem;
+            min-height: 3.75rem;
+            padding: 0.45rem 0.4rem 0.45rem 0.45rem;
+            border-radius: 20px;
+            background: var(--r-player);
+            color: var(--r-player-ink);
+            box-shadow: 0 10px 30px var(--r-shadow);
+            overflow: hidden;
+        }
+        :root[data-mode="dark"] .player { -webkit-backdrop-filter: blur(14px) saturate(1.2); backdrop-filter: blur(14px) saturate(1.2); border: 1px solid var(--r-line); }
+        .pl-play { appearance: none; display: grid; place-items: center; width: 2.85rem; height: 2.85rem; border: 0; border-radius: 50%; background: var(--k-wheat-lt); color: var(--k-ink); cursor: pointer; transition: transform 0.2s var(--ease); }
+        .pl-play:active { transform: scale(0.94); }
+        .pl-play .ico { width: 1.2rem; height: 1.2rem; }
+        .pl-info { min-width: 0; padding-left: 0.4rem; line-height: 1.25; }
+        .pl-title { display: block; font-size: 0.92rem; font-weight: 750; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .pl-sub { display: block; font-size: 0.78rem; font-weight: 550; opacity: 0.78; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-variant-numeric: tabular-nums; }
+        .pl-skip { appearance: none; display: grid; place-items: center; width: 2.6rem; height: 2.75rem; border: 0; border-radius: 12px; background: transparent; color: inherit; cursor: pointer; }
+        .pl-skip[disabled] { opacity: 0.35; cursor: default; }
+        .pl-bar { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: var(--k-glass-2); }
+        .pl-bar span { display: block; height: 100%; width: 100%; background: var(--k-wheat-lt); transform-origin: 0 50%; transform: scaleX(0); }
+        .player .pl-play:focus-visible, .player .pl-skip:focus-visible { outline-color: var(--k-wheat-lt); }
+
+        .word-sheet {
+            position: fixed;
+            z-index: 65;
+            left: 0.6rem;
+            right: 0.6rem;
+            bottom: calc(5rem + env(safe-area-inset-bottom));
+            max-width: 30rem;
+            margin: 0 auto;
+            padding: 1rem 0.6rem 1.1rem 1.1rem;
+            border-radius: 22px;
+            background: var(--r-field);
+            color: var(--r-ink);
+            box-shadow: 0 -4px 40px var(--r-shadow), 0 2px 8px var(--r-shadow);
+            animation: wsIn 0.38s var(--ease) both;
+        }
+        :root[data-mode="dark"] .word-sheet { border: 1px solid var(--r-line); }
+        @keyframes wsIn { from { opacity: 0; transform: translateY(16px); } }
+        .ws-head { display: flex; align-items: center; gap: 0.25rem; }
+        .ws-term:focus { outline: none; }
+        .ws-term { flex: 1; min-width: 0; font-family: var(--display); font-weight: 850; font-stretch: 90%; font-size: 1.55rem; line-height: 1.1; letter-spacing: -0.02em; }
+        .ws-term span { background: linear-gradient(transparent 56%, var(--r-hl) 56% 94%, transparent 94%); }
+        .ws-zh { margin-top: 0.35rem; font-size: 1.15rem; font-weight: 650; padding-right: 0.5rem; }
+        .ws-def { margin-top: 0.3rem; font-size: 0.98rem; line-height: 1.5; color: var(--r-ink-2); padding-right: 0.5rem; }
+
+        .resume {
+            position: fixed;
+            z-index: 54;
+            left: 0.6rem;
+            right: 0.6rem;
+            bottom: calc(5rem + env(safe-area-inset-bottom));
+            max-width: 26rem;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            padding: 0.4rem 0.35rem 0.4rem 1rem;
+            border-radius: 999px;
+            background: var(--r-field);
+            color: var(--r-ink);
+            box-shadow: 0 8px 26px var(--r-shadow);
+            font-size: 0.9rem;
+            font-weight: 650;
+            animation: wsIn 0.4s var(--ease) both;
+        }
+        :root[data-mode="dark"] .resume { border: 1px solid var(--r-line); }
+        .resume span { flex: 1; }
+        .resume .btn { min-height: 2.5rem; padding: 0.4rem 0.95rem; font-size: 0.88rem; }
+        .resume .icon-btn { width: 2.5rem; height: 2.5rem; }
+
+        /* -- Wider screens ------------------------------------------------------ */
+        @media (min-width: 700px) {
+            :root { --gutter: 2rem; }
+            body { font-size: 1.125rem; line-height: 1.65; }
+            .mast { padding: 3rem 0 2.5rem; }
+            .hero-fig img { border-radius: 18px; }
+            .hero-fig figcaption { padding-inline: 0; }
+            .widget { padding: 1.6rem 1.7rem 1.35rem; }
+            .seg, .seg-4 { display: flex; width: fit-content; border-radius: 999px; }
+            .flips { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); overflow: visible; margin: 0; padding: 0; }
+            .flips li { flex: none; }
+            .loop-wrap { grid-template-columns: minmax(0, 1fr) 15rem; }
+            .steps { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+            .steps li { grid-template-columns: 1fr; align-content: start; padding-bottom: 0; }
+            .steps li::before { left: 2.25rem; right: -1rem; top: calc(1.125rem - 1px); bottom: auto; width: auto; height: 2px; }
+            .stats { grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr)); }
+            .scrum { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+            .scrum li { grid-template-columns: 1fr; align-items: start; }
+            .guess-row { grid-template-columns: minmax(0, 1fr) 9rem; align-items: center; }
+            .guess-out { text-align: right; }
+            .bar-row { grid-template-columns: 11rem minmax(0, 1fr); align-items: center; gap: 0.8rem; }
+            .chart-axis { padding-left: 11.8rem; }
+            .choices { display: flex; flex-wrap: wrap; }
+            .words { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .videos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .closer-inner { padding-bottom: 4rem; }
+        }
+        @media (min-width: 900px) {
+            .split { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2.2rem; }
+            .split.flip-order > :first-child { order: 2; }
+            .opener-num { font-size: 8rem; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+            .origin .house { stroke-dashoffset: 0; }
+            .sa .draw { stroke-dashoffset: 0; }
+            .day .tick { transform: none; }
+            .js .step-text { opacity: 1; transform: none; }
+        }
+
+        @media print {
+            .appbar, .player, .word-sheet, .resume, .toc-sheet, .trk, .widget, .tx-controls, .videos, .choices, .mast-actions { display: none !important; }
+            body { padding-bottom: 0; background: var(--k-paper); color: var(--k-ink); }
+            .opener { background: none; color: var(--k-ink); }
+        }
+    </style>
+    <script src="../theme.js"></script>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M7.5 4.8v14.4a1 1 0 0 0 1.5.86l11.6-7.2a1 1 0 0 0 0-1.72L9 3.94a1 1 0 0 0-1.5.86z"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><rect x="6" y="4.5" width="4.2" height="15" rx="1.2"/><rect x="13.8" y="4.5" width="4.2" height="15" rx="1.2"/></symbol>
+    <symbol id="i-prev" viewBox="0 0 24 24"><path d="M6 5v14M18.5 5.5 9.5 12l9 6.5z"/></symbol>
+    <symbol id="i-next" viewBox="0 0 24 24"><path d="M18 5v14M5.5 5.5l9 6.5-9 6.5z"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.6A8.3 8.3 0 1 1 9.4 4a6.6 6.6 0 0 0 10.6 10.6z"/></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6.5h11M9 12h11M9 17.5h11"/><circle cx="4.6" cy="6.5" r="1.1"/><circle cx="4.6" cy="12" r="1.1"/><circle cx="4.6" cy="17.5" r="1.1"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="i-speak" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18.2 6.4a8 8 0 0 1 0 11.2"/></symbol>
+    <symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 2.8h8.2L19 7.6v13.6H6z"/><path d="M14 2.8v5h5M9 12.5h6.5M9 16h6.5"/></symbol>
+    <symbol id="i-mark" viewBox="0 0 24 24"><path d="m14.5 4.5 5 5L10 19H5v-5z"/><path d="M3.5 21.5h17"/></symbol>
+    <symbol id="i-ear" viewBox="0 0 24 24"><path d="M4 13.5V12a8 8 0 0 1 16 0v1.5"/><rect x="3.5" y="13" width="4.5" height="7" rx="2"/><rect x="16" y="13" width="4.5" height="7" rx="2"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3.2 2.6 5.5 6 .7-4.4 4.1 1.2 6-5.4-3-5.4 3 1.2-6-4.4-4.1 6-.7z"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+</svg>
+
+<header class="appbar">
+    <div class="appbar-in">
+        <a class="brand" href="../index.html" aria-label="English for Information Technology: back to the course home">ENIT<span>.</span>Reader</a>
+        <span class="issue">Week 17</span>
+        <div class="bar-actions">
+            <button class="icon-btn" type="button" id="modeBtn" aria-pressed="false" aria-label="Switch to dark mode">
+                <svg class="ico mode-sun" aria-hidden="true"><use href="#i-sun"/></svg>
+                <svg class="ico mode-moon" aria-hidden="true"><use href="#i-moon"/></svg>
+            </button>
+            <button class="icon-btn" type="button" id="tocBtn" aria-expanded="false" aria-controls="tocSheet" aria-label="Contents">
+                <svg class="ico" aria-hidden="true"><use href="#i-list"/></svg>
+            </button>
+        </div>
+    </div>
+    <div class="strip" aria-hidden="true">
+        <div class="strip-track" id="stripBase"><span class="seg-wheat"></span><span class="seg-orbit"></span><span class="seg-wheat"></span><span class="seg-email"></span><span class="seg-ai"></span><span class="seg-end"></span></div>
+        <div class="strip-track strip-fill" id="stripFill"><span class="seg-wheat"></span><span class="seg-orbit"></span><span class="seg-wheat"></span><span class="seg-email"></span><span class="seg-ai"></span><span class="seg-end"></span></div>
+    </div>
+</header>
+
+<nav class="toc-sheet" id="tocSheet" aria-label="Contents" hidden>
+    <ol>
+        <li data-part="1"><a href="#part1" data-sec="part1"><span class="chip">1</span>The wheat deal<small>Tracks 1&ndash;4</small></a></li>
+        <li data-part="orbit"><a href="#aliens" data-sec="aliens"><span class="chip"><svg class="ico" aria-hidden="true"><use href="#i-star"/></svg></span>Report from orbit<small>13 messages</small></a></li>
+        <li data-part="2"><a href="#part2" data-sec="part2"><span class="chip">2</span>The luxury trap<small>Tracks 5&ndash;7</small></a></li>
+        <li data-part="3"><a href="#part3" data-sec="part3"><span class="chip">3</span>Was email a mistake?<small>Tracks 8&ndash;11</small></a></li>
+        <li data-part="4"><a href="#part4" data-sec="part4"><span class="chip">4</span>AI, the newest deal<small>Tracks 12&ndash;16</small></a></li>
+        <li data-part="end"><a href="#closer" data-sec="closer"><span class="chip">?</span>Your answer</a></li>
+        <li data-part="end"><a href="#words" data-sec="words"><span class="chip"><svg class="ico" aria-hidden="true"><use href="#i-mark"/></svg></span>Words from the reading<small>19 words</small></a></li>
+        <li data-part="end"><a href="#watch" data-sec="watch"><span class="chip"><svg class="ico fill" aria-hidden="true"><use href="#i-play"/></svg></span>Watch<small>2 videos</small></a></li>
+    </ol>
+</nav>
+
+<main>
+
+    <header class="mast" id="top" data-field="wheat" data-part="1">
+        <div class="col">
+            <h1>Who Domesticated Whom?</h1>
+            <p class="dek">Wheat, email and AI all promised an easier life. What did each one cost us?</p>
+            <p class="meta"><span>Four parts</span> &middot; <span>890 words</span> &middot; <span>6 minutes of audio</span></p>
+            <div class="mast-actions">
+                <button class="btn" type="button" id="playAll"><svg class="ico fill" aria-hidden="true"><use href="#i-play"/></svg><span>Listen to the whole reading</span></button>
+            </div>
+            <ol class="toc" aria-label="Parts of this reading">
+                <li data-part="1"><a href="#part1"><span class="chip">1</span><span class="toc-t"><b>The wheat deal</b><small>Tracks 1&ndash;4</small></span></a></li>
+                <li data-part="orbit"><a href="#aliens"><span class="chip"><svg class="ico" aria-hidden="true"><use href="#i-star"/></svg></span><span class="toc-t"><b>Report from orbit</b><small>13 messages</small></span></a></li>
+                <li data-part="2"><a href="#part2"><span class="chip">2</span><span class="toc-t"><b>The luxury trap</b><small>Tracks 5&ndash;7</small></span></a></li>
+                <li data-part="3"><a href="#part3"><span class="chip">3</span><span class="toc-t"><b>Was email a mistake?</b><small>Tracks 8&ndash;11</small></span></a></li>
+                <li data-part="4"><a href="#part4"><span class="chip">4</span><span class="toc-t"><b>AI, the newest deal</b><small>Tracks 12&ndash;16</small></span></a></li>
+            </ol>
+        </div>
+    </header>
+
+    <figure class="hero-fig" data-field="wheat">
+        <img src="img/harvesters.webp" alt="Pieter Bruegel's painting The Harvesters: farm workers cut a golden wheat field while others rest and eat under a tree." width="1600" height="1165" fetchpriority="high">
+        <figcaption>Pieter Bruegel the Elder, <i>The Harvesters</i>, 1565. The Metropolitan Museum of Art. Public domain.</figcaption>
+    </figure>
+
+    <div class="col intro" data-part="1">
+        <p class="standfirst">Ten thousand years ago, humans made a deal with a plant. Last century, they made a deal with email. Today, they are making one with artificial intelligence. Each deal promised to save time. This reading asks a strange question: in each deal, who is really in charge?</p>
+        <ul class="aids">
+            <li><svg class="ico" aria-hidden="true"><use href="#i-mark"/></svg><span>Tap a <span class="hl-demo">highlighted word</span> for its meaning in English and Chinese.</span></li>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-ear"/></svg><span>Tap the number before a paragraph to hear it.</span></li>
+            <li><a href="https://docs.google.com/document/d/1S2flsevwcYIb9WdYwQsdtXtmxJKCtn-2/edit?usp=sharing&amp;ouid=110429907782480603822&amp;rtpof=true&amp;sd=true" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-doc"/></svg><span>Chinese passage, adapted from <i>Sapiens</i>, ch. 5</span></a></li>
+        </ul>
+    </div>
+
+    <!-- ===================== PART 1 ===================== -->
+    <section class="part" id="part1" data-part="1" data-field="wheat" aria-labelledby="h-part1">
+        <header class="opener">
+            <div class="opener-in">
+                <span class="opener-num" aria-hidden="true">1</span>
+                <div>
+                    <h2 id="h-part1">The wheat deal</h2>
+                    <p class="opener-dek">How a weak little grass took over the world.</p>
+                </div>
+                <p class="opener-tracks"><span>Part 1 of 4</span><span>Tracks 1&ndash;4</span></p>
+            </div>
+        </header>
+
+        <div class="para" id="p1">
+            <button class="trk" type="button" aria-label="Listen to paragraph 1"><span class="trk-n">1</span><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span></button>
+            <p class="readalong-para">Ten thousand years ago, wheat was just one wild grass among many. It grew in a small part of the Middle East. Today it covers about 2.25 million square kilometres of the planet. That is almost ten times the size of Britain. How did a weak little grass become one of the most successful plants on Earth? Harari’s answer is surprising: it used us.</p>
+        </div>
+
+        <div class="wide">
+            <div class="split">
+                <figure class="photo">
+                    <img src="img/farming-spread.webp" alt="A map of Europe and the Middle East. Coloured areas show farming spreading from the Middle East around 9600 BCE to Britain and Scandinavia around 4000 BCE." width="1600" height="1018" loading="lazy">
+                    <figcaption>Farming spread out of the Middle East (dark red, from about 9600 BCE) and reached Britain by about 4000 BCE. Dates are BCE. <span class="credit">Map: Gronenborn, Horejs, Hoffmann, Börner and Ober, LEIZA / ÖAI, <a href="https://commons.wikimedia.org/wiki/File:Expansion_of_farming_in_western_Eurasia,_9600%E2%80%934000_BCE.png" target="_blank" rel="noopener">CC BY 4.0</a>.</span></figcaption>
+                </figure>
+                <div class="widget" id="scale">
+                    <div class="w-head"><h3>From a few valleys to 62 Taiwans</h3><span class="w-tag">Try it</span></div>
+                    <p class="how">Switch between then and now. Each shape is one Taiwan.</p>
+                    <div class="seg" role="group" aria-label="Choose a time">
+                        <button type="button" aria-pressed="true" data-t="then">10,000 years ago</button>
+                        <button type="button" aria-pressed="false" data-t="now">Today</button>
+                    </div>
+                    <div class="scale-wrap">
+                        <div aria-live="polite">
+                            <span class="big-num" id="scaleNum">less than 1</span>
+                            <span class="num-label" id="scaleLabel">Taiwan-sized area of wild wheat, in a few valleys</span>
+                        </div>
+                        <div class="tw-grid" id="twGrid" aria-hidden="true"></div>
+                    </div>
+                    <p class="widget-cap">Wheat today: about 2,250,000 km². Taiwan: about 36,200 km². 2,250,000 ÷ 36,200 ≈ 62.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="para" id="p2">
+            <button class="trk" type="button" aria-label="Listen to paragraph 2"><span class="trk-n">2</span><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span></button>
+            <p class="readalong-para">Wheat is a very <span class="keyword" data-term="demanding" data-def="Needing a lot of time, work or attention." data-zh="要求高的；費力的">demanding</span> plant. It does not like rocks and stones, so farmers cleared their fields by hand. It does not like to share, so they pulled out every <span class="keyword" data-term="weed" data-def="A wild plant that grows where people do not want it." data-zh="雜草">weed</span>. Worms, rabbits and birds attacked it, so they guarded it day and night. It was thirsty, so they carried water from rivers and springs. It was hungry, so they collected animal <span class="keyword" data-term="manure" data-def="Animal waste that farmers put on soil to help plants grow." data-zh="糞肥">manure</span> to feed the soil.</p>
+        </div>
+
+        <div class="wide">
+            <div class="widget" id="flipWidget">
+                <div class="w-head"><h3>What wheat wants</h3><span class="w-tag">Try it</span></div>
+                <p class="how">Tap a card to see what farmers had to do. Swipe for the next one.</p>
+                <ul class="flips">
+                    <li><button class="flip" type="button" aria-pressed="false">
+                        <span class="flip-inner">
+                            <span class="flip-front">
+                                <svg viewBox="0 0 44 40" aria-hidden="true"><ellipse cx="14" cy="28" rx="10" ry="7"/><ellipse cx="30" cy="27" rx="9" ry="8"/><ellipse cx="22" cy="15" rx="7" ry="6"/></svg>
+                                <strong>No stones, please</strong>Wheat hates rocky soil.<span class="flip-hint">Tap to turn</span>
+                            </span>
+                            <span class="flip-back"><strong>So farmers…</strong>cleared their fields by hand, stone by stone, year after year.</span>
+                        </span>
+                    </button></li>
+                    <li><button class="flip" type="button" aria-pressed="false">
+                        <span class="flip-inner">
+                            <span class="flip-front">
+                                <svg viewBox="0 0 44 40" aria-hidden="true"><path d="M22 38V14M22 26c-7-2-11-6-12-13 7 1 11 5 12 13M22 20c6-2 11-7 12-14-7 1-11 6-12 14"/></svg>
+                                <strong>No sharing</strong>Wheat wants the field for itself.<span class="flip-hint">Tap to turn</span>
+                            </span>
+                            <span class="flip-back"><strong>So farmers…</strong>pulled out every weed, on their knees, under the hot sun.</span>
+                        </span>
+                    </button></li>
+                    <li><button class="flip" type="button" aria-pressed="false">
+                        <span class="flip-inner">
+                            <span class="flip-front">
+                                <svg viewBox="0 0 44 40" aria-hidden="true"><path d="M3 20c6-7 12-7 16 0 4-7 10-7 16 0M15 32c3-4 6-4 8 0 2-4 5-4 8 0"/></svg>
+                                <strong>No hungry visitors</strong>Worms, rabbits and birds love it.<span class="flip-hint">Tap to turn</span>
+                            </span>
+                            <span class="flip-back"><strong>So farmers…</strong>guarded the fields day and night.</span>
+                        </span>
+                    </button></li>
+                    <li><button class="flip" type="button" aria-pressed="false">
+                        <span class="flip-inner">
+                            <span class="flip-front">
+                                <svg viewBox="0 0 44 40" aria-hidden="true"><path d="M22 3c6 10 11 16 11 23a11 11 0 0 1-22 0c0-7 5-13 11-23z"/></svg>
+                                <strong>Always thirsty</strong>Wheat needs plenty of water.<span class="flip-hint">Tap to turn</span>
+                            </span>
+                            <span class="flip-back"><strong>So farmers…</strong>carried water from rivers and springs, jar after heavy jar.</span>
+                        </span>
+                    </button></li>
+                    <li><button class="flip" type="button" aria-pressed="false">
+                        <span class="flip-inner">
+                            <span class="flip-front">
+                                <svg viewBox="0 0 44 40" aria-hidden="true"><path d="M6 16h32l-4 19H10zM13 16c0-9 18-9 18 0"/></svg>
+                                <strong>Always hungry</strong>Wheat empties the soil.<span class="flip-hint">Tap to turn</span>
+                            </span>
+                            <span class="flip-back"><strong>So farmers…</strong>collected animal manure and carried it to the fields.</span>
+                        </span>
+                    </button></li>
+                    <li><button class="flip" type="button" aria-pressed="false">
+                        <span class="flip-inner">
+                            <span class="flip-front">
+                                <svg viewBox="0 0 44 40" aria-hidden="true"><path d="M5 20 22 6l17 14M10 16v20h24V16M19 36V26h6v10"/></svg>
+                                <strong>Needs care all year</strong>Wheat cannot be left alone.<span class="flip-hint">Tap to turn</span>
+                            </span>
+                            <span class="flip-back"><strong>So farmers…</strong>stopped moving, built houses and lived next to the field.</span>
+                        </span>
+                    </button></li>
+                </ul>
+                <p class="flip-count" id="flipCount" aria-live="polite">0 of 6 turned.</p>
+            </div>
+        </div>
+
+        <div class="para" id="p3">
+            <button class="trk" type="button" aria-label="Listen to paragraph 3"><span class="trk-n">3</span><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span></button>
+            <p class="readalong-para">Our bodies were not built for this work. For millions of years, humans climbed trees and chased animals. Old <span class="keyword" data-term="skeleton" data-def="All the bones of a body. Scientists study old skeletons to learn how people lived." data-zh="骨骼；骨架">skeletons</span> show the price of farming: bad backs, painful knees and damaged <span class="keyword" data-term="joint" data-def="A place where two bones meet, such as the knee or the elbow." data-zh="關節">joints</span>. Farming also took so much time that people had to stay next to their fields. They built houses and stopped moving.</p>
+        </div>
+
+        <figure class="wide photo">
+            <img src="img/egypt-threshing.webp" alt="An ancient Egyptian painting: farm workers drive three oxen over cut wheat while others lift and toss the stalks." width="1024" height="589" loading="lazy">
+            <figcaption>Threshing wheat with oxen, from an ancient Egyptian tomb painting. Farming meant long days of heavy, repeated work. <span class="credit">Photo: Carlos E. Solivérez, <a href="https://commons.wikimedia.org/wiki/File:Trilla_del_trigo_en_el_Antiguo_Egipto.jpg" target="_blank" rel="noopener">public domain</a>.</span></figcaption>
+        </figure>
+
+        <div class="para" id="p4">
+            <button class="trk" type="button" aria-label="Listen to paragraph 4"><span class="trk-n">4</span><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span></button>
+            <p class="readalong-para">The English word <span class="keyword" data-term="domesticate" data-def="To make a wild plant or animal live with people and be useful to them." data-zh="馴化；馴養">domesticate</span> comes from the Latin word <i>domus</i>, which means “house”. So who ended up living in a house? Not the wheat. “We did not domesticate wheat,” Harari writes. “It domesticated us.”</p>
+        </div>
+
+        <figure class="origin" id="origin">
+            <svg viewBox="0 28 360 126" role="img" aria-labelledby="originT">
+                <title id="originT">The Latin word domus means house. The English word domesticate comes from it.</title>
+                <path class="house" d="M20 82 70 40l50 42M32 72v52h76V72M60 124V98h20v26"/>
+                <text class="t-small" x="70" y="146" text-anchor="middle">Latin: domus = house</text>
+                <path class="arrow" d="M138 84h38m-10-9 10 9-10 9"/>
+                <text class="t-word" x="188" y="95"><tspan class="hl">dom</tspan>esticate</text>
+                <text class="t-small" x="188" y="122">to bring into the house</text>
+            </svg>
+        </figure>
+
+        <figure class="quote">
+            <svg viewBox="0 0 48 36" aria-hidden="true"><path d="M0 36V22C0 9 7 2 20 0l2 5c-7 2-11 7-11 13h9v18zm26 0V22C26 9 33 2 46 0l2 5c-7 2-11 7-11 13h9v18z"/></svg>
+            <blockquote><p>We did not domesticate wheat. It domesticated us.</p></blockquote>
+            <figcaption>Yuval Noah Harari, <i>Sapiens</i>, chapter 5</figcaption>
+        </figure>
+    </section>
+
+    <!-- ===================== ALIEN REPORT ===================== -->
+    <section class="tx" id="aliens" data-part="orbit" data-field="orbit" aria-labelledby="h-aliens">
+        <div class="col">
+            <header class="tx-head">
+                <svg class="planet" viewBox="0 0 110 110" aria-hidden="true">
+                    <circle class="orbit" cx="55" cy="55" r="50"/>
+                    <circle class="globe" cx="55" cy="55" r="30"/>
+                    <path class="band" d="M28 46c18 6 36 6 54 0M26 60c19 7 39 7 58 0"/>
+                    <g class="ship-g"><path class="ship" d="M55 0l7 9h-14z"/></g>
+                </svg>
+                <h2 id="h-aliens">Report from orbit</h2>
+            </header>
+            <p class="tx-lede">Two alien scientists are studying Earth from space. Who do they think rules the planet? Receive each message, and keep the voices on to hear them.</p>
+            <div class="tx-screen" id="txScreen" aria-live="polite">
+                <p class="tx-empty" id="txEmpty">Incoming transmission. Press “Receive next message”.</p>
+            </div>
+            <div class="tx-controls">
+                <button class="btn" type="button" id="txNext"><svg class="ico fill" aria-hidden="true"><use href="#i-play"/></svg><span>Receive next message</span></button>
+                <button class="btn btn-ghost" type="button" id="txAll">Show all</button>
+                <label class="switch"><input type="checkbox" id="txSound" checked> Voices</label>
+                <span class="tx-count" id="txCount">0 / 13</span>
+            </div>
+            <p class="tx-note">A short science-fiction dialogue, retold in simple English from the class handout. The idea comes from Harari’s <i>Sapiens</i>; the dialogue itself does not.</p>
+        </div>
+    </section>
+
+    <!-- ===================== PART 2 ===================== -->
+    <section class="part" id="part2" data-part="2" data-field="vermeer" aria-labelledby="h-part2">
+        <header class="opener">
+            <div class="opener-in">
+                <span class="opener-num" aria-hidden="true">2</span>
+                <div>
+                    <h2 id="h-part2">The luxury trap</h2>
+                    <p class="opener-dek">Why nobody could say no to the deal.</p>
+                </div>
+                <p class="opener-tracks"><span>Part 2 of 4</span><span>Tracks 5&ndash;7</span></p>
+            </div>
+        </header>
+
+        <div class="para" id="p5">
+            <button class="trk" type="button" aria-label="Listen to paragraph 5"><span class="trk-n">5</span><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span></button>
+            <p class="readalong-para">Why did people accept such a bad deal? Because nobody saw it coming. A field of wheat meant more food. More food meant more children. More children meant more mouths to feed, so the fields had to grow. After a few <span class="keyword" data-term="generation" data-def="All the people born at about the same time; also the time between parents and their children, about 25 years." data-zh="世代；一代人">generations</span>, nobody remembered the old life of hunting and gathering. There was no way back.</p>
+        </div>
+
+        <div class="wide">
+            <div class="widget" id="loopWidget">
+                <div class="w-head"><h3>Go round the trap</h3><span class="w-tag">Try it</span></div>
+                <p class="how">Each press is one generation in an imaginary farming village. Watch what grows and what disappears.</p>
+                <div class="loop-wrap">
+                    <div class="loop">
+                        <svg viewBox="0 0 400 400" role="img" aria-labelledby="loopT">
+                            <title id="loopT">A loop: more wheat, more food, more children, more mouths to feed, bigger fields, and back to more wheat.</title>
+                            <circle class="ring" cx="200" cy="200" r="140"/>
+                            <g class="runner" id="loopRunner"><circle cx="200" cy="60" r="11"/></g>
+                            <g class="node" data-i="0"><circle cx="200" cy="60" r="40"/><text x="200" y="56">More</text><text x="200" y="74">wheat</text></g>
+                            <g class="node" data-i="1"><circle cx="333" cy="157" r="40"/><text x="333" y="153">More</text><text x="333" y="171">food</text></g>
+                            <g class="node" data-i="2"><circle cx="282" cy="313" r="40"/><text x="282" y="309">More</text><text x="282" y="327">children</text></g>
+                            <g class="node" data-i="3"><circle cx="118" cy="313" r="40"/><text x="118" y="309">More</text><text x="118" y="327">mouths</text></g>
+                            <g class="node" data-i="4"><circle cx="67" cy="157" r="40"/><text x="67" y="153">Bigger</text><text x="67" y="171">fields</text></g>
+                            <text class="center-small" x="200" y="182">Generation</text>
+                            <text class="center-big" x="200" y="230" id="loopGen">1</text>
+                        </svg>
+                    </div>
+                    <div>
+                        <div class="meter">
+                            <div class="meter-top"><span>Village size</span><span id="popVal">50 people</span></div>
+                            <div class="meter-track"><div class="meter-fill" id="popFill" style="transform:scaleX(.2)"></div></div>
+                        </div>
+                        <div class="meter">
+                            <div class="meter-top"><span>Memory of the old life</span><span id="memVal">100%</span></div>
+                            <div class="meter-track"><div class="meter-fill memory" id="memFill"></div></div>
+                        </div>
+                        <p class="loop-msg" id="loopMsg" aria-live="polite">Everyone still remembers hunting and gathering.</p>
+                        <button class="btn" type="button" id="loopGo">Next generation</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="para" id="p6">
+            <button class="trk" type="button" aria-label="Listen to paragraph 6"><span class="trk-n">6</span><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span></button>
+            <p class="readalong-para">Harari calls this the luxury trap. “One of history’s few iron laws,” he writes, “is that <span class="keyword" data-term="luxury" data-def="Something pleasant and expensive that you want but do not really need." data-zh="奢侈品；享受">luxuries</span> tend to become <span class="keyword" data-term="necessity" data-def="Something you must have; you cannot live or work without it." data-zh="必需品">necessities</span> and to spawn new <span class="keyword" data-term="obligation" data-def="Something you must do because of a rule, a promise or other people’s expectations." data-zh="義務；責任">obligations</span>.” First, something is a nice extra. Soon, everyone expects it. In the end, we cannot live without it, and it gives us new jobs to do.</p>
+        </div>
+
+        <div class="wide">
+            <div class="widget" id="stepWidget">
+                <div class="w-head"><h3>Watch the trap close</h3><span class="w-tag">Try it</span></div>
+                <p class="how">Choose a technology. Read how it moves from luxury to necessity to obligation.</p>
+                <div class="seg seg-4" role="group" aria-label="Choose a technology">
+                    <button type="button" aria-pressed="true" data-k="wheat">Wheat</button>
+                    <button type="button" aria-pressed="false" data-k="email">Email</button>
+                    <button type="button" aria-pressed="false" data-k="phone">Smartphone</button>
+                    <button type="button" aria-pressed="false" data-k="ai">AI</button>
+                </div>
+                <ol class="steps">
+                    <li><span class="step-dot" aria-hidden="true">1</span><div><span class="step-name">Luxury</span><span class="step-text show" data-s="0">A field gives some extra food.</span></div></li>
+                    <li><span class="step-dot" aria-hidden="true">2</span><div><span class="step-name">Necessity</span><span class="step-text show" data-s="1">Villages grow and depend on the harvest.</span></div></li>
+                    <li><span class="step-dot" aria-hidden="true">3</span><div><span class="step-name">Obligation</span><span class="step-text show" data-s="2">Weed, water and guard the field every day.</span></div></li>
+                </ol>
+            </div>
+        </div>
+
+        <div class="para" id="p7">
+            <button class="trk" type="button" aria-label="Listen to paragraph 7"><span class="trk-n">7</span><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span></button>
+            <p class="readalong-para">He gives a modern example. In the past, people wrote letters by hand. A letter took time and effort, so people wrote only when they had something important to say. Then email arrived. It was fast and free, and everyone thought it would save time. Instead, we now answer dozens of messages a day, and everyone expects a quick reply. “We thought we were saving time,” Harari writes; “instead we revved up the <span class="keyword" data-term="treadmill" data-def="An exercise machine with a moving belt: you run hard but stay in the same place." data-zh="跑步機">treadmill</span> of life to ten times its former speed and made our days more anxious and agitated.”</p>
+        </div>
+
+        <div class="wide">
+            <div class="split">
+                <figure class="photo portrait">
+                    <img src="img/vermeer-lady-writing.webp" alt="Vermeer's painting A Lady Writing: a woman in a yellow jacket sits at a table with a quill pen and paper and looks up at the viewer." width="1100" height="1254" loading="lazy">
+                    <figcaption>One letter, one afternoon. Johannes Vermeer, <i>A Lady Writing</i>, about 1665. <span class="credit">National Gallery of Art, Washington. <a href="https://commons.wikimedia.org/wiki/File:Johannes_Vermeer_-_A_Lady_Writing_-_Google_Art_Project.jpg" target="_blank" rel="noopener">Public domain</a>.</span></figcaption>
+                </figure>
+                <div>
+                    <table class="compare">
+                        <caption class="sr-only">Letters compared with email</caption>
+                        <thead><tr><th scope="col"></th><th scope="col">A letter</th><th scope="col">An email</th></tr></thead>
+                        <tbody>
+                            <tr><th scope="row">Arrives in</th><td>days or weeks</td><td class="now">seconds</td></tr>
+                            <tr><th scope="row">Costs</th><td>paper, ink, a stamp, an afternoon</td><td class="now">almost nothing</td></tr>
+                            <tr><th scope="row">How many</th><td>a few a month</td><td class="now">dozens a day</td></tr>
+                            <tr><th scope="row">Reply expected</th><td>when you are ready</td><td class="now">soon, often today</td></tr>
+                            <tr><th scope="row">Time saved?</th><td>no</td><td class="now">we thought so</td></tr>
+                        </tbody>
+                    </table>
+                    <figure class="quote small">
+                        <blockquote><p>“We thought we were saving time.”</p></blockquote>
+                        <figcaption>Yuval Noah Harari, <i>Sapiens</i>, chapter 5</figcaption>
+                    </figure>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== PART 3 ===================== -->
+    <section class="part" id="part3" data-part="3" data-field="graphite" aria-labelledby="h-part3">
+        <header class="opener">
+            <div class="opener-in">
+                <span class="opener-num" aria-hidden="true">3</span>
+                <div>
+                    <h2 id="h-part3">Was email a mistake?</h2>
+                    <p class="opener-dek">A luxury that turned into an obligation.</p>
+                </div>
+                <p class="opener-tracks"><span>Part 3 of 4</span><span>Tracks 8&ndash;11</span></p>
+            </div>
+        </header>
+
+        <div class="para" id="p8">
+            <button class="trk" type="button" aria-label="Listen to paragraph 8"><span class="trk-n">8</span><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span></button>
+            <p class="readalong-para">In 2019, the computer scientist Cal Newport asked a bold question in <i>The New Yorker</i>: was email a mistake? He begins with the CIA. In the early 1960s, the agency built more than thirty miles of steel tubes into the walls of its headquarters. A vacuum system shot capsules full of paper messages through these <span class="keyword" data-term="pneumatic tube" data-def="A pipe that moves small containers by air pressure or a vacuum." data-zh="氣動傳送管">pneumatic tubes</span> at thirty feet a second.</p>
+        </div>
+
+        <div class="wide">
+            <div class="split flip-order">
+                <figure class="photo portrait">
+                    <img src="img/pneumatic-tubes-1943.webp" alt="A black-and-white photo of a woman at a desk, surrounded by the round openings of many pneumatic message tubes." width="1100" height="1118" loading="lazy">
+                    <figcaption>Before email: a worker sends messages by pneumatic tube in Washington, D.C., in the 1940s. <span class="credit">Photo: Esther Bubley, Library of Congress. <a href="https://commons.wikimedia.org/wiki/File:Washington,_D.C._Miss_Helen_Ringwald_works_with_the_pneumatic_tubes.jpg" target="_blank" rel="noopener">Public domain</a>.</span></figcaption>
+                </figure>
+                <div class="widget" id="tubeWidget">
+                    <div class="w-head"><h3>The CIA’s tube network, by the numbers</h3><span class="w-tag">Numbers</span></div>
+                    <p class="how">A message in a capsule could cross the building in seconds.</p>
+                    <svg class="tube-svg" viewBox="0 0 360 140" aria-hidden="true">
+                        <path id="tubePath" class="pipe" d="M20 100H120V60H230V22H340"/>
+                        <path class="pipe-in" d="M20 100H120V60H230V22H340"/>
+                        <circle class="station" cx="20" cy="100" r="9"/><circle class="station" cx="120" cy="80" r="6"/><circle class="station" cx="230" cy="41" r="6"/><circle class="station" cx="340" cy="22" r="9"/>
+                        <rect class="capsule" x="-10" y="-4.5" width="20" height="9" rx="4.5">
+                            <animateMotion dur="3.2s" repeatCount="indefinite" rotate="auto" keyPoints="0;1" keyTimes="0;1" calcMode="spline" keySplines=".5 0 .5 1"><mpath href="#tubePath"/></animateMotion>
+                        </rect>
+                        <text x="6" y="130">floor 1</text>
+                        <text x="354" y="54" text-anchor="end">floor 8</text>
+                    </svg>
+                    <div class="stats">
+                        <div class="stat"><span class="big-num count" data-to="30" data-suf="+">30+</span><span class="num-label">miles of steel tubes</span></div>
+                        <div class="stat"><span class="big-num count" data-to="150" data-pre="~">~150</span><span class="num-label">stations</span></div>
+                        <div class="stat"><span class="big-num count" data-to="8">8</span><span class="num-label">floors</span></div>
+                        <div class="stat"><span class="big-num count" data-to="30">30</span><span class="num-label">feet per second (about 9 m/s)</span></div>
+                        <div class="stat"><span class="big-num count" data-to="7500">7,500</span><span class="num-label">messages a day at its peak</span></div>
+                    </div>
+                    <p class="widget-cap">Source: Cal Newport, “Was E-mail a Mistake?”, <i>The New Yorker</i>, 2019.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="para" id="p9">
+            <button class="trk" type="button" aria-label="Listen to paragraph 9"><span class="trk-n">9</span><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span></button>
+            <p class="readalong-para">Why build such a machine? Newport explains two ways to communicate. <span class="keyword" data-term="synchronous" data-def="Happening at the same time. Everyone takes part together, as in a meeting or a phone call." data-zh="同步的">Synchronous</span> communication happens at the same time, like a meeting or a phone call. <span class="keyword" data-term="asynchronous" data-def="Not at the same time. You send a message and the other person answers later." data-zh="非同步的">Asynchronous</span> communication does not: you send a message, and the other person answers later. Offices loved this idea, and in the 1980s email made it almost free.</p>
+        </div>
+
+        <div class="wide">
+            <div class="widget sa" id="saWidget">
+                <div class="w-head"><h3>Same time, or later?</h3><span class="w-tag">Try it</span></div>
+                <p class="how">Switch between the two ways of working. Follow one conversation through a working day.</p>
+                <div class="seg" role="group" aria-label="Choose a way of communicating">
+                    <button type="button" aria-pressed="true" data-v="sync">Synchronous</button>
+                    <button type="button" aria-pressed="false" data-v="async">Asynchronous</button>
+                </div>
+                <svg viewBox="0 0 360 250" role="img" aria-labelledby="saT">
+                    <title id="saT">Two timelines, You and Colleague, from 9:00 to 17:00.</title>
+                    <text class="lab" x="0" y="74">You</text>
+                    <text class="lab" x="0" y="174">Colleague</text>
+                    <line class="lane" x1="78" y1="70" x2="350" y2="70"/>
+                    <line class="lane" x1="78" y1="170" x2="350" y2="170"/>
+                    <g class="axis">
+                        <text x="78" y="238" text-anchor="middle">9:00</text>
+                        <text x="146" y="238" text-anchor="middle">11:00</text>
+                        <text x="214" y="238" text-anchor="middle">13:00</text>
+                        <text x="282" y="238" text-anchor="middle">15:00</text>
+                        <text x="352" y="238" text-anchor="end">17:00</text>
+                    </g>
+                    <g class="state show" data-v="sync">
+                        <rect class="block" x="106" y="56" width="16" height="28" rx="4"/>
+                        <rect class="block" x="106" y="156" width="16" height="28" rx="4"/>
+                        <path class="link draw" d="M114 88v64"/>
+                        <text class="note" x="134" y="114">10:00 to 10:25: a short phone call.</text>
+                        <text class="note" x="134" y="132">Question asked, answer given. Done.</text>
+                    </g>
+                    <g class="state" data-v="async">
+                        <circle class="dot" cx="112" cy="70" r="6"/>
+                        <text class="note" x="112" y="46" text-anchor="middle">10:00 send</text>
+                        <path class="arrowline draw" d="M116 76C170 120 220 140 259 164"/>
+                        <circle class="dot" cx="265" cy="170" r="6"/>
+                        <text class="note" x="265" y="202" text-anchor="middle">14:30 reads, replies</text>
+                        <path class="arrowline draw d2" d="M269 164C285 130 298 100 312 76"/>
+                        <circle class="dot" cx="316" cy="70" r="6"/>
+                        <text class="note" x="352" y="46" text-anchor="end">16:00 reads reply</text>
+                    </g>
+                </svg>
+                <p class="sa-text" id="saText" aria-live="polite">Both people take part at the same time.</p>
+            </div>
+        </div>
+
+        <div class="para" id="p10">
+            <button class="trk" type="button" aria-label="Listen to paragraph 10"><span class="trk-n">10</span><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span></button>
+            <p class="readalong-para">That is where the trouble began. Because messages cost nothing, people send them all day. A simple question can turn into ten emails. One company studied the computer logs of tens of thousands of people. On average, they checked email or chat once every six minutes. Work now happens in the small gaps between visits to the <span class="keyword" data-term="inbox" data-def="The place in an email or chat app where new messages arrive." data-zh="收件匣">inbox</span>.</p>
+        </div>
+
+        <div class="wide">
+            <div class="widget" id="inboxWidget">
+                <div class="w-head"><h3>How often do you check?</h3><span class="w-tag">Try it</span></div>
+                <p class="how">Move the slider. Each line is one look at your inbox during an 8-hour working day.</p>
+                <label class="sr-only" for="inboxRange">Minutes between inbox checks</label>
+                <input type="range" id="inboxRange" min="0" max="6" step="1" value="1">
+                <div class="range-ends"><span>every 3 minutes</span><span>every 2 hours</span></div>
+                <div class="inbox-out" aria-live="polite">
+                    <div><span class="big-num" id="inEvery">6</span><span class="num-label">minutes between checks</span></div>
+                    <div><span class="big-num" id="inChecks">80</span><span class="num-label">checks in one day</span></div>
+                    <div><span class="big-num" id="inFocus">6 min</span><span class="num-label">longest time to focus</span></div>
+                </div>
+                <div class="day" id="dayBar" aria-hidden="true"></div>
+                <div class="hours" aria-hidden="true"><span>9:00</span><span>11:00</span><span>13:00</span><span>15:00</span><span>17:00</span></div>
+                <p class="widget-cap">Real data from Newport’s article: users of the time-tracking company RescueTime checked email or chat once every six minutes on average. In a separate study led by Gloria Mark, office workers checked their inbox 77 times a day.</p>
+            </div>
+        </div>
+
+        <div class="para" id="p11">
+            <button class="trk" type="button" aria-label="Listen to paragraph 11"><span class="trk-n">11</span><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span></button>
+            <p class="readalong-para">Newport does not want the tubes back. Instead, he points to Scrum, a way of working used by many software teams. The team meets once a day, often standing up, so the meeting stays short. Each person says what they did yesterday, what they will do today, and whether they need help. Then everyone goes back to focused work.</p>
+        </div>
+
+        <div class="wide">
+            <div class="widget">
+                <div class="w-head"><h3>The daily stand-up: three questions, then quiet</h3><span class="w-tag">How it works</span></div>
+                <p class="how">This is how Newport describes a Scrum team’s daily meeting.</p>
+                <ul class="scrum">
+                    <li><svg viewBox="0 0 30 30" aria-hidden="true"><path d="m7 15 5 5L23 9"/></svg><div><strong>Yesterday</strong>What did I finish?</div></li>
+                    <li><svg viewBox="0 0 30 30" aria-hidden="true"><path d="M5 15h18m-6-6 6 6-6 6"/></svg><div><strong>Today</strong>What will I work on?</div></li>
+                    <li><svg viewBox="0 0 30 30" aria-hidden="true"><path d="M15 26V12M10 15V8a2 2 0 0 1 4 0M14 12V5a2 2 0 0 1 4 0v7M18 10a2 2 0 0 1 4 0v6c0 6-3 10-8 10s-7-3-9-7l-1-3a2 2 0 0 1 4-1l2 3"/></svg><div><strong>Help</strong>Do I need anyone?</div></li>
+                </ul>
+                <p class="focus-bar">Then: hours of focused work, with no inbox ping-pong.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== PART 4 ===================== -->
+    <section class="part" id="part4" data-part="4" data-field="night" aria-labelledby="h-part4">
+        <header class="opener">
+            <div class="opener-in">
+                <span class="opener-num" aria-hidden="true">4</span>
+                <div>
+                    <h2 id="h-part4">AI, the newest deal</h2>
+                    <p class="opener-dek">Does the newest time-saver save time?</p>
+                </div>
+                <p class="opener-tracks"><span>Part 4 of 4</span><span>Tracks 12&ndash;16</span></p>
+            </div>
+        </header>
+
+        <div class="para" id="p12">
+            <button class="trk" type="button" aria-label="Listen to paragraph 12"><span class="trk-n">12</span><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span></button>
+            <p class="readalong-para">Today the newest time-saver is <span class="keyword" data-term="artificial intelligence" data-def="Computer systems that can do tasks that usually need human thinking, such as writing or answering questions." data-zh="人工智慧">artificial intelligence</span>. In 2025, a research group called METR tested whether AI really saves time. Sixteen experienced software developers worked on 246 real tasks from their own projects. For some tasks they could use AI tools, and for others they could not.</p>
+        </div>
+
+        <div class="wide">
+            <div class="widget" id="metrWidget">
+                <div class="w-head"><h3>Guess first: did AI make them faster?</h3><span class="w-tag">Guess</span></div>
+                <p class="how">Before you read on, drag the slider to make your guess. Then lock it in.</p>
+                <div class="guess-row">
+                    <div>
+                        <label class="sr-only" for="metrGuess">Your guess, from 50% slower to 50% faster</label>
+                        <input type="range" id="metrGuess" min="-50" max="50" step="1" value="0">
+                        <div class="range-ends"><span>50% slower</span><span>0</span><span>50% faster</span></div>
+                    </div>
+                    <output class="guess-out" id="metrOut" for="metrGuess">no change</output>
+                </div>
+                <div class="row" style="margin-top:1rem">
+                    <button class="btn" type="button" id="metrLock">Lock in my guess</button>
+                    <button class="btn btn-ghost" type="button" id="metrReset" hidden>Try again</button>
+                </div>
+                <div class="chart" id="metrChart" hidden>
+                    <div class="bar-row"><span>What they expected</span><div class="bar-track"><div class="bar pos" data-v="24"></div></div></div>
+                    <div class="bar-row"><span>What they felt afterwards</span><div class="bar-track"><div class="bar pos" data-v="20"></div></div></div>
+                    <div class="bar-row"><span>Your guess</span><div class="bar-track"><div class="bar you" id="youBar" data-v="0"></div></div></div>
+                    <div class="bar-row"><span><b>What the clock measured</b></span><div class="bar-track"><div class="bar neg" data-v="-19"></div></div></div>
+                    <div class="chart-axis" aria-hidden="true"><i>50% slower</i><i>0</i><i>50% faster</i></div>
+                </div>
+                <p class="verdict" id="metrVerdict" aria-live="polite"></p>
+                <p class="widget-cap">METR, July 2025: 16 experienced open-source developers, 246 real tasks, early-2025 AI tools.</p>
+            </div>
+        </div>
+
+        <div class="para" id="p13">
+            <button class="trk" type="button" aria-label="Listen to paragraph 13"><span class="trk-n">13</span><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span></button>
+            <p class="readalong-para">Before the study, the developers expected AI to make them 24% faster. Afterwards, they felt 20% faster. The clock told a different story: with AI, they were 19% slower. Writing <span class="keyword" data-term="prompt" data-def="The instruction or question you type into an AI tool." data-zh="提示詞">prompts</span>, waiting for answers and checking the results took longer than expected.</p>
+        </div>
+
+        <div class="para" id="p14">
+            <button class="trk" type="button" aria-label="Listen to paragraph 14"><span class="trk-n">14</span><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span></button>
+            <p class="readalong-para">In 2026, METR tried to run a new study and hit a surprising problem. Many developers refused to join, because they did not want to work without AI. METR now believes newer tools probably help developers more than before. But look at what happened: in about one year, a luxury had become a necessity.</p>
+        </div>
+
+        <div class="para" id="p15">
+            <button class="trk" type="button" aria-label="Listen to paragraph 15"><span class="trk-n">15</span><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span></button>
+            <p class="readalong-para">A second problem has a funny new name: <span class="keyword" data-term="workslop" data-def="AI-made work that looks good but says very little, so someone else must fix it." data-zh="AI 產出的劣質工作成果">workslop</span>. This is AI-made work that looks good but says very little. In a 2025 <span class="keyword" data-term="survey" data-def="A set of questions asked to many people to learn what they think or do." data-zh="問卷調查">survey</span> of 1,150 American workers, 40% had received workslop in the past month. Each case took almost two hours to deal with. The sender saved time; the receiver paid for it.</p>
+        </div>
+
+        <div class="wide">
+            <div class="widget" id="slopWidget">
+                <div class="w-head"><h3>Who pays for workslop?</h3><span class="w-tag">Watch</span></div>
+                <p class="how">Watch one piece of workslop travel from sender to receiver.</p>
+                <div class="slop-flow" id="slopFlow">
+                    <svg viewBox="0 0 520 200" role="img" aria-labelledby="slopT">
+                        <title id="slopT">A sender passes a shiny AI-made document to a receiver, who then spends almost two hours fixing it.</title>
+                        <path class="path" d="M110 80H410"/>
+                        <circle class="person" cx="70" cy="62" r="20"/><path class="person" d="M38 126c0-22 14-36 32-36s32 14 32 36z"/>
+                        <text class="lbl" x="70" y="154">Sender</text>
+                        <text x="70" y="178">saves time</text>
+                        <circle class="person" cx="450" cy="62" r="20"/><path class="person" d="M418 126c0-22 14-36 32-36s32 14 32 36z"/>
+                        <text class="lbl" x="450" y="154">Receiver</text>
+                        <text class="clock" x="450" y="188" id="slopClock">0 h 00 min</text>
+                        <g class="mover">
+                            <rect class="doc" x="92" y="52" width="40" height="52" rx="4"/>
+                            <path class="shine" d="M122 56l6 0-14 44-6 0z"/>
+                            <path class="doc-line" d="M100 66h24M100 76h24M100 86h16"/>
+                        </g>
+                    </svg>
+                </div>
+                <div class="stats" style="margin-top:1rem">
+                    <div class="stat"><span class="big-num count" data-to="1150">1,150</span><span class="num-label">US workers surveyed</span></div>
+                    <div class="stat"><span class="big-num count" data-to="40" data-suf="%">40%</span><span class="num-label">received workslop in the past month</span></div>
+                    <div class="stat"><span class="big-num count" data-to="116">116</span><span class="num-label">minutes to deal with each case: almost two hours</span></div>
+                    <div class="stat"><span class="big-num count" data-to="186" data-pre="$">$186</span><span class="num-label">lost per worker, per month</span></div>
+                </div>
+                <div class="row" style="margin-top:1rem"><button class="btn btn-ghost" type="button" id="slopReplay">Send it again</button></div>
+                <p class="widget-cap">Source: “AI-Generated ‘Workslop’ Is Destroying Productivity”, <i>Harvard Business Review</i>, 22 September 2025.</p>
+            </div>
+        </div>
+
+        <div class="para" id="p16">
+            <button class="trk" type="button" aria-label="Listen to paragraph 16"><span class="trk-n">16</span><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span></button>
+            <p class="readalong-para">Ten thousand years ago, people planted a little wheat to make life easier. Today we are planting AI everywhere: in our phones, our schools and our offices. Will it become a necessity, with new obligations attached? Who is domesticating whom now?</p>
+        </div>
+    </section>
+
+    <section class="closer" id="closer" data-part="end" data-field="night" aria-labelledby="h-closer">
+        <img src="img/wheatfield-crows.webp" alt="" width="1600" height="768" loading="lazy">
+        <div class="col closer-inner">
+            <h2 id="h-closer">Who is domesticating whom now?</h2>
+            <p>Pick the answer closest to yours. Then write one sentence to explain it.</p>
+            <div class="choices" role="group" aria-label="Your answer">
+                <button class="btn" type="button" aria-pressed="false" data-c="0">We are in control</button>
+                <button class="btn" type="button" aria-pressed="false" data-c="1">Our tools are in control</button>
+                <button class="btn" type="button" aria-pressed="false" data-c="2">It’s a deal: both</button>
+            </div>
+            <p class="choice-out" id="choiceOut" aria-live="polite"></p>
+            <p class="closer-credit">Vincent van Gogh, <i>Wheatfield with Crows</i>, 1890. Van Gogh Museum. Public domain.</p>
+        </div>
+    </section>
+
+    <div data-part="end" data-field="end">
+        <section class="col end-sec" id="words" aria-labelledby="h-words">
+            <h2 class="section-title" id="h-words">Words from the reading</h2>
+            <p class="section-sub">Tap a word to jump to it in the text.</p>
+            <div class="words" id="wordGrid"></div>
+        </section>
+
+        <section class="col end-sec" id="watch" aria-labelledby="h-watch">
+            <h2 class="section-title" id="h-watch">Watch</h2>
+            <p class="section-sub">Two talks from the people behind the ideas. English subtitles are available in the YouTube player.</p>
+            <div class="videos">
+                <figure class="video">
+                    <div class="video-frame" data-yt="bh6PXGDNOyE">
+                        <img src="https://i.ytimg.com/vi/bh6PXGDNOyE/hqdefault.jpg" alt="" loading="lazy">
+                        <button class="video-play" type="button" aria-label="Play video: Agricultural Revolution, Yuval Noah Harari and Ian Bremmer"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4v16l14-8z"/></svg></span></button>
+                    </div>
+                    <figcaption><b>Agricultural Revolution: Great Power, Great Consequences.</b> Yuval Noah Harari and Ian Bremmer at 92Y.</figcaption>
+                </figure>
+                <figure class="video">
+                    <div class="video-frame" data-yt="CsRmOfeBRnw">
+                        <img src="https://i.ytimg.com/vi/CsRmOfeBRnw/hqdefault.jpg" alt="" loading="lazy">
+                        <button class="video-play" type="button" aria-label="Play video: The Case Against Email, Cal Newport"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4v16l14-8z"/></svg></span></button>
+                    </div>
+                    <figcaption><b>The Case Against Email.</b> Cal Newport explains why constant messaging hurts focused work.</figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <div class="col end-sec">
+            <details class="sources" id="sources">
+                <summary>Sources and credits <svg class="ico" aria-hidden="true"><use href="#i-down"/></svg></summary>
+                <div class="sources-body">
+                    <p>The reading is our own simplified retelling for this class. Short quotations are marked.</p>
+                    <h3>Texts</h3>
+                    <ul>
+                        <li>Yuval Noah Harari, <i>Sapiens: A Brief History of Humankind</i>, chapter 5, “History’s Biggest Fraud”.</li>
+                        <li>Cal Newport, “<a href="https://www.newyorker.com/tech/annals-of-technology/was-e-mail-a-mistake" target="_blank" rel="noopener">Was E-mail a Mistake?</a>”, <i>The New Yorker</i>, 6 August 2019.</li>
+                        <li>METR, “<a href="https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/" target="_blank" rel="noopener">Measuring the Impact of Early-2025 AI on Experienced Open-Source Developer Productivity</a>”, 10 July 2025.</li>
+                        <li>METR, “<a href="https://metr.org/blog/2026-02-24-uplift-update/" target="_blank" rel="noopener">We are Changing our Developer Productivity Experiment Design</a>”, 24 February 2026.</li>
+                        <li>“<a href="https://hbr.org/2025/09/ai-generated-workslop-is-destroying-productivity" target="_blank" rel="noopener">AI-Generated ‘Workslop’ Is Destroying Productivity</a>”, <i>Harvard Business Review</i>, 22 September 2025. A free summary is in <a href="https://theconversation.com/ai-workslop-is-creating-unnecessary-extra-work-heres-how-we-can-stop-it-267110" target="_blank" rel="noopener"><i>The Conversation</i></a>.</li>
+                        <li>For a different view: “<a href="https://www.salon.com/2022/09/11/did-humans-domesticate-plants-or-did-they-domesticate-us" target="_blank" rel="noopener">Did humans domesticate plants, or did they domesticate us?</a>”, <i>Salon</i>, 11 September 2022.</li>
+                        <li>Area of Taiwan: about 36,200 km², including outlying islands.</li>
+                    </ul>
+                    <h3>Images</h3>
+                    <ul>
+                        <li>Pieter Bruegel the Elder, <i>The Harvesters</i>, 1565, The Metropolitan Museum of Art. <a href="https://commons.wikimedia.org/wiki/File:Pieter_Bruegel_the_Elder-_The_Harvesters_-_Google_Art_Project.jpg" target="_blank" rel="noopener">Public domain</a>.</li>
+                        <li>“Expansion of farming in western Eurasia, 9600–4000 BCE”, Gronenborn, Horejs, Hoffmann, Börner and Ober (LEIZA / Austrian Archaeological Institute). <a href="https://commons.wikimedia.org/wiki/File:Expansion_of_farming_in_western_Eurasia,_9600%E2%80%934000_BCE.png" target="_blank" rel="noopener">CC BY 4.0</a>.</li>
+                        <li>Ancient Egyptian painting of wheat threshing. Photo: Carlos E. Solivérez. <a href="https://commons.wikimedia.org/wiki/File:Trilla_del_trigo_en_el_Antiguo_Egipto.jpg" target="_blank" rel="noopener">Public domain</a>.</li>
+                        <li>Johannes Vermeer, <i>A Lady Writing</i>, about 1665, National Gallery of Art, Washington. <a href="https://commons.wikimedia.org/wiki/File:Johannes_Vermeer_-_A_Lady_Writing_-_Google_Art_Project.jpg" target="_blank" rel="noopener">Public domain</a>.</li>
+                        <li>Esther Bubley, “Washington, D.C. Miss Helen Ringwald works with the pneumatic tubes”, Library of Congress. <a href="https://commons.wikimedia.org/wiki/File:Washington,_D.C._Miss_Helen_Ringwald_works_with_the_pneumatic_tubes.jpg" target="_blank" rel="noopener">Public domain</a>.</li>
+                        <li>Vincent van Gogh, <i>Wheatfield with Crows</i>, 1890, Van Gogh Museum. <a href="https://commons.wikimedia.org/wiki/File:Vincent_Van_Gogh_-_Wheatfield_with_Crows.jpg" target="_blank" rel="noopener">Public domain</a>.</li>
+                        <li>Narration: synthetic voices (Microsoft Edge text-to-speech).</li>
+                        <li>Typeface: Mona Sans by GitHub, <a href="https://github.com/github/mona-sans" target="_blank" rel="noopener">SIL Open Font License</a>.</li>
+                    </ul>
+                </div>
+            </details>
+
+            <nav class="footer-nav" aria-label="More readings">
+                <a href="../index.html">&larr; Back to home</a>
+                <a href="../Wk12/Harari_on_AI_and_the_Future_of_Humanity.html">Earlier: Harari on AI and the future of humanity</a>
+                <a href="Case_File_Biggest_Scam.html">Play the Week 17 game: The Biggest Scam in History &rarr;</a>
+            </nav>
+        </div>
+    </div>
+
+</main>
+
+<div class="player" id="player" role="region" aria-label="Narration player">
+    <button class="pl-play" type="button" id="plPlay" aria-label="Play the reading from the start">
+        <svg class="ico fill" aria-hidden="true"><use href="#i-play"/></svg>
+    </button>
+    <div class="pl-info" aria-live="polite">
+        <span class="pl-title" id="plTitle">Play the reading</span>
+        <span class="pl-sub" id="plSub">16 tracks &middot; 6 min</span>
+    </div>
+    <button class="pl-skip" type="button" id="plPrev" aria-label="Previous paragraph" disabled><svg class="ico" aria-hidden="true"><use href="#i-prev"/></svg></button>
+    <button class="pl-skip" type="button" id="plNext" aria-label="Next paragraph"><svg class="ico" aria-hidden="true"><use href="#i-next"/></svg></button>
+    <div class="pl-bar" aria-hidden="true"><span id="plBar"></span></div>
+</div>
+
+<div class="word-sheet" id="wordSheet" role="dialog" aria-labelledby="wsTerm" hidden>
+    <div class="ws-head">
+        <h2 class="ws-term" id="wsTerm" tabindex="-1"><span></span></h2>
+        <button class="icon-btn" type="button" id="wsSay" aria-label="Hear the word"><svg class="ico" aria-hidden="true"><use href="#i-speak"/></svg></button>
+        <button class="icon-btn" type="button" id="wsClose" aria-label="Close"><svg class="ico" aria-hidden="true"><use href="#i-close"/></svg></button>
+    </div>
+    <p class="ws-zh" id="wsZh" lang="zh-Hant"></p>
+    <p class="ws-def" id="wsDef"></p>
+</div>
+
+<div class="resume" id="resume" hidden>
+    <span id="resumeText">Pick up where you stopped?</span>
+    <button class="btn" type="button" id="resumeGo">Continue</button>
+    <button class="icon-btn" type="button" id="resumeNo" aria-label="Dismiss"><svg class="ico" aria-hidden="true"><use href="#i-close"/></svg></button>
+</div>
+
+<script type="application/json" id="alien-data">[
+{"who":"captain","text":"Do you have your report on the planet?"},
+{"who":"scout","text":"Yes, Captain. We have found the species that rules it."},
+{"who":"captain","text":"This? But it’s a grass. It can’t even move."},
+{"who":"scout","text":"True. But a few thousand years ago, it trained a two-legged ape to work for it."},
+{"who":"captain","text":"What kind of work?"},
+{"who":"scout","text":"Everything. The apes clear stones, pull out other plants, cut down forests and bring water from the rivers."},
+{"who":"captain","text":"And what do the apes get in return?"},
+{"who":"scout","text":"Seeds. They love the seeds. They spend their whole lives trying to get more."},
+{"who":"captain","text":"How does the grass make them obey?"},
+{"who":"scout","text":"Easy. If the apes stop working, the grass stops giving seeds."},
+{"who":"captain","text":"Isn’t that hard on the apes?"},
+{"who":"scout","text":"Very hard. Many of them hurt their backs. But most of them think it is a noble job. They even built machines and factories to spread the grass across the world."},
+{"who":"captain","text":"Amazing. It’s rare to see servants so loyal. We must contact this grass as soon as possible. We can learn a lot from it."}
+]</script>
+
+<script>
+(function () {
+    'use strict';
+    var root = document.documentElement;
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var $ = function (s, r) { return (r || document).querySelector(s); };
+    var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+    var store = {
+        get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+        set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+    };
+    var pad = function (n) { return (n < 10 ? '0' : '') + n; };
+
+    function onView(el, fn, threshold) {
+        if (!el) return;
+        if (!('IntersectionObserver' in window)) { fn(); return; }
+        var o = new IntersectionObserver(function (entries) {
+            if (entries[0].isIntersecting) { o.disconnect(); fn(); }
+        }, { threshold: threshold || 0.3 });
+        o.observe(el);
+    }
+
+    function countUp(el) {
+        var to = parseFloat(el.getAttribute('data-to'));
+        var pre = el.getAttribute('data-pre') || '';
+        var suf = el.getAttribute('data-suf') || '';
+        var fmt = function (v) { return pre + Math.round(v).toLocaleString('en-US') + suf; };
+        if (reduce) { el.textContent = fmt(to); return; }
+        var t0 = null;
+        function step(t) {
+            if (!t0) t0 = t;
+            var k = Math.min(1, (t - t0) / 1400);
+            el.textContent = fmt(to * (1 - Math.pow(1 - k, 3)));
+            if (k < 1) requestAnimationFrame(step);
+        }
+        el.textContent = fmt(0);
+        requestAnimationFrame(step);
+    }
+
+    /* Mode: light is the magazine, dark is Now Playing */
+    var modeBtn = $('#modeBtn');
+    var themeMeta = $('meta[name="theme-color"]');
+    function syncThemeColor() {
+        if (themeMeta) themeMeta.setAttribute('content', getComputedStyle(document.body).backgroundColor);
+    }
+    function setMode(m) {
+        root.setAttribute('data-mode', m);
+        modeBtn.setAttribute('aria-pressed', m === 'dark' ? 'true' : 'false');
+        modeBtn.setAttribute('aria-label', m === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
+        setTimeout(syncThemeColor, 50);
+    }
+    setMode(root.getAttribute('data-mode') || 'light');
+    modeBtn.addEventListener('click', function () {
+        var next = root.getAttribute('data-mode') === 'dark' ? 'light' : 'dark';
+        store.set('enit_reading_mode', next);
+        setMode(next);
+    });
+
+    /* Painting fields and the current section */
+    var tocLinks = $$('#tocSheet a');
+    var fieldEls = $$('main [data-field]');
+    if ('IntersectionObserver' in window) {
+        var fieldObs = new IntersectionObserver(function (entries) {
+            entries.forEach(function (e) {
+                if (!e.isIntersecting) return;
+                root.setAttribute('data-field', e.target.getAttribute('data-field'));
+                setTimeout(syncThemeColor, 1150);
+            });
+        }, { rootMargin: '-45% 0px -50% 0px' });
+        fieldEls.forEach(function (el) { fieldObs.observe(el); });
+        var secObs = new IntersectionObserver(function (entries) {
+            entries.forEach(function (e) {
+                if (!e.isIntersecting) return;
+                tocLinks.forEach(function (a) { a.setAttribute('aria-current', a.getAttribute('data-sec') === e.target.id ? 'true' : 'false'); });
+            });
+        }, { rootMargin: '-40% 0px -55% 0px' });
+        tocLinks.forEach(function (a) { var t = document.getElementById(a.getAttribute('data-sec')); if (t) secObs.observe(t); });
+    }
+
+    /* Progress strip: segment widths follow the real length of each part */
+    var SEG_STARTS = ['top', 'aliens', 'part2', 'part3', 'part4', 'closer'];
+    var baseSegs = $$('#stripBase span'), fillSegs = $$('#stripFill span'), stripFill = $('#stripFill');
+    function layoutStrip() {
+        var h = document.documentElement;
+        var max = Math.max(1, h.scrollHeight - h.clientHeight);
+        var tops = SEG_STARTS.map(function (id, i) {
+            if (i === 0) return 0;
+            var el = document.getElementById(id);
+            return el ? Math.min(max, el.getBoundingClientRect().top + window.scrollY - 1) : 0;
+        });
+        tops.push(max);
+        for (var i = 0; i < baseSegs.length; i++) {
+            var w = Math.max(0.0001, tops[i + 1] - tops[i]);
+            baseSegs[i].style.flexGrow = w;
+            fillSegs[i].style.flexGrow = w;
+        }
+    }
+    function onScroll() {
+        var h = document.documentElement;
+        var max = h.scrollHeight - h.clientHeight;
+        stripFill.style.setProperty('--p', max > 0 ? Math.min(1, h.scrollTop / max).toFixed(4) : 0);
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', function () { layoutStrip(); onScroll(); });
+    window.addEventListener('load', function () { layoutStrip(); onScroll(); });
+    layoutStrip();
+    onScroll();
+
+    /* Contents sheet */
+    var tocBtn = $('#tocBtn'), tocSheet = $('#tocSheet');
+    function setToc(open) {
+        tocSheet.hidden = !open;
+        tocBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        if (open) { var cur = $('#tocSheet a[aria-current="true"]') || tocLinks[0]; cur.focus(); }
+    }
+    tocBtn.addEventListener('click', function (e) { e.stopPropagation(); setToc(tocSheet.hidden); });
+    tocSheet.addEventListener('click', function (e) { if (e.target.closest('a')) setToc(false); e.stopPropagation(); });
+    document.addEventListener('click', function () { if (!tocSheet.hidden) setToc(false); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !tocSheet.hidden) { setToc(false); tocBtn.focus(); } });
+
+    /* Narration: one audio element, a docked player and a track chip per paragraph */
+    var PLAY = '<svg class="ico fill" aria-hidden="true"><use href="#i-play"/></svg>';
+    var PAUSE = '<svg class="ico fill" aria-hidden="true"><use href="#i-pause"/></svg>';
+    var PARTS = [
+        { name: 'The wheat deal', from: 0, to: 3 },
+        { name: 'The luxury trap', from: 4, to: 6 },
+        { name: 'Was email a mistake?', from: 7, to: 10 },
+        { name: 'AI, the newest deal', from: 11, to: 15 }
+    ];
+    var audio = new Audio();
+    audio.preload = 'none';
+    var paras = $$('.readalong-para');
+    var trks = $$('.trk');
+    var current = -1;
+    var continuous = false;
+    var playAllBtn = $('#playAll');
+    var plPlay = $('#plPlay'), plTitle = $('#plTitle'), plSub = $('#plSub'), plPrev = $('#plPrev'), plNext = $('#plNext'), plBar = $('#plBar');
+    function partOf(i) { for (var p = 0; p < PARTS.length; p++) if (i >= PARTS[p].from && i <= PARTS[p].to) return p; return 0; }
+
+    function render() {
+        var playing = current >= 0 && !audio.paused;
+        trks.forEach(function (b, i) {
+            var on = i === current;
+            b.classList.toggle('is-playing', on);
+            b.classList.toggle('is-paused', on && audio.paused);
+            b.setAttribute('aria-label', (on && playing ? 'Pause paragraph ' : 'Listen to paragraph ') + (i + 1));
+        });
+        paras.forEach(function (p, i) { p.classList.toggle('active', i === current); });
+        root.classList.toggle('is-narrating', current >= 0);
+        plPlay.innerHTML = playing ? PAUSE : PLAY;
+        if (current >= 0) {
+            var p = partOf(current);
+            plTitle.textContent = 'Paragraph ' + (current + 1) + ' of ' + paras.length;
+            plSub.textContent = 'Part ' + (p + 1) + ' · ' + PARTS[p].name;
+            plPlay.setAttribute('aria-label', playing ? 'Pause' : 'Resume');
+        } else {
+            plTitle.textContent = 'Play the reading';
+            plSub.textContent = paras.length + ' tracks · 6 min';
+            plPlay.setAttribute('aria-label', 'Play the reading from paragraph ' + (startIndex() + 1));
+            plBar.style.transform = 'scaleX(0)';
+        }
+        plPrev.disabled = current <= 0;
+        plNext.disabled = current >= paras.length - 1;
+        playAllBtn.classList.toggle('is-playing', continuous);
+        playAllBtn.querySelector('span').textContent = continuous ? 'Stop listening' : 'Listen to the whole reading';
+        playAllBtn.querySelector('use').setAttribute('href', continuous ? '#i-pause' : '#i-play');
+    }
+    function stopAll() {
+        audio.pause();
+        current = -1;
+        continuous = false;
+        render();
+        window.dispatchEvent(new CustomEvent('narration-stop'));
+    }
+    function playPara(i, cont) {
+        if (i < 0 || i >= paras.length) { stopAll(); return; }
+        window.dispatchEvent(new CustomEvent('narration-start'));
+        continuous = !!cont;
+        current = i;
+        if (continuous) paras[i].scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
+        audio.src = 'audio/para-' + pad(i + 1) + '.mp3';
+        audio.onended = function () { if (continuous) playPara(i + 1, true); else stopAll(); };
+        audio.onerror = function () { stopAll(); };
+        audio.play().catch(function () { render(); });
+        render();
+    }
+    function startIndex() {
+        var mid = window.innerHeight * 0.35;
+        for (var i = 0; i < paras.length; i++) {
+            var r = paras[i].getBoundingClientRect();
+            if (r.bottom > mid) return r.top < window.innerHeight ? i : 0;
+        }
+        return 0;
+    }
+    audio.addEventListener('play', render);
+    audio.addEventListener('pause', render);
+    audio.addEventListener('timeupdate', function () {
+        if (audio.duration) plBar.style.transform = 'scaleX(' + (audio.currentTime / audio.duration).toFixed(4) + ')';
+    });
+    trks.forEach(function (btn, i) {
+        btn.addEventListener('click', function () {
+            if (current === i) { if (audio.paused) audio.play().catch(function () {}); else audio.pause(); return; }
+            playPara(i, false);
+        });
+    });
+    playAllBtn.addEventListener('click', function () { if (continuous) stopAll(); else playPara(0, true); });
+    plPlay.addEventListener('click', function () {
+        if (current >= 0) { if (audio.paused) audio.play().catch(function () {}); else audio.pause(); }
+        else playPara(startIndex(), true);
+    });
+    plPrev.addEventListener('click', function () { if (current > 0) playPara(current - 1, true); });
+    plNext.addEventListener('click', function () { playPara(current < 0 ? startIndex() : current + 1, true); });
+    window.ENIT_pageAudio = { el: audio, stopNarration: stopAll };
+    render();
+
+    /* Where you stopped: remembered per device */
+    var POS_KEY = 'enit_wk17_reading_pos';
+    var lastSaved = -1, saveTimer = null;
+    function savePos() {
+        var mid = window.innerHeight * 0.4;
+        for (var i = paras.length - 1; i >= 0; i--) {
+            if (paras[i].getBoundingClientRect().top < mid) {
+                if (i !== lastSaved) { lastSaved = i; store.set(POS_KEY, String(i)); }
+                return;
+            }
+        }
+    }
+    window.addEventListener('scroll', function () { clearTimeout(saveTimer); saveTimer = setTimeout(savePos, 400); }, { passive: true });
+    var saved = parseInt(store.get(POS_KEY), 10);
+    var resume = $('#resume');
+    if (!location.hash && saved >= 2 && saved < paras.length) {
+        $('#resumeText').textContent = 'Pick up at paragraph ' + (saved + 1) + '?';
+        resume.hidden = false;
+        $('#resumeGo').addEventListener('click', function () {
+            resume.hidden = true;
+            document.getElementById('p' + (saved + 1)).scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+        });
+        $('#resumeNo').addEventListener('click', function () { resume.hidden = true; });
+        setTimeout(function () { resume.hidden = true; }, 12000);
+    }
+
+    /* Word bank built from the highlighted words */
+    var grid = $('#wordGrid');
+    $$('.keyword[data-def]').forEach(function (k, i) {
+        if (!k.id) k.id = 'kw-' + i;
+        var part = k.closest('[data-part]');
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'word';
+        if (part) b.setAttribute('data-part', part.getAttribute('data-part'));
+        b.innerHTML = '<b><span></span></b><span class="zh" lang="zh-Hant"></span><span class="def"></span>';
+        b.querySelector('b span').textContent = k.getAttribute('data-term') || k.textContent.trim();
+        b.querySelector('.zh').textContent = k.getAttribute('data-zh') || '';
+        b.querySelector('.def').textContent = k.getAttribute('data-def');
+        b.addEventListener('click', function () {
+            k.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
+            k.classList.add('flash');
+            setTimeout(function () { k.classList.remove('flash'); }, 2200);
+        });
+        grid.appendChild(b);
+    });
+
+    /* Scale: 62 Taiwans */
+    var TW = 'M16.5 1.2C18.6 1.6 20.2 2.8 20.6 4.4 20.2 8 19.4 12 18.4 16 17.2 21 15.6 26 13.8 31 12.6 34.4 11.6 37 10.6 39.2 9.8 36.8 8.6 34.6 7 32.6 5.2 30.4 3.8 27.4 3.6 24 3.4 20 4.6 16 6.6 12.4 8.6 8.8 11.2 5.4 13.6 3 14.5 2.1 15.4 1.3 16.5 1.2Z';
+    var twGrid = $('#twGrid');
+    var tws = [];
+    for (var t = 0; t < 62; t++) {
+        var s = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+        s.setAttribute('viewBox', '0 0 24 40');
+        s.innerHTML = '<path d="' + TW + '"/>' + (t === 0 ? '<circle class="dot" cx="12" cy="22" r="2.6"/>' : '');
+        if (t === 0) s.classList.add('seed');
+        twGrid.appendChild(s);
+        tws.push(s);
+    }
+    var scaleTimers = [];
+    function setScale(mode) {
+        scaleTimers.forEach(clearTimeout);
+        scaleTimers = [];
+        $$('#scale .seg button').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-t') === mode ? 'true' : 'false'); });
+        var num = $('#scaleNum'), label = $('#scaleLabel');
+        if (mode === 'then') {
+            tws.forEach(function (s) { s.classList.remove('on'); });
+            tws[0].classList.add('seed');
+            num.textContent = 'less than 1';
+            label.textContent = 'Taiwan-sized area of wild wheat, in a few valleys';
+        } else {
+            tws[0].classList.remove('seed');
+            label.textContent = 'Taiwans of wheat fields around the world';
+            tws.forEach(function (s, i) {
+                if (reduce) { s.classList.add('on'); return; }
+                scaleTimers.push(setTimeout(function () { s.classList.add('on'); num.textContent = String(i + 1); }, i * 28));
+            });
+            if (reduce) num.textContent = '62';
+        }
+    }
+    $$('#scale .seg button').forEach(function (b) { b.addEventListener('click', function () { setScale(b.getAttribute('data-t')); }); });
+    var scaleSeen = false;
+    onView($('#scale'), function () { if (!scaleSeen) { scaleSeen = true; setTimeout(function () { setScale('now'); }, 900); } }, 0.5);
+
+    /* Flip cards */
+    var flips = $$('.flip');
+    function countFlips() {
+        var seen = flips.filter(function (f) { return f.dataset.seen; }).length;
+        $('#flipCount').textContent = seen === flips.length ? 'All 6 turned. That is a lot of work for one plant.' : seen + ' of 6 turned.';
+    }
+    flips.forEach(function (f) {
+        f.addEventListener('click', function () {
+            var on = f.getAttribute('aria-pressed') !== 'true';
+            f.setAttribute('aria-pressed', on ? 'true' : 'false');
+            f.dataset.seen = '1';
+            countFlips();
+        });
+    });
+
+    /* Word origin draws itself once */
+    onView($('#origin'), function () { $('#origin').classList.add('in'); }, 0.4);
+
+    /* Report from orbit */
+    var lines = JSON.parse($('#alien-data').textContent);
+    var screen = $('#txScreen'), nextBtn = $('#txNext'), allBtn = $('#txAll'), sound = $('#txSound'), countEl = $('#txCount');
+    var shown = 0, typing = null;
+    var AV = {
+        captain: '<svg class="avatar" viewBox="0 0 38 38" aria-hidden="true"><path class="ant" d="M13 9 9 3M25 9l4-6"/><circle class="head" cx="19" cy="21" r="14"/><circle class="eye" cx="19" cy="20" r="5"/></svg>',
+        scout: '<svg class="avatar" viewBox="0 0 38 38" aria-hidden="true"><path class="ant" d="M19 7V2"/><circle class="head" cx="19" cy="21" r="14"/><circle class="eye" cx="12.5" cy="20" r="2.6"/><circle class="eye" cx="19" cy="16" r="2.6"/><circle class="eye" cx="25.5" cy="20" r="2.6"/></svg>'
+    };
+    function finishTyping() {
+        if (!typing) return;
+        clearInterval(typing.timer);
+        typing.el.textContent = typing.text;
+        typing = null;
+    }
+    function addLine(i, animate) {
+        var L = lines[i];
+        var empty = $('#txEmpty');
+        if (empty) empty.remove();
+        var m = document.createElement('div');
+        m.className = 'msg ' + L.who;
+        m.innerHTML = AV[L.who] + '<div class="bubble"><span class="who"></span><span class="txt"></span></div>';
+        m.querySelector('.who').textContent = L.who === 'captain' ? 'Captain' : 'Scout';
+        var txt = m.querySelector('.txt');
+        screen.appendChild(m);
+        if (animate && !reduce) {
+            var n = 0;
+            typing = { el: txt, text: L.text, timer: setInterval(function () {
+                n += 2;
+                txt.textContent = L.text.slice(0, n);
+                if (n >= L.text.length) finishTyping();
+            }, 28) };
+        } else {
+            txt.textContent = L.text;
+        }
+        if (animate) m.scrollIntoView({ block: 'nearest', behavior: reduce ? 'auto' : 'smooth' });
+    }
+    function playLine(i) {
+        if (!sound.checked) return;
+        stopAll();
+        audio.src = 'audio/alien-' + pad(i + 1) + '.mp3';
+        audio.onended = null;
+        audio.onerror = null;
+        audio.play().catch(function () {});
+    }
+    function updateTx() {
+        countEl.textContent = shown + ' / ' + lines.length;
+        nextBtn.disabled = shown >= lines.length;
+        allBtn.disabled = shown >= lines.length;
+        if (shown >= lines.length) nextBtn.querySelector('span').textContent = 'Transmission ended';
+    }
+    nextBtn.addEventListener('click', function () {
+        finishTyping();
+        if (shown >= lines.length) return;
+        addLine(shown, true);
+        playLine(shown);
+        shown++;
+        updateTx();
+    });
+    allBtn.addEventListener('click', function () {
+        finishTyping();
+        if (current < 0) audio.pause();
+        while (shown < lines.length) { addLine(shown, false); shown++; }
+        updateTx();
+    });
+    sound.addEventListener('change', function () { if (!sound.checked && current < 0) audio.pause(); });
+
+    /* Trap loop */
+    var gen = 1, angle = 0, popn = 50, mem = 100;
+    var MEM = [100, 60, 30, 10, 0];
+    var MSG = [
+        'Everyone still remembers hunting and gathering.',
+        'Grandparents still tell stories about the old life.',
+        'Only a few old people remember the forest camps.',
+        'The old life is now just a legend.',
+        'Nobody remembers. The village cannot feed itself without the fields. There is no way back.'
+    ];
+    var runner = $('#loopRunner'), nodes = $$('#loopWidget .node'), goBtn = $('#loopGo');
+    var busy = false;
+    function lightNodes() {
+        nodes.forEach(function (n, i) {
+            setTimeout(function () {
+                nodes.forEach(function (x) { x.classList.remove('lit'); });
+                n.classList.add('lit');
+            }, reduce ? 0 : i * 520);
+        });
+    }
+    function renderLoop() {
+        $('#loopGen').textContent = gen;
+        $('#popVal').textContent = popn + ' people';
+        $('#popFill').style.transform = 'scaleX(' + Math.min(1, popn / 260) + ')';
+        $('#memVal').textContent = mem + '%';
+        $('#memFill').style.transform = 'scaleX(' + mem / 100 + ')';
+        $('#loopMsg').textContent = MSG[Math.min(gen - 1, MSG.length - 1)];
+        goBtn.textContent = gen >= 5 ? 'Start again' : 'Next generation';
+    }
+    goBtn.addEventListener('click', function () {
+        if (busy) return;
+        if (gen >= 5) {
+            gen = 1; popn = 50; mem = 100;
+            nodes.forEach(function (x) { x.classList.remove('lit'); });
+            renderLoop();
+            return;
+        }
+        busy = true;
+        angle += 360;
+        runner.style.transform = 'rotate(' + angle + 'deg)';
+        lightNodes();
+        setTimeout(function () {
+            gen++;
+            popn = Math.round(popn * 1.5);
+            mem = MEM[Math.min(gen - 1, MEM.length - 1)];
+            renderLoop();
+            busy = false;
+        }, reduce ? 0 : 2650);
+    });
+
+    /* Luxury stepper */
+    var STEPS = {
+        wheat: ['A field gives some extra food.', 'Villages grow and depend on the harvest.', 'Weed, water and guard the field every day.'],
+        email: ['Free, instant letters.', 'Every job and every school needs an address.', 'Answer dozens of messages a day, fast.'],
+        phone: ['A cool gadget for calls and photos.', 'You need it to pay, travel and study.', 'Always reachable. Always checking.'],
+        ai: ['A helper that writes for you.', 'Many developers will not work without it.', 'Check every answer before you trust it.']
+    };
+    var stepEls = $$('#stepWidget .step-text');
+    $$('#stepWidget .seg button').forEach(function (b) {
+        b.addEventListener('click', function () {
+            $$('#stepWidget .seg button').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+            var texts = STEPS[b.getAttribute('data-k')];
+            stepEls.forEach(function (el, i) {
+                el.classList.remove('show');
+                setTimeout(function () { el.textContent = texts[i]; el.classList.add('show'); }, reduce ? 0 : 180 + i * 420);
+            });
+        });
+    });
+
+    /* Count-up numbers */
+    $$('.count').forEach(function (el) { onView(el, function () { countUp(el); }, 0.6); });
+
+    /* Synchronous and asynchronous */
+    var SA = { sync: 'Both people take part at the same time.', async: 'Each person answers when they are ready. One question took six hours.' };
+    $$('#saWidget .seg button').forEach(function (b) {
+        b.addEventListener('click', function () {
+            var v = b.getAttribute('data-v');
+            $$('#saWidget .seg button').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+            $$('#saWidget .state').forEach(function (g) {
+                var on = g.getAttribute('data-v') === v;
+                g.classList.remove('show');
+                if (on) { void g.getBoundingClientRect(); g.classList.add('show'); }
+            });
+            $('#saText').textContent = SA[v];
+        });
+    });
+
+    /* Inbox slider */
+    var EVERY = [3, 6, 10, 15, 30, 60, 120];
+    var range = $('#inboxRange'), day = $('#dayBar');
+    function renderInbox() {
+        var n = EVERY[+range.value];
+        var checks = Math.round(480 / n);
+        $('#inEvery').textContent = n;
+        $('#inChecks').textContent = checks;
+        $('#inFocus').textContent = n >= 60 ? (n / 60) + ' h' : n + ' min';
+        range.setAttribute('aria-valuetext', 'every ' + n + ' minutes, ' + checks + ' checks a day');
+        day.innerHTML = '';
+        for (var c = 1; c < checks; c++) {
+            var tk = document.createElement('span');
+            tk.className = 'tick';
+            tk.style.left = (c / checks * 100) + '%';
+            tk.style.animationDelay = Math.min(c * 8, 700) + 'ms';
+            day.appendChild(tk);
+        }
+    }
+    range.addEventListener('input', renderInbox);
+    renderInbox();
+
+    /* METR guess */
+    var guess = $('#metrGuess'), out = $('#metrOut'), lock = $('#metrLock'), again = $('#metrReset'), chart = $('#metrChart');
+    function guessText(v) { v = +v; return v === 0 ? 'no change' : Math.abs(v) + '% ' + (v > 0 ? 'faster' : 'slower'); }
+    guess.addEventListener('input', function () { out.textContent = guessText(guess.value); });
+    function drawBar(el, v) {
+        var w = Math.min(50, Math.abs(v)) / 50 * 50;
+        el.classList.toggle('pos', v > 0);
+        el.classList.toggle('neg', v < 0 && !el.classList.contains('you'));
+        if (el.classList.contains('you')) { el.style.left = v >= 0 ? '50%' : 'auto'; el.style.right = v < 0 ? '50%' : 'auto'; }
+        el.innerHTML = '<span class="bar-val"></span>';
+        var lab = el.firstChild;
+        lab.textContent = (v > 0 ? '+' : '') + v + '%';
+        if (v >= 0) lab.style.left = 'calc(100% + 6px)'; else lab.style.right = 'calc(100% + 6px)';
+        el.style.width = '0';
+        void el.offsetWidth;
+        el.style.width = w + '%';
+    }
+    lock.addEventListener('click', function () {
+        var v = +guess.value;
+        $('#youBar').setAttribute('data-v', v);
+        chart.hidden = false;
+        guess.disabled = true;
+        lock.hidden = true;
+        again.hidden = false;
+        $$('#metrChart .bar').forEach(function (el, i) {
+            setTimeout(function () { drawBar(el, +el.getAttribute('data-v')); }, reduce ? 0 : i * 450);
+        });
+        var diff = Math.abs(v - (-19));
+        var msg = diff <= 5 ? 'Very close! You read the data better than the developers did.'
+            : v > 0 ? 'You guessed faster, just like the developers. The clock said 19% slower.'
+            : 'You guessed slower. The clock agreed with you: 19% slower.';
+        setTimeout(function () { $('#metrVerdict').textContent = msg; }, reduce ? 0 : 1900);
+    });
+    again.addEventListener('click', function () {
+        chart.hidden = true;
+        guess.disabled = false;
+        lock.hidden = false;
+        again.hidden = true;
+        $('#metrVerdict').textContent = '';
+    });
+
+    /* Workslop flow */
+    var flow = $('#slopFlow'), clock = $('#slopClock');
+    function runSlop() {
+        flow.classList.remove('go');
+        clock.textContent = '0 h 00 min';
+        void flow.getBoundingClientRect();
+        flow.classList.add('go');
+        var total = 116, t0 = null;
+        function tick(t) {
+            if (!t0) t0 = t;
+            var k = Math.min(1, (t - t0) / 1800);
+            var m = Math.round(total * k);
+            clock.textContent = Math.floor(m / 60) + ' h ' + pad(m % 60) + ' min';
+            if (k < 1) requestAnimationFrame(tick);
+        }
+        if (reduce) { clock.textContent = '1 h 56 min'; return; }
+        setTimeout(function () { requestAnimationFrame(tick); }, 2200);
+    }
+    onView(flow, runSlop, 0.6);
+    $('#slopReplay').addEventListener('click', runSlop);
+
+    /* Closing choice */
+    var closer = $('#closer');
+    onView(closer, function () { closer.classList.add('in'); }, 0.2);
+    var REPLY = [
+        'Then try this: could you spend one week without your phone, email or AI tools?',
+        'Then what is one small rule you could make to take back some control?',
+        'Harari would say every deal has a price. What are you paying, and what are you getting?'
+    ];
+    $$('.choices .btn').forEach(function (b) {
+        b.addEventListener('click', function () {
+            $$('.choices .btn').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+            $('#choiceOut').textContent = REPLY[+b.getAttribute('data-c')];
+        });
+    });
+
+    /* Videos load only when asked */
+    $$('.video-frame').forEach(function (f) {
+        var btn = f.querySelector('.video-play');
+        btn.addEventListener('click', function () {
+            stopAll();
+            var id = f.getAttribute('data-yt');
+            var ifr = document.createElement('iframe');
+            ifr.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0';
+            ifr.title = btn.getAttribute('aria-label').replace('Play video: ', '');
+            ifr.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+            ifr.allowFullscreen = true;
+            f.innerHTML = '';
+            f.appendChild(ifr);
+        });
+    });
+
+    /* Word card: tap a highlighted word */
+    var sheet = $('#wordSheet'), wsTerm = $('#wsTerm'), wsZh = $('#wsZh'), wsDef = $('#wsDef'), wsSay = $('#wsSay');
+    var activeKw = null, openedAt = 0, openedY = 0;
+    var canSpeak = 'speechSynthesis' in window && typeof SpeechSynthesisUtterance === 'function';
+    if (!canSpeak) wsSay.hidden = true;
+    function closeSheet(returnFocus) {
+        if (sheet.hidden) return;
+        sheet.hidden = true;
+        if (activeKw) {
+            activeKw.setAttribute('aria-expanded', 'false');
+            if (returnFocus) activeKw.focus();
+        }
+        activeKw = null;
+    }
+    function openSheet(el) {
+        if (activeKw) activeKw.setAttribute('aria-expanded', 'false');
+        activeKw = el;
+        el.setAttribute('aria-expanded', 'true');
+        var part = el.closest('[data-part]');
+        if (part) sheet.setAttribute('data-part', part.getAttribute('data-part'));
+        wsTerm.firstChild.textContent = el.getAttribute('data-term') || el.textContent.trim();
+        wsZh.textContent = el.getAttribute('data-zh') || '';
+        wsDef.textContent = el.getAttribute('data-def');
+        sheet.hidden = false;
+        resume.hidden = true;
+        openedAt = Date.now();
+        openedY = window.scrollY;
+        wsTerm.focus({ preventScroll: true });
+    }
+    $$('.keyword[data-def]').forEach(function (el) {
+        el.setAttribute('tabindex', '0');
+        el.setAttribute('role', 'button');
+        el.setAttribute('aria-expanded', 'false');
+        el.setAttribute('aria-controls', 'wordSheet');
+        function toggle(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            if (activeKw === el) closeSheet(true); else openSheet(el);
+        }
+        el.addEventListener('click', toggle);
+        el.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') toggle(e); });
+    });
+    wsSay.addEventListener('click', function () {
+        if (!canSpeak) return;
+        window.speechSynthesis.cancel();
+        var u = new SpeechSynthesisUtterance(wsTerm.textContent);
+        u.lang = 'en-US';
+        u.rate = 0.85;
+        window.speechSynthesis.speak(u);
+    });
+    $('#wsClose').addEventListener('click', function () { closeSheet(true); });
+    sheet.addEventListener('click', function (e) { e.stopPropagation(); });
+    document.addEventListener('click', function () { closeSheet(false); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !sheet.hidden) { e.preventDefault(); closeSheet(true); } });
+    window.addEventListener('scroll', function () {
+        if (!sheet.hidden && Date.now() - openedAt > 400 && Math.abs(window.scrollY - openedY) > 220) closeSheet(false);
+    }, { passive: true });
+})();
+</script>
+
+</body>
+</html>
