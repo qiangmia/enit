@@ -215,6 +215,7 @@
         .who { margin-top: 1.4rem; font-size: 0.85rem; color: var(--ink-on-dark); opacity: 0.9; }
         .who-out { appearance: none; background: none; border: 0; padding: 0.5rem 0.25rem; color: inherit; font-weight: 700; text-decoration: underline; text-underline-offset: 0.16em; cursor: pointer; }
         .who-out:focus-visible { outline: 3px solid var(--accent); outline-offset: 1px; border-radius: 4px; }
+        .who-out:disabled { opacity: 0.7; cursor: default; }
         @media (max-width: 560px) {
             .signin-form .field { flex-basis: 100%; max-width: none; }
             .title-inner { padding-bottom: 5rem; }
@@ -801,7 +802,7 @@
                         <button class="btn btn-ghost" type="button" id="restartBtn">Start over</button>
                     </div>
                 </div>
-                <p class="who" id="who" hidden><span id="whoText"></span> <button type="button" class="who-out" id="signOutBtn">Not you?</button></p>
+                <p class="who" id="who" hidden><span id="whoText"></span> <button type="button" class="who-out" id="signOutBtn">Sign out</button></p>
             </div>
             <p class="title-credit">Vincent van Gogh, <i>Wheatfield with Crows</i>, 1890. Public domain.</p>
         </div>
@@ -1893,7 +1894,7 @@ var EPILOGUE = [
 
     /* ---------- Sign-in: student ID + Chinese name, checked against the class list ---------- */
     // The class list lives only in Firebase, as hashed "ID|name" keys, so this page never holds
-    // a name or an ID. Each sign-in and each return visit adds one row to the instructor's log.
+    // a name or an ID. Each sign-in, return visit and sign-out adds one row to the instructor's log.
     var SIGN = 'enit_wk17_signin';
     var GAME = 'wk17-scam';
     var RETURN_GAP = 30 * 60 * 1000;
@@ -2075,12 +2076,22 @@ var EPILOGUE = [
     });
     $('#openBtn').addEventListener('click', function () { if (ME) openCase(); });
     $('#signOutBtn').addEventListener('click', function () {
-        ME = null;
-        saveMe();
-        load();
-        updateCount();
-        renderTitle();
-        $('#sidIn').focus();
+        var btn = this;
+        if (!ME || btn.disabled) return;
+        btn.disabled = true;
+        btn.textContent = 'Signing out…';
+        // Record the sign-out, but never keep a student waiting on a bad connection.
+        var wait = new Promise(function (res) { setTimeout(res, 4000); });
+        Promise.race([logVisit('sign-out').catch(function () {}), wait]).then(function () {
+            btn.disabled = false;
+            btn.textContent = 'Sign out';
+            ME = null;
+            saveMe();
+            load();
+            updateCount();
+            renderTitle();
+            $('#sidIn').focus();
+        });
     });
     $('#continueBtn').addEventListener('click', function () { if (S.end) showCard(); else if (!S.briefed) briefing(); else board(); });
     function restart() {
