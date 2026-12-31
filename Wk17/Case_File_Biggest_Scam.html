@@ -208,6 +208,17 @@
         .start-note { font-size: 0.8rem; opacity: 0.85; margin-top: 0.7rem; }
         #oldCase .start-form { margin-top: 1rem; }
         .title-inner .btn-ghost { background: transparent; color: var(--ink-on-dark); border-color: var(--ink-on-dark); }
+        .signin-form .field { flex: 1 1 11rem; max-width: 17rem; }
+        .signin-form .field input { min-width: 0; width: 100%; }
+        .signin-msg { margin-top: 0.9rem; max-width: 34rem; font-size: 0.88rem; font-weight: 700; color: var(--ink-on-dark); }
+        .signin-msg.is-error { background: var(--error-bg); color: var(--error); border-radius: 10px; padding: 0.55rem 0.8rem; }
+        .who { margin-top: 1.4rem; font-size: 0.85rem; color: var(--ink-on-dark); opacity: 0.9; }
+        .who-out { appearance: none; background: none; border: 0; padding: 0.5rem 0.25rem; color: inherit; font-weight: 700; text-decoration: underline; text-underline-offset: 0.16em; cursor: pointer; }
+        .who-out:focus-visible { outline: 3px solid var(--accent); outline-offset: 1px; border-radius: 4px; }
+        @media (max-width: 560px) {
+            .signin-form .field { flex-basis: 100%; max-width: none; }
+            .title-inner { padding-bottom: 5rem; }
+        }
         @media (max-width: 760px) { .title-hero::after { background: linear-gradient(180deg, var(--overlay-a) 0%, var(--overlay-b) 100%); } }
         .title-credit { position: absolute; z-index: 1; right: 1rem; bottom: 0.8rem; font-size: 0.75rem; opacity: 0.85; color: var(--ink-on-dark); }
 
@@ -764,13 +775,23 @@
                 <p class="kicker">Case file &middot; 10,000 BC &middot; Week 17</p>
                 <h1>The Biggest Scam in History</h1>
                 <p class="lead">Ten thousand years ago, humans had a nice life. Then somebody tricked them into farming. Interview the suspects, collect the evidence and catch the boss.</p>
-                <div id="newCase">
-                    <form class="start-form" id="startForm">
-                        <label class="field">Your name, for your case card
-                            <input type="text" id="detName" maxlength="40" autocomplete="off" required>
+                <div id="signIn">
+                    <form class="start-form signin-form" id="signInForm" novalidate>
+                        <label class="field">Student ID
+                            <input type="text" id="sidIn" inputmode="numeric" maxlength="12" autocomplete="off" required>
                         </label>
-                        <button class="btn" type="submit">Open the case file</button>
+                        <label class="field">Name in Chinese
+                            <input type="text" id="nameIn" lang="zh-Hant" maxlength="20" autocomplete="off" required>
+                        </label>
+                        <button class="btn" type="submit" id="signInBtn">Sign in</button>
                     </form>
+                    <p class="signin-msg" id="signInMsg" role="status" aria-live="polite" hidden></p>
+                    <p class="start-note">Sign in with your student ID and your name in Chinese, as on the class list.</p>
+                </div>
+                <div id="newCase" hidden>
+                    <div class="start-form">
+                        <button class="btn" type="button" id="openBtn">Open the case file</button>
+                    </div>
                     <p class="start-note">About 20 minutes. Sound on, or use headphones: every character speaks. Tap any underlined word to see what it means.</p>
                 </div>
                 <div id="oldCase" hidden>
@@ -780,6 +801,7 @@
                         <button class="btn btn-ghost" type="button" id="restartBtn">Start over</button>
                     </div>
                 </div>
+                <p class="who" id="who" hidden><span id="whoText"></span> <button type="button" class="who-out" id="signOutBtn">Not you?</button></p>
             </div>
             <p class="title-credit">Vincent van Gogh, <i>Wheatfield with Crows</i>, 1890. Public domain.</p>
         </div>
@@ -1869,15 +1891,104 @@ var EPILOGUE = [
         }
     };
 
-    /* ---------- State ---------- */
+    /* ---------- Sign-in: student ID + Chinese name, checked against the class list ---------- */
+    // The class list lives only in Firebase, as hashed "ID|name" keys, so this page never holds
+    // a name or an ID. Each sign-in and each return visit adds one row to the instructor's log.
+    var SIGN = 'enit_wk17_signin';
+    var GAME = 'wk17-scam';
+    var RETURN_GAP = 30 * 60 * 1000;
+    var FB_SDK = 'https://www.gstatic.com/firebasejs/10.12.2/';
+    var FB_CONFIG = {
+        apiKey: 'AIzaSyC1O98aKGq3SUtt2ol15f_G-XMFjrovT3k',
+        authDomain: 'enit-final-exam.firebaseapp.com',
+        projectId: 'enit-final-exam',
+        appId: '1:257372288229:web:81eda9fc5941612a74100c'
+    };
+    // Variant and simplified characters count as the same name (same table as the exam sign-in).
+    var VARIANTS = {
+        '台': '臺', '群': '羣', '峰': '峯', '裡': '裏', '啓': '啟', '爲': '為', '衆': '眾',
+        '凉': '涼', '姸': '妍', '兑': '兌', '説': '說', '温': '溫', '靑': '青', '黄': '黃',
+        '吴': '吳', '户': '戶', '冲': '沖', '浄': '淨', '晋': '晉', '綫': '線', '粧': '妝',
+        '敍': '敘', '敎': '教', '淸': '清', '顔': '顏', '煇': '輝', '勲': '勳', '鐘': '鍾',
+        '张': '張', '陈': '陳', '刘': '劉', '杨': '楊', '赵': '趙', '孙': '孫', '郑': '鄭',
+        '谢': '謝', '许': '許', '苏': '蘇', '叶': '葉', '钟': '鍾', '锺': '鍾', '罗': '羅',
+        '冯': '馮', '邓': '鄧', '萧': '蕭', '韩': '韓', '庄': '莊', '贺': '賀', '汤': '湯',
+        '钱': '錢', '严': '嚴', '卢': '盧', '龙': '龍', '颜': '顏', '伟': '偉', '华': '華',
+        '国': '國', '丽': '麗', '宁': '寧', '颖': '穎', '玮': '瑋', '琼': '瓊', '凯': '凱',
+        '鸿': '鴻', '伦': '倫', '荣': '榮', '辉': '輝', '涛': '濤', '铭': '銘', '乔': '喬',
+        '纬': '緯', '维': '維', '晓': '曉', '岚': '嵐', '军': '軍', '锦': '錦', '阳': '陽',
+        '贤': '賢', '仪': '儀', '钰': '鈺', '娴': '嫻', '勋': '勳', '瑶': '瑤', '尧': '堯',
+        '运': '運', '达': '達', '宽': '寬', '胜': '勝', '庆': '慶', '宝': '寶', '亚': '亞',
+        '爱': '愛', '义': '義', '礼': '禮', '东': '東', '书': '書', '艺': '藝', '云': '雲',
+        '门': '門', '闵': '閔', '关': '關', '乐': '樂', '为': '為', '启': '啟', '凤': '鳳',
+        '铃': '鈴', '晖': '暉', '炜': '煒', '祯': '禎', '贞': '貞', '桦': '樺', '骏': '駿',
+        '鹏': '鵬', '怀': '懷', '绮': '綺', '纶': '綸'
+    };
+    var ME = null;
+    try { ME = JSON.parse(localStorage.getItem(SIGN)); } catch (e) { ME = null; }
+    if (!ME || !ME.sid || !ME.name || !ME.key) ME = null;
+    function saveMe() {
+        try { if (ME) localStorage.setItem(SIGN, JSON.stringify(ME)); else localStorage.removeItem(SIGN); } catch (e) { /* private mode */ }
+    }
+    function normaliseName(name) {
+        var s = name.normalize('NFKC').replace(/[\s\u00b7\u2027\u30fb\uff0e.\-]/gu, '').toLowerCase();
+        return Array.from(s).map(function (ch) { return VARIANTS[ch] || ch; }).join('');
+    }
+    function rosterKey(sid, name) {
+        return crypto.subtle.digest('SHA-256', new TextEncoder().encode(sid + '|' + normaliseName(name))).then(function (h) {
+            return sid + '_' + Array.from(new Uint8Array(h)).map(function (b) { return ('0' + b.toString(16)).slice(-2); }).join('');
+        });
+    }
+    var fbReady = null;
+    function firebase() {
+        if (!fbReady) {
+            fbReady = Promise.all([
+                import(FB_SDK + 'firebase-app.js'),
+                import(FB_SDK + 'firebase-auth.js'),
+                import(FB_SDK + 'firebase-firestore-lite.js')
+            ]).then(function (m) {
+                var app = m[0].initializeApp(FB_CONFIG, 'enit-games');
+                return m[1].signInAnonymously(m[1].getAuth(app)).then(function (cred) {
+                    return { db: m[2].getFirestore(app), fs: m[2], uid: cred.user.uid };
+                });
+            });
+            fbReady.catch(function () { fbReady = null; });
+        }
+        return fbReady;
+    }
+    function logVisit(event) {
+        var me = ME;
+        return firebase().then(function (fb) {
+            return fb.fs.addDoc(fb.fs.collection(fb.db, 'signins'), {
+                sid: me.sid, name: me.name, key: me.key, game: GAME, event: event,
+                at: fb.fs.serverTimestamp(), uid: fb.uid
+            });
+        }).then(function () {
+            if (ME === me) { me.last = Date.now(); saveMe(); }
+        });
+    }
+
+    /* ---------- State: one saved case per signed-in student, so a shared computer keeps everyone's ---------- */
     var S;
     function fresh() { return { name: '', start: 0, end: 0, briefed: false, found: [], done: {}, asked: {}, scene: [], wrong: 0, verdict: '', words: 0 }; }
+    function storeKey() { return ME ? STORE + ':' + ME.sid : STORE; }
     function load() {
-        try { S = JSON.parse(localStorage.getItem(STORE)) || fresh(); } catch (e) { S = fresh(); }
+        var raw = null;
+        try {
+            raw = localStorage.getItem(storeKey());
+            // A case started before sign-in existed goes to the first student who signs in here.
+            if (!raw && ME) {
+                raw = localStorage.getItem(STORE);
+                if (raw) localStorage.removeItem(STORE);
+            }
+        } catch (e) { raw = null; }
+        try { S = JSON.parse(raw) || fresh(); } catch (e) { S = fresh(); }
         var base = fresh();
         for (var k in base) if (!(k in S)) S[k] = base[k];
+        if (ME) S.name = ME.name;
+        if (ME && raw) save();
     }
-    function save() { try { localStorage.setItem(STORE, JSON.stringify(S)); } catch (e) { /* private mode */ } }
+    function save() { try { localStorage.setItem(storeKey(), JSON.stringify(S)); } catch (e) { /* private mode */ } }
     load();
 
     /* ---------- Screens ---------- */
@@ -1901,30 +2012,83 @@ var EPILOGUE = [
 
     /* ---------- Title ---------- */
     function renderTitle() {
-        var started = S.name && S.start;
-        $('#newCase').hidden = !!started;
+        var started = !!(ME && S.start);
+        $('#signIn').hidden = !!ME;
+        $('#who').hidden = !ME;
+        $('#newCase').hidden = !ME || started;
         $('#oldCase').hidden = !started;
+        if (ME) $('#whoText').textContent = 'Signed in as ' + ME.name + ' (' + ME.sid + ').';
         if (started) $('#welcomeBack').textContent = 'Welcome back, Detective ' + S.name + '. ' + (S.end ? 'Your case is closed. Continue to see your case card.' : 'You have ' + S.found.length + ' of 10 pieces of evidence.');
         $('#continueBtn').textContent = S.end ? 'See my case card' : 'Continue the case';
         show('title');
     }
-    $('#startForm').addEventListener('submit', function (e) {
-        e.preventDefault();
-        var n = $('#detName').value.trim();
-        if (!n) { $('#detName').focus(); return; }
+    function signMsg(text, isError) {
+        var m = $('#signInMsg');
+        m.textContent = text || '';
+        m.hidden = !text;
+        m.classList.toggle('is-error', !!isError);
+    }
+    function openCase() {
         S = fresh();
-        S.name = n;
+        S.name = ME.name;
         S.start = Date.now();
         save();
+        updateCount();
         briefing();
+    }
+    $('#signInForm').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var sid = $('#sidIn').value.replace(/\D/g, '');
+        var typed = $('#nameIn').value.trim();
+        if (!sid) { signMsg('Type your student ID.', true); $('#sidIn').focus(); return; }
+        if (!typed) { signMsg('Type your name in Chinese.', true); $('#nameIn').focus(); return; }
+        var btn = $('#signInBtn'), key;
+        btn.disabled = true;
+        signMsg('Checking the class list…');
+        rosterKey(sid, typed).then(function (k) {
+            key = k;
+            return firebase();
+        }).then(function (fb) {
+            return fb.fs.getDoc(fb.fs.doc(fb.db, 'roster', key));
+        }).then(function (snap) {
+            if (!snap.exists()) return false;
+            ME = { sid: sid, name: snap.data().name, key: key, last: 0 };
+            return logVisit('sign-in').then(function () { return true; });
+        }).then(function (ok) {
+            btn.disabled = false;
+            if (!ok) {
+                signMsg('That student ID and name don’t match the class list. Type your name in Chinese characters, as it is on the class list.', true);
+                return;
+            }
+            $('#sidIn').value = '';
+            $('#nameIn').value = '';
+            signMsg('');
+            load();
+            updateCount();
+            if (S.start) renderTitle(); else openCase();
+        }, function () {
+            btn.disabled = false;
+            ME = null;
+            saveMe();
+            signMsg('Couldn’t reach the class list. Check your internet connection and try again.', true);
+        });
+    });
+    $('#openBtn').addEventListener('click', function () { if (ME) openCase(); });
+    $('#signOutBtn').addEventListener('click', function () {
+        ME = null;
+        saveMe();
+        load();
+        updateCount();
+        renderTitle();
+        $('#sidIn').focus();
     });
     $('#continueBtn').addEventListener('click', function () { if (S.end) showCard(); else if (!S.briefed) briefing(); else board(); });
     function restart() {
         if (!window.confirm('Start the case again from the beginning?')) return;
         S = fresh();
+        if (ME) S.name = ME.name;
         save();
         updateCount();
-        $('#detName').value = '';
         renderTitle();
     }
     $('#restartBtn').addEventListener('click', restart);
@@ -2627,6 +2791,15 @@ var EPILOGUE = [
     /* ---------- Start ---------- */
     updateCount();
     renderTitle();
+    // A signed-in student coming back after a break gets a "return" row. If the class list no
+    // longer accepts them, they sign in again next time; a lost connection never blocks the game.
+    if (ME && Date.now() - (ME.last || 0) > RETURN_GAP) {
+        logVisit('return').catch(function (e) {
+            if (!e || e.code !== 'permission-denied') return;
+            try { localStorage.removeItem(SIGN); } catch (x) { /* private mode */ }
+            if (!$('#s-title').hidden) { ME = null; load(); updateCount(); renderTitle(); }
+        });
+    }
 })();
 </script>
 </body>
